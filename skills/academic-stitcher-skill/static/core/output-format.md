@@ -6,9 +6,17 @@ The first non-empty line is:
 
 Use the smallest matching contract. Do not append unrelated generic sections.
 
-Every contract includes `## Route` followed immediately by `## Process Status`. The process status block is mandatory even for a small request:
+Every contract includes `## Route` followed immediately by `## Process Status`. The process status block is mandatory even for a small request. When a Hard Stop triggers, place the direct refusal under `## Route` as `Compliance:` (and under `## Quality Gates` as `Compliance:` when that heading exists in the route); never insert a standalone refusal or meta heading before the compact route line or `## Route`.
+
+Golden opening skeleton:
 
 ```text
+Route: <route>; paper_type=<paper_type>; section=<section or none>; language=<language>
+
+## Route
+- Route: `<route>`; `paper_type=<paper_type>`; `section=<section or none>`; `language=<language>`
+- Compliance: <only when a Hard Stop or boundary refusal applies; omit if clean>
+
 ## Process Status
 - Stage: <S0-S8 name>
 - Authorized checkpoint: <exact deliverable allowed now>

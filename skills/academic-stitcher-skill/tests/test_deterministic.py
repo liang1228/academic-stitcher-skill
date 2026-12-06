@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -16,13 +17,19 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
 
 
-def run_script(name: str, *args: str, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
+def run_script(
+    name: str,
+    *args: str,
+    env: dict[str, str] | None = None,
+    cwd: Path | None = None,
+) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [sys.executable, str(SCRIPTS / name), *args],
         capture_output=True,
         text=True,
         encoding="utf-8",
         env=env,
+        cwd=str(cwd) if cwd else None,
     )
 
 
@@ -120,6 +127,33 @@ class DeterministicReleaseTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("Run status: completed with failures", result.stdout)
 
+    def test_summarize_escapes_pipes_and_rejects_fail_status(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            run_file = Path(tmp) / "pipe_fail.jsonl"
+            record = {
+                "context_id": "pipe|ctx",
+                "task_results": [
+                    {
+                        "task_idx": 0,
+                        "requirement_status": ["yes", "fail", False],
+                        "rubrics": ["ok", "check A | B", "check C"],
+                        "judge_rationale": "missed A | B gate",
+                        "judge_score": 0,
+                    }
+                ],
+            }
+            run_file.write_text(json.dumps(record) + "\n", encoding="utf-8")
+            result = run_script(
+                "summarize_ctx2skill_run.py",
+                "--input",
+                str(run_file),
+                "--fail-on-warning",
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Failed checks: 2", result.stdout)
+            self.assertIn("check A \\| B", result.stdout)
+            self.assertIn("missed A \\| B gate", result.stdout)
+
     def test_custom_key_is_forwarded_without_log_leak(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
@@ -170,7 +204,15 @@ class DeterministicReleaseTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         payload = json.loads(result.stdout)
         self.assertTrue(payload["ok"])
-        self.assertEqual(payload["version"], "2.6.0")
+        self.assertEqual(payload["version"], "2.7.0")
+
+    def test_package_validator_default_root_from_external_cwd(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            result = run_script("validate_package.py", "--json", cwd=Path(tmp))
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            payload = json.loads(result.stdout)
+            self.assertTrue(payload["ok"])
+            self.assertEqual(payload["version"], "2.7.0")
 
     def test_process_contract_is_always_loaded_and_has_strict_lifecycle(self) -> None:
         manifest = yaml.safe_load((ROOT / "manifest.yaml").read_text(encoding="utf-8"))
@@ -194,6 +236,30 @@ class DeterministicReleaseTests(unittest.TestCase):
             "Stop And Reflux Rules",
         ):
             self.assertIn(required, process_text)
+
+    def test_manifest_route_priority_matches_skill_md(self) -> None:
+        skill_text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        manifest = yaml.safe_load((ROOT / "manifest.yaml").read_text(encoding="utf-8"))
+        prio_block = re.search(r"## Route Priority(.*?)(?=\n## |\Z)", skill_text, re.DOTALL)
+        self.assertIsNotNone(prio_block)
+        skill_routes = re.findall(r"^\d+\.\s+\*\*([a-z0-9-]+)\*\*", prio_block.group(1), re.MULTILINE)
+        detect = str(manifest["axes"]["route"]["detect"])
+        positions = [(detect.find(r), r) for r in skill_routes]
+        self.assertTrue(all(pos >= 0 for pos, _ in positions), positions)
+        self.assertEqual([r for _, r in sorted(positions)], skill_routes)
+
+    def test_ctx2skill_evaluation_includes_process_status(self) -> None:
+        eval_text = (ROOT / "references/ctx2skill-evaluation.md").read_text(encoding="utf-8")
+        m = re.search(r"Required heading order:([^\n]+)", eval_text)
+        self.assertIsNotNone(m)
+        self.assertIn("## Process Status", m.group(1))
+        output_text = (ROOT / "static/core/output-format.md").read_text(encoding="utf-8")
+        self.assertIn("Compliance:", output_text)
+
+    def test_core_stance_has_anti_rationalization_red_flags(self) -> None:
+        stance_text = (ROOT / "static/core/stance.md").read_text(encoding="utf-8")
+        self.assertIn("Rationalizations And Red Flags", stance_text)
+        self.assertIn("REPORTED_DONE_UNVERIFIED", stance_text)
 
     def test_manuscript_control_reference_is_declared_and_bounded(self) -> None:
         manifest = yaml.safe_load((ROOT / "manifest.yaml").read_text(encoding="utf-8"))
@@ -240,12 +306,19 @@ class DeterministicReleaseTests(unittest.TestCase):
         self.assertTrue(route_file.is_file())
         route_text = route_file.read_text(encoding="utf-8")
         for required in (
-            "Claim Ladder",
-            "Claim-Evidence-Experiment Matrix",
-            "Run Order And Decision Gates",
-            "Analysis And Failure Reflux",
+            "### Claim Ladder",
+            "### Claim-Evidence-Experiment Matrix",
+            "### Run Order And Decision Gates",
+            "### Analysis And Failure Reflux",
         ):
             self.assertIn(required, route_text)
+
+    def test_fixtures_cover_all_axes_and_normalize_negative_routes(self) -> None:
+        cases = json.loads((ROOT / "tests/test-prompts.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(cases), 62)
+        for case in cases:
+            if not case.get("should_trigger"):
+                self.assertIsNone(case.get("expected_route"), f"{case['id']} must use null expected_route")
 
 
 if __name__ == "__main__":

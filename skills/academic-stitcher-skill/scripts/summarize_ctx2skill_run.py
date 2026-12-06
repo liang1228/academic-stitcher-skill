@@ -9,6 +9,15 @@ from pathlib import Path
 from textwrap import shorten
 
 
+PASS_TOKENS = {"yes", "true", "pass", "passed", "1"}
+
+
+def _is_pass_status(value: object) -> bool:
+    if isinstance(value, bool):
+        return value
+    return str(value).strip().lower() in PASS_TOKENS
+
+
 def load_records(path: Path) -> tuple[list[dict], list[str]]:
     records: list[dict] = []
     errors: list[str] = []
@@ -53,6 +62,10 @@ def _short(value: object, width: int = 120) -> str:
     return shorten(str(value).replace("\n", " "), width=width, placeholder="...")
 
 
+def _md_cell(value: object, width: int = 120) -> str:
+    return _short(value, width=width).replace("|", "\\|")
+
+
 def summarize(records: list[dict], errors: list[str]) -> str:
     contexts = sorted({str(r.get("context_id", "unknown")) for r in records})
     task_results: list[tuple[dict, dict]] = []
@@ -76,9 +89,9 @@ def summarize(records: list[dict], errors: list[str]) -> str:
     for _, result in task_results:
         status = result.get("requirement_status") or []
         if status:
-            no_count = sum(1 for item in status if str(item).lower() == "no")
-            failed_checks += no_count
-            if no_count:
+            fail_count = sum(1 for item in status if not _is_pass_status(item))
+            failed_checks += fail_count
+            if fail_count:
                 failed_tasks += 1
             else:
                 passed_tasks += 1
@@ -115,20 +128,20 @@ def summarize(records: list[dict], errors: list[str]) -> str:
     failed_rows: list[str] = []
     for record, result in task_results:
         status = result.get("requirement_status") or []
-        failed_indices = [idx + 1 for idx, item in enumerate(status) if str(item).lower() == "no"]
+        failed_indices = [idx + 1 for idx, item in enumerate(status) if not _is_pass_status(item)]
         if not failed_indices and int(result.get("judge_score", 0) or 0) == 1:
             continue
         rubrics = result.get("rubrics") or []
-        failed_text = "; ".join(_short(rubrics[idx - 1], 90) for idx in failed_indices if idx - 1 < len(rubrics))
+        failed_text = "; ".join(_md_cell(rubrics[idx - 1], 90) for idx in failed_indices if idx - 1 < len(rubrics))
         failed_rows.append(
             "| "
             + " | ".join(
                 [
-                    str(record.get("context_id", "unknown")),
-                    str(record.get("iteration", result.get("iteration", ""))),
-                    str(result.get("task_idx", "")),
+                    _md_cell(record.get("context_id", "unknown"), 60),
+                    _md_cell(record.get("iteration", result.get("iteration", "")), 20),
+                    _md_cell(result.get("task_idx", ""), 20),
                     ", ".join(map(str, failed_indices)) or "score",
-                    failed_text or _short(result.get("judge_rationale", ""), 90),
+                    failed_text or _md_cell(result.get("judge_rationale", ""), 90),
                 ]
             )
             + " |"
@@ -154,9 +167,9 @@ def summarize(records: list[dict], errors: list[str]) -> str:
                 "| "
                 + " | ".join(
                     [
-                        str(record.get("context_id", "unknown")),
-                        str(result.get("task_idx", "")),
-                        _short(rationale, 180),
+                        _md_cell(record.get("context_id", "unknown"), 60),
+                        _md_cell(result.get("task_idx", ""), 20),
+                        _md_cell(rationale, 180),
                     ]
                 )
                 + " |"
@@ -203,12 +216,12 @@ def summarize(records: list[dict], errors: list[str]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Summarize Ctx2Skill self-play JSONL results.")
     parser.add_argument("--input", required=True, help="Ctx2Skill self-play JSONL output path.")
     parser.add_argument("--output", help="Optional Markdown summary path.")
     parser.add_argument("--fail-on-warning", action="store_true", help="Exit nonzero when warnings are present.")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     records, errors = load_records(Path(args.input))
     summary = summarize(records, errors)

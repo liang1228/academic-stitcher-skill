@@ -3,9 +3,9 @@
 <div align="center">
 
 <p>
-  <a href="https://github.com/liang1228/academic-stitcher-skill"><img src="https://img.shields.io/badge/version-3.3.0-2563eb?style=for-the-badge" alt="Version 3.3.0"></a>
+  <a href="https://github.com/liang1228/academic-stitcher-skill"><img src="https://img.shields.io/badge/version-3.4.0-2563eb?style=for-the-badge" alt="Version 3.4.0"></a>
   <a href="https://github.com/liang1228/academic-stitcher-skill/tree/main/skills"><img src="https://img.shields.io/badge/skills-1%20core%20%2B%205%20specialists-7c3aed?style=for-the-badge" alt="One core and five specialists"></a>
-  <a href="https://github.com/liang1228/academic-stitcher-skill/tree/main/skills"><img src="https://img.shields.io/badge/validation-11%2F11%20core%20%7C%2030%2F30%20routes-16a34a?style=for-the-badge" alt="Validation status"></a>
+  <a href="https://github.com/liang1228/academic-stitcher-skill/tree/main/skills"><img src="https://img.shields.io/badge/validation-18%2F18%20core%20%7C%2030%2F30%20routes-16a34a?style=for-the-badge" alt="Validation status"></a>
 </p>
 <p>
   <a href="https://github.com/liang1228/academic-stitcher-skill"><img src="https://img.shields.io/badge/platform-Codex%20Skills-0f172a?style=flat-square" alt="Codex Skills"></a>
@@ -277,7 +277,7 @@ academic-stitcher-skill/
     │   ├── static/                # core, route, paper type, section, language
     │   ├── references/            # planning, writing, evaluation playbooks
     │   ├── scripts/               # local validation and maintenance scripts
-    │   └── tests/                 # 52 core route/boundary fixtures
+    │   └── tests/                 # 62 core route/boundary fixtures
     └── five specialist entries/   # direction, papers, A/B/C, modules, innovation/workload
 ```
 
@@ -330,17 +330,23 @@ into the Codex skills directory.
 ```powershell
 $repo = "C:/path/to/academic-stitcher-skill"
 $dest = Join-Path $env:USERPROFILE ".codex\skills"
+New-Item -ItemType Directory -Path $dest -Force | Out-Null
 Get-ChildItem (Join-Path $repo "skills") -Directory | ForEach-Object {
-    Copy-Item $_.FullName (Join-Path $dest $_.Name) -Recurse -Force
+    $target = Join-Path $dest $_.Name
+    if (Test-Path $target) { Remove-Item $target -Recurse -Force }
+    Copy-Item $_.FullName $target -Recurse -Force
 }
 ```
 
 ### macOS / Linux: install all six
 
 ```bash
+mkdir -p "$HOME/.codex/skills"
 for skill in skills/*; do
   [ -d "$skill" ] || continue
-  cp -R "$skill" "$HOME/.codex/skills/$(basename "$skill")"
+  name="$(basename "$skill")"
+  rm -rf "$HOME/.codex/skills/$name"
+  cp -R "$skill" "$HOME/.codex/skills/$name"
 done
 ```
 
@@ -374,14 +380,14 @@ Every entry should print:
 Skill is valid!
 ```
 
-The current candidate package contains 30 routing cases for the five sibling skills plus 56 route/boundary fixtures for the core base:
+The current candidate package contains 30 routing cases for the five sibling skills plus 62 route/boundary fixtures for the core base (v2.7.0):
 
 | Test layer | Result |
 |---|---:|
 | should_trigger | 15 / 15 |
 | should_not_trigger | 10 / 10 |
 | edge_case | 5 / 5 |
-| Core deterministic maintenance tests | **12 / 12** |
+| Core deterministic maintenance tests | **18 / 18** |
 
 The new <code>story-architecture</code> and <code>claim-driven-experiment</code> prompts are fixture coverage; they are not mixed with independent model blind-test results.
 
@@ -438,7 +444,8 @@ No LICENSE file is currently included at the repository root. Add an explicit li
 
 | Version | Date | Description |
 |---|---|---|
-| Unreleased | 2026-08-21 | Distilled the manuscript control layer: Alignment Checkpoint, terminology ledger, result placement, consistency audit, review freeze, and revision readiness; core raised to 2.6.0 with 56 fixtures |
+| v3.4.0 | 2026-12-07 | Suite-wide quality hardening: restored stripped sections and routing/fallback tables across all five specialist skills; added unified 6-state evidence vocabulary, fixed table output contracts, anti-rationalization red-flag tables, and bidirectional handoffs with core; fixed core `manifest.yaml` route priority conflict, `ctx2skill-evaluation.md` `## Process Status` contract drift, `claim-driven-experiment.md` heading hierarchy, and maintenance script safety; core raised to v2.7.0 with 62 fixtures and 18/18 deterministic tests |
+| v3.3.1 | 2026-08-21 | Distilled the manuscript control layer: Alignment Checkpoint, terminology ledger, result placement, consistency audit, review freeze, and revision readiness; core raised to 2.6.0 with 56 fixtures |
 | v3.3.0 | 2026-08-21 | Added the S0–S8 process contract, Process Status, explicit boundaries, and 52 core fixtures |
 | v3.2.0 | 2026-08-21 | Added the claim-driven-experiment route, experiment matrix, decision gates, failure reflux, and 48 core fixtures |
 | v3.1.0 | 2026-08-21 | Restored the public core base, added the story-architecture route, hybrid-paper story fixtures, and core maintenance validation |

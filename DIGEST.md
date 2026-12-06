@@ -74,7 +74,7 @@ Paper count, module count, acceptance, or a verbal threshold cannot substitute f
 6. **Experiment wishlist replacing inference**: remove runs that cannot change a claim decision; add the control or failure test that can.
 7. **Failed runs disappearing from the story**: preserve them and state whether they narrow, redesign, or stop the claim.
 
-## Three rules to keep
+## Four rules to keep
 
 1. Prove that the work can run under the available constraints before arguing that it is novel.
 2. Treat A/B/C as a claim-relative evidence boundary, not a relabeling shortcut.

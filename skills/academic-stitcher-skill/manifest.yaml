@@ -1,5 +1,5 @@
 name: academic-stitcher-skill
-version: 2.6.0
+version: 2.7.0
 description: >
   Declarative gated router for evidence-bound research planning, manuscript
   work, reviewer audit, thesis/proposal workflows, and skill regression testing.
@@ -14,15 +14,16 @@ always_load:
 axes:
   route:
     detect: |
-      Apply SKILL.md Route Priority. Use ctx2skill-audit for skill maintenance;
-      full-pipeline only for explicit end-to-end requests; reviewer-audit for
-      critique, rebuttal, revision-response, or defense-risk work; nature-polish
-      for existing prose; story-architecture for an explicit research story or
-      argument spine; claim-driven-experiment for an explicit claim-to-experiment,
-      evaluation, ablation, run-order, or result-analysis loop; section-draft for
-      creating named sections; otherwise use stitch-plan for in-domain research
-      planning. Do not route unrelated
-      non-academic requests to the default.
+      Apply SKILL.md Route Priority strictly in order:
+      1. ctx2skill-audit for skill maintenance or behavior simulation;
+      2. full-pipeline only for explicit end-to-end requests;
+      3. reviewer-audit for critique, rebuttal, revision-response, or defense-risk work;
+      4. story-architecture for an explicit research story, argument spine, or multi-paper narrative;
+      5. claim-driven-experiment for an explicit claim-to-experiment, evaluation, ablation, run-order, or result-analysis loop;
+      6. nature-polish for existing supplied prose (structure, flow, tone, or language);
+      7. section-draft for creating or rebuilding named sections from supplied artifacts;
+      8. stitch-plan otherwise for in-domain research planning.
+      Do not route unrelated non-academic requests to the default.
     values:
       stitch-plan: static/fragments/route/stitch-plan.md
       section-draft: static/fragments/route/section-draft.md

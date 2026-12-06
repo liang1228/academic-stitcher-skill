@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -13,6 +14,9 @@ from pathlib import Path
 
 from build_ctx2skill_input import main as build_input_main
 from summarize_ctx2skill_run import load_records, summarize
+
+
+DEFAULT_ROOT = Path(__file__).resolve().parents[1]
 
 
 def _timestamp() -> str:
@@ -29,7 +33,11 @@ def _write_summary(input_path: Path, output_path: Path) -> tuple[str, list[str]]
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build input, run Ctx2Skill self-play, and summarize the result.")
-    parser.add_argument("--root", default=".", help="Skill repository root.")
+    parser.add_argument(
+        "--root",
+        default=str(DEFAULT_ROOT),
+        help="Skill repository root. Defaults to the skill directory containing this script.",
+    )
     parser.add_argument("--work-dir", required=True, help="Local output directory for generated inputs, runs, logs, and summaries.")
     parser.add_argument("--context-id", default="academic-stitcher-core", help="Ctx2Skill context_id.")
     parser.add_argument("--selfplay-cmd", default="ctx2skill-selfplay", help="Ctx2Skill self-play command.")
@@ -144,11 +152,20 @@ def main(argv: list[str] | None = None) -> int:
     if base_url:
         env["OPENAI_BASE_URL"] = base_url
 
+    formatted_cmd = shlex.join(command)
     try:
-        completed = subprocess.run(command, cwd=str(root), env=env, capture_output=True, text=True)
+        completed = subprocess.run(
+            command,
+            cwd=str(root),
+            env=env,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
     except FileNotFoundError as exc:
         log_text = [
-            "command: " + " ".join(command),
+            "command: " + formatted_cmd,
             "returncode: command-not-found",
             "",
             "## stdout",
@@ -162,7 +179,7 @@ def main(argv: list[str] | None = None) -> int:
         print(summary_text, end="")
         return 1
     log_text = [
-        "command: " + " ".join(command),
+        "command: " + formatted_cmd,
         f"returncode: {completed.returncode}",
         "",
         "## stdout",

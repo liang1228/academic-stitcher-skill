@@ -3,9 +3,9 @@
 <div align="center">
 
 <p>
-  <a href="https://github.com/liang1228/academic-stitcher-skill"><img src="https://img.shields.io/badge/version-3.3.0-2563eb?style=for-the-badge" alt="Version 3.3.0"></a>
+  <a href="https://github.com/liang1228/academic-stitcher-skill"><img src="https://img.shields.io/badge/version-3.4.0-2563eb?style=for-the-badge" alt="Version 3.4.0"></a>
   <a href="https://github.com/liang1228/academic-stitcher-skill/tree/main/skills"><img src="https://img.shields.io/badge/skills-1%20core%20%2B%205%20specialists-7c3aed?style=for-the-badge" alt="One core and five specialists"></a>
-  <a href="https://github.com/liang1228/academic-stitcher-skill/tree/main/skills"><img src="https://img.shields.io/badge/validation-11%2F11%20core%20%7C%2030%2F30%20routes-16a34a?style=for-the-badge" alt="Validation status"></a>
+  <a href="https://github.com/liang1228/academic-stitcher-skill/tree/main/skills"><img src="https://img.shields.io/badge/validation-18%2F18%20core%20%7C%2030%2F30%20routes-16a34a?style=for-the-badge" alt="Validation status"></a>
 </p>
 <p>
   <a href="https://github.com/liang1228/academic-stitcher-skill"><img src="https://img.shields.io/badge/platform-Codex%20Skills-0f172a?style=flat-square" alt="Codex Skills"></a>
@@ -276,7 +276,7 @@ academic-stitcher-skill/
     │   ├── static/                # core、route、paper type、section、language
     │   ├── references/            # planning、writing、evaluation playbooks
     │   ├── scripts/               # 本地验证和维护脚本
-    │   └── tests/                 # 52 条基座路由/边界 fixture
+    │   └── tests/                 # 62 条基座路由/边界 fixture
     └── five specialist entries/   # 方向、论文、A/B/C、模块、创新/工作量
 ```
 
@@ -329,17 +329,23 @@ into the Codex skills directory.
 ```powershell
 $repo = "C:/path/to/academic-stitcher-skill"
 $dest = Join-Path $env:USERPROFILE ".codex\skills"
+New-Item -ItemType Directory -Path $dest -Force | Out-Null
 Get-ChildItem (Join-Path $repo "skills") -Directory | ForEach-Object {
-    Copy-Item $_.FullName (Join-Path $dest $_.Name) -Recurse -Force
+    $target = Join-Path $dest $_.Name
+    if (Test-Path $target) { Remove-Item $target -Recurse -Force }
+    Copy-Item $_.FullName $target -Recurse -Force
 }
 ```
 
 ### macOS / Linux：安装全部六个
 
 ```bash
+mkdir -p "$HOME/.codex/skills"
 for skill in skills/*; do
   [ -d "$skill" ] || continue
-  cp -R "$skill" "$HOME/.codex/skills/$(basename "$skill")"
+  name="$(basename "$skill")"
+  rm -rf "$HOME/.codex/skills/$name"
+  cp -R "$skill" "$HOME/.codex/skills/$name"
 done
 ```
 
@@ -373,14 +379,14 @@ Get-ChildItem .\skills -Directory | ForEach-Object {
 Skill is valid!
 ```
 
-当前候选发布包包含 5 个兄弟 skill 的 30 条路由案例，以及核心基座的 56 条路由/边界 fixture：
+当前候选发布包包含 5 个兄弟 skill 的 30 条路由案例，以及核心基座（v2.7.0）的 62 条路由/边界 fixture：
 
 | 测试层 | 结果 |
 |---|---:|
 | should_trigger | 15 / 15 |
 | should_not_trigger | 10 / 10 |
 | edge_case | 5 / 5 |
-| 核心确定性维护测试 | **12 / 12** |
+| 核心确定性维护测试 | **18 / 18** |
 
 新增的 <code>story-architecture</code> 与 <code>claim-driven-experiment</code> 题目属于 fixture 覆盖，不与独立模型盲测结果混计。
 
@@ -437,7 +443,8 @@ Skill is valid!
 
 | 版本 | 日期 | 说明 |
 |---|---|---|
-| Unreleased | 2026-08-21 | 蒸馏论文写作控制层：Alignment Checkpoint、术语账本、结果落点、一致性审计、审稿冻结和返修就绪状态；核心升至 2.6.0、56 条 fixture |
+| v3.4.0 | 2026-12-07 | 全套件质量加固：修复 5 个原子 skill 清洗误删章节与空路由表，统一 6 态证据、结构化输出表契约、反合理化红旗表与跨 skill 回退协议；修复核心 `manifest.yaml` 路由优先级冲突、`ctx2skill-evaluation.md` 契约漂移、`claim-driven-experiment.md` 标题层级及维护脚本健壮性；核心升至 v2.7.0、62 条 fixture、18/18 确定性测试 |
+| v3.3.1 | 2026-08-21 | 蒸馏论文写作控制层：Alignment Checkpoint、术语账本、结果落点、一致性审计、审稿冻结和返修就绪状态；核心升至 2.6.0、56 条 fixture |
 | v3.3.0 | 2026-08-21 | 新增 S0–S8 流程契约、Process Status、严格边界与 52 条核心 fixture |
 | v3.2.0 | 2026-08-21 | 新增 claim-driven-experiment 路由、实验矩阵、运行决策门、失败回炉和 48 条核心 fixture |
 | v3.1.0 | 2026-08-21 | 恢复公开核心基座，新增 story-architecture 路由、杂交论文故事 fixture 和核心维护验证 |

@@ -63,12 +63,14 @@ graph LR
     S -->|orchestrates| A["Variable-granularity A/B/C"]
     S -->|orchestrates| M["Three-domain module adaptation"]
     S -->|orchestrates| W["Innovation/workload dual axis"]
-    F["Direction feasibility"] -->|composes-with| P["Purpose-driven decomposition"]
+    F -->|composes-with| P
     F -.->|contrasts-with| P
-    P -->|depends-on| A["Variable-granularity A/B/C"]
-    P -->|composes-with| M["Three-domain module adaptation"]
+    A -->|depends-on| P
+    P -->|composes-with| A
+    P -->|composes-with| M
     A -->|composes-with| M
-    A -->|composes-with| W["Innovation/workload dual axis"]
+    A -->|composes-with| W
+    W -->|depends-on| P
     W -->|depends-on| A
 ```
 

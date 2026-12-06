@@ -14,6 +14,15 @@ Do not use for polishing supplied prose, drafting a named section, auditing a ma
 6. Reject deltas without attribution, compatibility, feasibility, or a fair test.
 7. Convert surviving deltas into minimum work packages with stop/go criteria.
 
+## Handoffs
+
+- If direction viability, foundations, or resource hard gates are unresolved, suggest `direction-feasibility-foundation-map` first.
+- If source papers have not been triaged or audited for paper-vs-code conflicts, suggest `purpose-driven-paper-decomposition` first.
+- If nested reuse blurs inherited vs. new contribution boundaries, suggest `variable-granularity-abc-research-architecture`.
+- If a candidate module requires cross-domain search and train/deploy dataflow auditing, suggest `three-domain-module-search-dataflow-adaptation`.
+- If thesis/review workload and innovation must be audited on separate axes, suggest `innovation-workload-dual-axis`.
+- Once the component map and proposed claim chain are traceable, hand off to `story-architecture` (or directly to `claim-driven-experiment` if the story is already accepted).
+
 ## Contract
 
 Use the `stitch-plan` headings from `static/core/output-format.md` exactly, including the process card. Under `Quality Gates`, include compliance and fair-comparison findings. Under `Missing Inputs`, list only inputs that change the decision.

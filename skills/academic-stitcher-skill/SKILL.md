@@ -54,6 +54,18 @@ Collision rules:
 - A broad topic without artifacts stays in `stitch-plan`; do not jump directly to manuscript prose.
 - A non-academic request should not be forced into the default route.
 
+## Specialist Ecosystem Handoffs
+
+When installed alongside the five specialist sibling skills, delegate narrow upstream tasks only if the exact target slug is reachable in the current runtime and the user confirms; otherwise stay in the matching core route with an explicit local gap ledger:
+
+| Narrow upstream need | Specialist slug | Local fallback inside core |
+| --- | --- | --- |
+| Direction feasibility, foundation gaps, or resource hard gates | `direction-feasibility-foundation-map` | Scope constraints and minimum-pilot gate in `stitch-plan` |
+| Triage many papers or audit paper-vs-code component provenance | `purpose-driven-paper-decomposition` | Build comparable-paper matrix and provenance gaps in `stitch-plan` |
+| Redraw nested-reuse `A*` envelope and inherited-vs-new boundary | `variable-granularity-abc-research-architecture` | Freeze Inheritance And Change Ledger before contribution language |
+| Cross-domain module search, dataflow, train/deploy contract, `B′/C′` | `three-domain-module-search-dataflow-adaptation` | Apply Module Compatibility And Change Ledger in `stitch-plan` |
+| Separate innovation evidence from auditable thesis/review workload | `innovation-workload-dual-axis` | Separate contribution vs. workload axes in `proposal-thesis` |
+
 ## Evidence States
 
 Label concrete content with one of these states when ambiguity matters:

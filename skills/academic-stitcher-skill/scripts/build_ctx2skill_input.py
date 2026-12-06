@@ -17,6 +17,9 @@ except ImportError:  # pragma: no cover - depends on caller environment
     raise
 
 
+DEFAULT_ROOT = Path(__file__).resolve().parents[1]
+
+
 def _read_text(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
@@ -37,11 +40,16 @@ def resolve_pack_path(root: Path, rel_path: str) -> Path:
     candidate = Path(rel_path)
     if candidate.is_absolute():
         raise SystemExit(f"Manifest path must be relative: {rel_path}")
-    resolved = (root / candidate).resolve()
+    raw_target = root / candidate
+    if raw_target.is_symlink():
+        raise SystemExit(f"Manifest path cannot be a symlink: {rel_path}")
+    resolved = raw_target.resolve()
     try:
         resolved.relative_to(root)
     except ValueError as exc:
         raise SystemExit(f"Manifest path escapes skill root: {rel_path}") from exc
+    if resolved.is_symlink():
+        raise SystemExit(f"Manifest path resolves to a symlink: {rel_path}")
     if not resolved.is_file():
         raise SystemExit(f"Manifest path is not a file: {rel_path}")
     return resolved
@@ -76,6 +84,7 @@ def assert_clean_pack(files: list[tuple[str, str]]) -> None:
         "transcripts" + "_distilled",
     ]
     path_pattern = re.compile(r"\b[A-Za-z]:\\")
+    secret_pattern = re.compile(r"(?i)(?:sk-[A-Za-z0-9_-]{16,}|BEGIN (?:RSA |OPENSSH )?PRIVATE KEY)")
     failures: list[str] = []
 
     for rel_path, text in files:
@@ -84,6 +93,8 @@ def assert_clean_pack(files: list[tuple[str, str]]) -> None:
                 failures.append(f"{rel_path}: contains forbidden acquisition artifact marker")
         if path_pattern.search(text):
             failures.append(f"{rel_path}: contains a local absolute path")
+        if secret_pattern.search(text):
+            failures.append(f"{rel_path}: contains possible credential/private key")
 
     if failures:
         joined = "\n".join(failures)
@@ -111,7 +122,11 @@ def build_prompt(skill_name: str, files: list[tuple[str, str]]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build Ctx2Skill JSONL input from an academic-stitcher-skill repo.")
-    parser.add_argument("--root", default=".", help="Skill repository root. Defaults to the current directory.")
+    parser.add_argument(
+        "--root",
+        default=str(DEFAULT_ROOT),
+        help="Skill repository root. Defaults to the skill directory containing this script.",
+    )
     parser.add_argument("--output", required=True, help="Output JSONL path.")
     parser.add_argument("--context-id", default="academic-stitcher-core", help="Ctx2Skill context_id metadata value.")
     parser.add_argument("--skip-clean-check", action="store_true", help="Skip local-artifact and local-path scan.")

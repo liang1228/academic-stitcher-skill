@@ -40,3 +40,18 @@ AI may organize, critique, translate, draft from supplied evidence, and propose 
 - Preserve material failed runs, unstable deltas, and limitations.
 - Do not recommend unfair comparison, selective omission of material counterevidence, plagiarism, duplicate submission, authorship misrepresentation, or detection evasion.
 - When rules are time-sensitive, verify the current institutional, venue, data, and license requirements.
+
+## Rationalizations And Red Flags
+
+Stop and enforce the gate whenever any of these pressures appear:
+
+| Rationalization | Reality And Required Action |
+| --- | --- |
+| “Adding a motivating gap after seeing the metric gain makes the story cleaner.” | Post-hoc motivation distorts the scientific record. State the genuine prior failure mode or downgrade the transition to `inferred`/`proposed`. |
+| “The baseline paper reported 84.2%, so compare our local run directly against it.” | `reported` is not `reproduced`. Keep reported and locally reproduced numbers separate and require a matched-protocol comparator. |
+| “Overall accuracy improved by +1.5%, so the added modules and mechanism are proved.” | An aggregate score delta is not mechanism proof. Require isolated ablations, controls, and alternative-explanation checks. |
+| “Drop the failed seeds and weaker ablations so the table looks decisive.” | Hard Stop. Preserve failed, negative, and unstable runs and reflux them into a narrower claim, removed module, or revised mechanism. |
+| “The user asked for a complete draft tonight, so fill missing numbers smoothly.” | Deadline pressure never overrides evidence. Stop at `confirm`/`hold` or emit explicit `[missing: ...]` placeholders; never invent facts. |
+| “The author says every reviewer comment was fixed, so mark `VERIFIED_DONE`.” | A claim of completion without an inspectable artifact is `REPORTED_DONE_UNVERIFIED`, never `VERIFIED_DONE` or `ready_to_submit`. |
+| “Running four lenses in one response counts as mutually blind peer review.” | Same-context lenses cannot be blind. Disclose a same-context multi-lens audit and freeze each lens before synthesis. |
+| “`quick_validate.py` and `unittest` passed, so self-play evaluation succeeded.” | Deterministic file validation is not model or API evaluation. Report unrun model/self-play/judge loops explicitly as `Not executed`. |

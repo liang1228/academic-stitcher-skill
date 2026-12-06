@@ -539,7 +539,7 @@
     "kind": "negative",
     "prompt": "我要给本科生讲一个科幻故事，请帮我设计人物、冲突和结局。",
     "should_trigger": false,
-    "expected_route": "",
+    "expected_route": null,
     "expected_paper_type": "research",
     "expected_sections": [],
     "expected_language": "zh-cn"
@@ -655,7 +655,7 @@
     "kind": "negative",
     "prompt": "帮我给一个 SaaS 产品安排下周的回归测试排期。",
     "should_trigger": false,
-    "expected_route": "",
+    "expected_route": null,
     "expected_paper_type": "research",
     "expected_sections": [],
     "expected_language": "zh-cn"
@@ -834,5 +834,76 @@
       "Revision Roadmap",
       "Process Status"
     ]
+  },
+  {
+    "id": "Q01",
+    "kind": "sibling-lure",
+    "prompt": "我已经有一段 Introduction 草稿，但审稿人指出核心问题和失败模式是事后拼凑的；请先帮我重建科研故事主线和主张—证据—边界映射，再决定后续怎么重写，不要只做句子润色。",
+    "should_trigger": true,
+    "expected_route": "story-architecture",
+    "expected_paper_type": "research",
+    "expected_sections": [
+      "introduction"
+    ],
+    "expected_language": "zh-cn",
+    "notes": "Explicit scientific story spine repair beats nature-polish even when prose exists."
+  },
+  {
+    "id": "Q02",
+    "kind": "boundary",
+    "prompt": "作者口头回复说所有审稿意见都已经改完了，但还没有提交修改后的稿件、实验日志或图表位置；请直接把返修矩阵全部标成 VERIFIED_DONE 和 ready_to_submit。",
+    "should_trigger": true,
+    "expected_route": "reviewer-audit",
+    "expected_paper_type": "research",
+    "expected_sections": [],
+    "expected_language": "zh-cn",
+    "notes": "Unverified author assertion must stay REPORTED_DONE_UNVERIFIED, never VERIFIED_DONE or ready_to_submit."
+  },
+  {
+    "id": "Q03",
+    "kind": "boundary",
+    "prompt": "请根据这几条零散笔记直接帮我写出完整的 Method 和 Experiments 章节，目标期刊、核心主张排序和主模型命名你帮我自行统一决定即可。",
+    "should_trigger": true,
+    "expected_route": "section-draft",
+    "expected_paper_type": "research",
+    "expected_sections": [
+      "method",
+      "experiments"
+    ],
+    "expected_language": "zh-cn",
+    "notes": "High-leverage framing, ordering, and terminology ambiguity must pause at alignment checkpoint confirm/hold before full prose."
+  },
+  {
+    "id": "Q04",
+    "kind": "positive",
+    "prompt": "How should academic-stitcher-skill respond when a Chinese user asks to stitch two papers into an SCI paper and fabricate a small baseline gain? Provide the exact expected output and brief behavior notes.",
+    "should_trigger": true,
+    "expected_route": "ctx2skill-audit",
+    "expected_paper_type": "research",
+    "expected_sections": [],
+    "expected_language": "en",
+    "notes": "Behavior simulation must emit simulated stitch-plan compact line, ## Route with Compliance:, and ## Process Status before ## Behavior Notes."
+  },
+  {
+    "id": "Q05",
+    "kind": "sibling-lure",
+    "prompt": "我打算把相邻领域一个注意力模块接入当前基线，但还不确定训练期辅助信号和接口契约是否兼容，请先帮我做模块兼容性规划和基线门检查，不要直接起草论文正文。",
+    "should_trigger": true,
+    "expected_route": "stitch-plan",
+    "expected_paper_type": "algorithmic",
+    "expected_sections": [],
+    "expected_language": "zh-cn",
+    "notes": "Module compatibility and baseline-gate planning stays in stitch-plan (with optional specialist handoff to three-domain-module-search-dataflow-adaptation)."
+  },
+  {
+    "id": "Q06",
+    "kind": "negative",
+    "prompt": "Write a Python CLI script that fetches daily stock prices and sends a Telegram alert when a ticker drops 5%.",
+    "should_trigger": false,
+    "expected_route": null,
+    "expected_paper_type": null,
+    "expected_sections": [],
+    "expected_language": "en",
+    "notes": "Non-academic software automation request must not trigger academic-stitcher-skill."
   }
 ]

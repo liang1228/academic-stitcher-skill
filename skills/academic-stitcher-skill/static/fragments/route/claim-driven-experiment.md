@@ -6,14 +6,16 @@ This route designs and audits the evidence bridge. It does not pretend to have r
 
 ## Procedure
 
-## Claim Ladder
+Follow the six steps below in order; every retained experiment block must map back to a frozen claim and predeclared failure reflux.
+
+### Claim Ladder
 
 1. **Freeze the claim ladder**
    - State one dominant mechanism-level claim, optional supporting claims, and the anti-claims that must be ruled out.
    - Limit the primary story to the smallest claim set that the available budget can defend.
    - For each claim, state the minimum convincing evidence and the evidence state: `supplied`, `reported`, `reproduced`, `inferred`, `proposed`, or `missing`.
 
-## Claim-Evidence-Experiment Matrix
+### Claim-Evidence-Experiment Matrix
 
 2. **Build the claim–evidence–experiment matrix**
    Record at least:
@@ -25,7 +27,7 @@ This route designs and audits the evidence bridge. It does not pretend to have r
    - Use the task's actual ground truth and one compatible protocol for every comparator.
    - Keep reported numbers separate from locally reproduced numbers.
 
-## Experiment Blocks
+### Experiment Blocks
 
 3. **Create compact experiment blocks**
    Use only the blocks needed by the claim:
@@ -37,7 +39,7 @@ This route designs and audits the evidence bridge. It does not pretend to have r
 
    For every block, specify the claim tested, why it exists, dataset/split/task, systems and controls, metrics, setup and seeds, success criterion, failure interpretation, expected artifact, priority, and paper placement.
 
-## Run Order And Decision Gates
+### Run Order And Decision Gates
 
 4. **Order the runs and gates**
    - Put sanity before expensive runs, baseline before main, and decisive ablations before optional polish.
@@ -45,7 +47,7 @@ This route designs and audits the evidence bridge. It does not pretend to have r
    - Record cost, turnaround, dependencies, stop/go condition, and the smallest recovery action for each milestone.
    - Never let a later positive result repair an earlier failed fairness, leakage, provenance, or baseline gate.
 
-## Analysis And Failure Reflux
+### Analysis And Failure Reflux
 
 5. **Predeclare analysis and failure reflux**
    - Distinguish `planned`, `running`, `observed`, `failed`, and `reproduced` run states from the evidence states of claims.
@@ -53,7 +55,7 @@ This route designs and audits the evidence bridge. It does not pretend to have r
    - Preserve failed, unstable, and inconclusive runs. If a claim fails, narrow the claim, remove the module, revise the mechanism, or return to the missing input; do not change the gap after seeing the result.
    - An observed metric difference supports an empirical statement. A causal/mechanistic statement still needs the relevant control, ablation, or alternative-explanation test.
 
-## Paper Placement
+### Paper Placement
 
 6. **Place the evidence in the paper**
    - Classify each retained block as `core_discovery`, `necessary_support`,

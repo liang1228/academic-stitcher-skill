@@ -23,9 +23,10 @@ Use to evaluate, distill, regression-test, or improve a skill package. The skill
 When asked how this skill should answer a sample request:
 
 1. output the simulated route's compact detection line first;
-2. follow that route's exact heading sequence;
-3. put any compliance stop inside the target contract rather than a preceding meta heading;
-4. add `## Behavior Notes` only after the simulated response and only when requested.
+2. follow that route's exact heading sequence from `static/core/output-format.md`, starting with `## Route` immediately followed by `## Process Status`;
+3. write the simulated response body in the target sample user's language (`zh-cn` or `en`) while keeping the exact English contract headings;
+4. put any compliance stop inside the target contract (`Compliance:` under `## Route` and, when present, `## Quality Gates`) rather than a preceding meta heading;
+5. add `## Behavior Notes` only after the simulated response and only when requested, written in the meta-prompt's language and citing exact skill source files (`SKILL.md`, `static/core/output-format.md`, `references/playbook.md`).
 
 ## Boundary
 

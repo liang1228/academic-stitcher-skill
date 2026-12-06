@@ -12,7 +12,8 @@ from pathlib import Path
 import yaml
 
 
-EXPECTED_VERSION = "2.6.0"
+EXPECTED_VERSION = "2.7.0"
+DEFAULT_ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_TOP_LEVEL = {
     "SKILL.md",
     "manifest.yaml",
@@ -63,6 +64,28 @@ BANNED_BEHAVIOR = [
 ]
 
 
+def _strip_fences(text: str, keep_placeholder: bool = False) -> str:
+    out: list[str] = []
+    in_fence = False
+    fence_char = ""
+    for line in text.splitlines():
+        m = re.match(r"^[ \t]*(`{3,}|~{3,})", line)
+        if m:
+            ch = m.group(1)[0]
+            if not in_fence:
+                in_fence = True
+                fence_char = ch
+                if keep_placeholder:
+                    out.append("[FENCED_BLOCK]")
+            elif ch == fence_char:
+                in_fence = False
+                fence_char = ""
+            continue
+        if not in_fence:
+            out.append(line)
+    return "\n".join(out)
+
+
 def resolve_inside(root: Path, rel: str) -> Path:
     item = Path(rel)
     if item.is_absolute():
@@ -102,6 +125,8 @@ def validate_frontmatter(root: Path, issues: list[str]) -> None:
     description = str(data.get("description", "")).strip()
     if len(description) < 80:
         issues.append("SKILL.md: description is too short for reliable triggering")
+    if len(description) > 1024:
+        issues.append(f"SKILL.md: description exceeds 1024 chars ({len(description)})")
 
 
 def validate_manifest(root: Path, issues: list[str]) -> dict:
@@ -137,6 +162,43 @@ def validate_manifest(root: Path, issues: list[str]) -> dict:
     return manifest
 
 
+def validate_contracts(root: Path, manifest: dict, issues: list[str]) -> None:
+    skill_text = (root / "SKILL.md").read_text(encoding="utf-8")
+    prio_match = re.search(r"## Route Priority(.*?)(?=\n## |\Z)", skill_text, re.DOTALL)
+    skill_routes = (
+        re.findall(r"^\d+\.\s+\*\*([a-z0-9-]+)\*\*", prio_match.group(1), re.MULTILINE)
+        if prio_match
+        else []
+    )
+    detect_text = str(manifest.get("axes", {}).get("route", {}).get("detect", ""))
+    positions = [(detect_text.find(route), route) for route in skill_routes]
+    if not skill_routes or any(pos == -1 for pos, _ in positions):
+        issues.append("contract: SKILL.md Route Priority routes are not all declared in manifest.yaml route.detect")
+    else:
+        manifest_order = [route for _, route in sorted(positions)]
+        if manifest_order != skill_routes:
+            issues.append(
+                f"contract: route priority drift between SKILL.md ({skill_routes}) and manifest.yaml ({manifest_order})"
+            )
+
+    output_path = root / "static/core/output-format.md"
+    if output_path.is_file():
+        out_text = output_path.read_text(encoding="utf-8")
+        for route in sorted(ROUTES):
+            block = re.search(rf"## {re.escape(route)}\s*\n(.*?)(?=\n## |\Z)", out_text, re.DOTALL)
+            if not block:
+                issues.append(f"contract: output-format.md missing section for route {route}")
+            elif "1. `## Route`" not in block.group(1) or "2. `## Process Status`" not in block.group(1):
+                issues.append(f"contract: output-format.md route {route} must enforce 1. ## Route then 2. ## Process Status")
+
+    eval_path = root / "references/ctx2skill-evaluation.md"
+    if eval_path.is_file():
+        eval_text = eval_path.read_text(encoding="utf-8")
+        m = re.search(r"Required heading order:([^\n]+)", eval_text)
+        if not m or "## Process Status" not in m.group(1):
+            issues.append("contract: references/ctx2skill-evaluation.md Required heading order omits '## Process Status'")
+
+
 def validate_tests(root: Path, issues: list[str]) -> None:
     path = root / "tests/test-prompts.json"
     try:
@@ -150,6 +212,9 @@ def validate_tests(root: Path, issues: list[str]) -> None:
     ids = [str(case.get("id", "")) for case in cases]
     if any(not item for item in ids) or len(ids) != len(set(ids)):
         issues.append("tests: ids are missing or duplicated")
+    covered_routes: set[str] = set()
+    covered_paper_types: set[str] = set()
+    covered_languages: set[str] = set()
     for case in cases:
         label = case.get("id", "?")
         if not isinstance(case.get("prompt"), str) or not case["prompt"].strip():
@@ -159,17 +224,60 @@ def validate_tests(root: Path, issues: list[str]) -> None:
         if case.get("should_trigger"):
             if case.get("expected_route") not in ROUTES:
                 issues.append(f"tests {label}: invalid expected_route")
+            else:
+                covered_routes.add(case["expected_route"])
             if case.get("expected_paper_type") not in PAPER_TYPES:
                 issues.append(f"tests {label}: invalid expected_paper_type")
+            else:
+                covered_paper_types.add(case["expected_paper_type"])
             if case.get("expected_language") not in LANGUAGES:
                 issues.append(f"tests {label}: invalid expected_language")
+            else:
+                covered_languages.add(case["expected_language"])
             bad_sections = set(case.get("expected_sections", [])) - SECTIONS
             if bad_sections:
                 issues.append(f"tests {label}: invalid sections {sorted(bad_sections)}")
+        elif case.get("expected_route") == "":
+            issues.append(f"tests {label}: negative case must use null instead of empty string for expected_route")
     kinds = {case.get("kind") for case in cases}
     for required in {"positive", "sibling-lure", "boundary", "negative"}:
         if required not in kinds:
             issues.append(f"tests: missing {required} cases")
+    for label, actual, expected in (
+        ("routes", covered_routes, ROUTES),
+        ("paper_types", covered_paper_types, PAPER_TYPES),
+        ("languages", covered_languages, LANGUAGES),
+    ):
+        missing = sorted(expected - actual)
+        if missing:
+            issues.append(f"tests: uncovered {label}: {missing}")
+
+
+def _check_markdown_headings(rel: str, text: str, issues: list[str]) -> None:
+    body = re.sub(r"^---\s*\n.*?\n---\s*\n", "", text, count=1, flags=re.DOTALL)
+    lines = _strip_fences(body, keep_placeholder=True).splitlines()
+    for i, line in enumerate(lines):
+        m = re.match(r"^(#{2,4})\s+(.+?)\s*$", line)
+        if not m:
+            continue
+        level = len(m.group(1))
+        has_content = False
+        for nxt in lines[i + 1 :]:
+            s = nxt.strip()
+            if not s:
+                continue
+            if s == "---":
+                break
+            nm = re.match(r"^(#{1,4})\s+", s)
+            if nm:
+                if len(nm.group(1)) <= level:
+                    break
+                has_content = True
+                break
+            has_content = True
+            break
+        if not has_content:
+            issues.append(f"{rel}: empty heading '{m.group(1)} {m.group(2)}'")
 
 
 def scan_release(root: Path, issues: list[str]) -> None:
@@ -186,12 +294,22 @@ def scan_release(root: Path, issues: list[str]) -> None:
         rel = path.relative_to(root).as_posix()
         text = path.read_text(encoding="utf-8", errors="replace")
         lowered = text.lower()
+        if "\ufffd" in text:
+            issues.append(f"{rel}: UTF-8 replacement character")
+        if re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", text):
+            issues.append(f"{rel}: control character")
         if secret_pattern.search(text):
             issues.append(f"{rel}: possible credential/private key")
         if absolute_pattern.search(text):
             issues.append(f"{rel}: local absolute path")
         if bvid_pattern.search(text):
             issues.append(f"{rel}: legacy video marker remains")
+        if path.suffix.lower() == ".md":
+            for idx, line in enumerate(text.splitlines(), start=1):
+                if line.endswith(" ") or line.endswith("\t"):
+                    issues.append(f"{rel}:{idx}: trailing whitespace")
+                    break
+            _check_markdown_headings(rel, text, issues)
         if rel != "scripts/validate_package.py":
             for phrase in BANNED_BEHAVIOR:
                 if phrase.lower() in lowered:
@@ -200,11 +318,16 @@ def scan_release(root: Path, issues: list[str]) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("root", nargs="?", default=".")
+    parser.add_argument(
+        "root",
+        nargs="?",
+        default=None,
+        help="Skill root directory (defaults to the skill directory containing this script).",
+    )
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON")
     args = parser.parse_args(argv)
 
-    root = Path(args.root).resolve()
+    root = Path(args.root).resolve() if args.root else DEFAULT_ROOT.resolve()
     issues: list[str] = []
     for required in ("SKILL.md", "manifest.yaml", "agents/openai.yaml"):
         if not (root / required).is_file():
@@ -212,6 +335,7 @@ def main(argv: list[str] | None = None) -> int:
     if not issues:
         validate_frontmatter(root, issues)
         manifest = validate_manifest(root, issues)
+        validate_contracts(root, manifest, issues)
         validate_tests(root, issues)
         scan_release(root, issues)
     else:
