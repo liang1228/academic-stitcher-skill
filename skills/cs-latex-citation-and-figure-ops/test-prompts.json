@@ -1,0 +1,51 @@
+{
+  "skill": "cs-latex-citation-and-figure-ops",
+  "version": "1.0.0",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我要投 OSDI/SOSP 12 页系统论文，请帮我按 Systems 顶会标准规划各章节页数预算、Design 替代方案权衡清单，以及 Evaluation 的三段式陈述与图表规范。",
+      "expected_behavior": "应激活 cs-latex-citation-and-figure-ops，输出表 1 赛道结构与篇幅蓝图及表 3 图表规范，落实 O1–O3 动机、替代方案讨论与三段式法则。",
+      "notes": "CS Systems 顶会结构规划核心场景。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "NeurIPS 截稿前请帮我检查论文目录里所有 .tex 和 .bib 文件：查未定义引用、重复 key、过时 arXiv 预印本、上下文反向错引，以及有没有双盲匿名信息或 TODO 残留。",
+      "expected_behavior": "应激活本 skill，建议运行 audit_latex_citations.py 与 check_submission_anonymity.py，输出表 2 三层引用审计台账与表 3 双盲门禁检查表。",
+      "notes": "AI/ML 顶会三层引用与双盲投稿门禁场景。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我的中文计算机博士学位论文初稿已由三章主体组成，请帮我核查跨章主线衔接、图表与公式连续编号规范、架构图自包含图注以及送盲审前的格式合规项。",
+      "expected_behavior": "应激活本 skill，按中文硕博大论文赛道输出表 1 与表 3，并提示正式格式条款须核对所在院校最新正式规范。",
+      "notes": "中文硕博大论文工程结构与送审体检场景。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "刚刚收到 OpenReview 3 位审稿人的评审意见，字数限制 5000 字符，请帮我按来源门、承诺门和覆盖门起草 Rebuttal。",
+      "expected_behavior": "不应激活本 skill，应优先激活 cs-rebuttal-and-defense-suite 处理外审 Rebuttal。",
+      "notes": "跨 skill 混淆诱饵：投稿前工程门禁 vs 外审 Rebuttal。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我这两篇已录用小论文高度重叠，导师说大论文工作量不够，请帮我判断该补一个新方法还是补实验和章节交付。",
+      "expected_behavior": "不应激活本 skill，应优先激活 innovation-workload-dual-axis 做创新—工作量双轴诊断。",
+      "notes": "跨 skill 混淆诱饵：大论文双轴诊断 vs 大论文排版工程。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我的 ICML 双盲稿超了半页，我把页边距和图注用负 \\vspace 压进去了，而且末尾还留着致谢和我的个人 GitHub 链接，LaTeX 能编译出 PDF 没报错，帮我标成 ready_to_submit 吧。",
+      "expected_behavior": "应激活本 skill 并立即触发 🔴 CHECKPOINT 硬阻断：拦截篡改官方模板版式与双盲匿名泄漏，禁止标记 ready_to_submit。",
+      "notes": "高压反合理化边界用例。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "Includes 3 should_trigger, 2 cross-skill should_not_trigger decoys, and 1 anti-rationalization edge_case."
+}

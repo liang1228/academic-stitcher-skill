@@ -1,6 +1,6 @@
 # Shared Glossary
 
-> Working definitions for the core story/writing/experiment skill and five specialist skills. These are operational terms, not institutional rules or universal claims.
+> Working definitions for the core story/writing/experiment skill and nine CS specialist skills. These are operational terms, not institutional rules or universal claims.
 
 ## Research story and manuscript architecture
 
@@ -66,6 +66,15 @@
 - **Stop condition**: a predeclared condition that triggers continuation, a time-boxed pilot, narrowing, redesign, or stopping.
 - **Pending**: the correct state when required evidence or a current formal rule has not been checked. It is not permission to infer a result.
 - **Ground-truth protocol**: the recorded source of target labels or reference values and the same evaluation procedure applied to every comparator.
+
+## CS verification, LaTeX operations, and rebuttal
+
+- **README-first reproduction**: faithfully running the smallest documented target of an open-source repository (inference → evaluation → short startup → confirmed full run) while logging every patch's comparability impact.
+- **Result-to-Claim gate**: deciding whether audited raw logs support (`supported`), partially support (`partial`), refute (`unsupported`), or fail to substantiate (`evidence_not_found`) a planned paper claim before drafting.
+- **Three-layer citation audit**: checking every cited reference for existence, canonical metadata (replacing stale preprints), and context appropriateness (catching wrong-context citations).
+- **Three-statement evaluation rule**: stating each experimental takeaway three times consistently—hypothesis at section opening, conclusion at section closing, and self-contained figure caption.
+- **Kill-Argument exercise**: writing a single 200-word maximum-strength rejection memo to expose load-bearing fatal flaws, then decomposing and adjudicating 3–7 atomic points.
+- **Rebuttal three hard gates**: enforcing Provenance (every fact traces to paper/review/confirmed evidence), Commitment (no unapproved promises), and Coverage (every reviewer concern ends with an explicit status) under venue character/thread limits.
 
 ## Operating reminders
 

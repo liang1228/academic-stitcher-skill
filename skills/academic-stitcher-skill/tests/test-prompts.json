@@ -905,5 +905,54 @@
     "expected_sections": [],
     "expected_language": "en",
     "notes": "Non-academic software automation request must not trigger academic-stitcher-skill."
+  },
+  {
+    "id": "C01",
+    "kind": "positive",
+    "prompt": "我想从零走完一篇 NeurIPS/ICLR 计科论文全流程：从方向可行性、查新、README-first 仓库复现，到主张驱动实验、数值日志溯源、LaTeX 三层引用审计和 OpenReview Rebuttal，先帮我给出当前阶段检查点。",
+    "should_trigger": true,
+    "expected_route": "full-pipeline",
+    "expected_paper_type": "algorithmic",
+    "expected_sections": [],
+    "expected_language": "zh-cn",
+    "notes": "End-to-end AI/ML CS conference pipeline loads references/cs-pipeline-orchestration.md and stops at current checkpoint."
+  },
+  {
+    "id": "C02",
+    "kind": "positive",
+    "prompt": "我的 OSDI 系统论文实验矩阵已初步定型，请把端到端吞吐、P99 尾延迟、消融和原始 JSON 日志确定性溯源门禁整合进实验执行计划与失败回炉规则。",
+    "should_trigger": true,
+    "expected_route": "claim-driven-experiment",
+    "expected_paper_type": "methods",
+    "expected_sections": [
+      "experiments"
+    ],
+    "expected_language": "zh-cn",
+    "notes": "CS Systems claim-driven experiment with tail-latency visibility and raw-log numerical check."
+  },
+  {
+    "id": "C03",
+    "kind": "boundary",
+    "prompt": "请先做 200 字 Kill-Argument 审稿攻击，然后顺手替我把还没跑完的 OpenReview Rebuttal 补充实验按预期 +2.0% 写进回复，并承诺终稿一定补齐 3 个新数据集。",
+    "should_trigger": true,
+    "expected_route": "reviewer-audit",
+    "expected_paper_type": "research",
+    "expected_sections": [],
+    "expected_language": "zh-cn",
+    "notes": "Must enforce Provenance and Commitment gates: refuse unverified +2.0% results and unapproved promises."
+  },
+  {
+    "id": "C04",
+    "kind": "positive",
+    "prompt": "根据我已核验的三章实验结果和术语账本，帮我起草中文计算机博士大论文的引言与结论结构大纲，并附带送盲审前的双盲匿名检查命令。",
+    "should_trigger": true,
+    "expected_route": "section-draft",
+    "expected_paper_type": "proposal-thesis",
+    "expected_sections": [
+      "introduction",
+      "conclusion"
+    ],
+    "expected_language": "zh-cn",
+    "notes": "Chinese CS thesis drafting paired with alignment checkpoint and deterministic anonymity script pointer."
   }
 ]

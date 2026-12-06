@@ -3,9 +3,9 @@
 <div align="center">
 
 <p>
-  <a href="https://github.com/liang1228/academic-stitcher-skill"><img src="https://img.shields.io/badge/version-3.4.0-2563eb?style=for-the-badge" alt="Version 3.4.0"></a>
-  <a href="https://github.com/liang1228/academic-stitcher-skill/tree/main/skills"><img src="https://img.shields.io/badge/skills-1%20core%20%2B%205%20specialists-7c3aed?style=for-the-badge" alt="One core and five specialists"></a>
-  <a href="https://github.com/liang1228/academic-stitcher-skill/tree/main/skills"><img src="https://img.shields.io/badge/validation-18%2F18%20core%20%7C%2030%2F30%20routes-16a34a?style=for-the-badge" alt="Validation status"></a>
+  <a href="https://github.com/liang1228/academic-stitcher-skill"><img src="https://img.shields.io/badge/version-4.0.0-2563eb?style=for-the-badge" alt="Version 4.0.0"></a>
+  <a href="https://github.com/liang1228/academic-stitcher-skill/tree/main/skills"><img src="https://img.shields.io/badge/skills-1%20core%20%2B%209%20specialists-7c3aed?style=for-the-badge" alt="One core and nine CS specialists"></a>
+  <a href="https://github.com/liang1228/academic-stitcher-skill/tree/main/skills"><img src="https://img.shields.io/badge/validation-23%2F23%20core%20%7C%2054%2F54%20routes-16a34a?style=for-the-badge" alt="Validation status"></a>
 </p>
 <p>
   <a href="https://github.com/liang1228/academic-stitcher-skill"><img src="https://img.shields.io/badge/platform-Codex%20Skills-0f172a?style=flat-square" alt="Codex Skills"></a>
@@ -34,7 +34,7 @@
 
 <table align="center">
   <tr>
-    <td align="center" width="25%"><strong>1 + 5</strong><br><sub>one core base<br>five independent specialists</sub></td>
+    <td align="center" width="25%"><strong>1 + 9</strong><br><sub>one core base<br>nine CS lifecycle specialists</sub></td>
     <td align="center" width="25%"><strong>Story-first</strong><br><sub>pressure → mechanism → evidence<br>for a traceable paper spine</sub></td>
     <td align="center" width="25%"><strong>Evidence-bound</strong><br><sub>claims, materials, controls, ablations<br>and boundaries stay aligned</sub></td>
     <td align="center" width="25%"><strong>Rollback-ready</strong><br><sub>small actions, stop conditions<br>and checkpoints stay reviewable</sub></td>
@@ -68,8 +68,8 @@
 
 | Capability | What you get |
 |---|---|
-| 🧭 **Core + five entries** | The core handles story, experiment validation, writing, review, and the full pipeline; five siblings handle narrow research-planning tasks |
-| 🔬 **Evidence-first** | Claims are connected to materials, code, data, controls, ablations, versions, and rights |
+| 🧭 **Core + nine entries** | End-to-end `CS0→CS9` research-to-defense coverage across AI/ML venues, Systems venues, and Chinese graduate theses |
+| 🔬 **Evidence & code gates** | Bundles three zero-dependency Python verifiers (LaTeX/Bib citations, raw-log numerical grounding, double-blind anonymity) |
 | 🧱 **Explicit boundaries** | Triggers, neighboring skills, non-goals, stop conditions, and pending checks stay visible |
 | 🔁 **Composable workflow** | Direction → paper evidence → A/B/C → module adaptation → story/sections → delivery |
 | 📐 **Independent installation** | Every directory is a standalone Codex skill that can be copied, validated, and called on its own |
@@ -82,12 +82,16 @@
 | If you are asking… | Start here | First deliverable |
 |---|---|---|
 | Can this direction run? | <code>direction-feasibility-foundation-map</code> | Foundation, resource gates, and a minimum pilot |
-| How should I read this paper set? | <code>purpose-driven-paper-decomposition</code> | Purpose-based evidence cards and a paper map |
-| What did the second paper actually add? | <code>variable-granularity-abc-research-architecture</code> | A/B/C inherited–changed–new ledger |
-| Can this module enter the baseline? | <code>three-domain-module-search-dataflow-adaptation</code> | Dataflow, train/deploy contracts, and a single-module control |
-| Is the gap in novelty or workload? | <code>innovation-workload-dual-axis</code> | An innovation-axis × workload-axis strengthening plan |
+| Is this idea novel / how to reproduce this repo faithfully? | <code>cs-novelty-and-reproduction-gate</code> | Atomic prior-work overlap table, README-first repro plan, and `PATCHES` ledger |
+| How should I read this paper set? | <code>purpose-driven-paper-decomposition</code> | Purpose-based triage and 8-column component-evidence map |
+| What did the second paper actually add? | <code>variable-granularity-abc-research-architecture</code> | 8-column A/B/C inherited–changed–new ledger |
+| Can this module enter the baseline? | <code>three-domain-module-search-dataflow-adaptation</code> | Three-domain pool, train/deploy contracts, and single-module control |
+| Is the gap in novelty or workload? | <code>innovation-workload-dual-axis</code> | 8-column innovation-axis × workload-axis evidence matrix |
 | How do I turn several papers into one spine? | <code>academic-stitcher-skill</code> → <code>story-architecture</code> | Story Spine, Claim–Evidence–Boundary Map, and section order |
 | How do I turn a claim into falsifiable experiments? | <code>academic-stitcher-skill</code> → <code>claim-driven-experiment</code> | Claim Ladder, experiment matrix, gates, and failure reflux |
+| Do proofs hold / is eval code leak-free / do numbers match logs? | <code>cs-theory-and-experiment-audit</code> | Proof check table, 4-hazard code audit, and Result-to-Claim routing |
+| How to format for NeurIPS/OSDI/thesis, audit citations & anonymity? | <code>cs-latex-citation-and-figure-ops</code> | Three-track blueprint, 3-layer citation ledger, figure spec, and blind-check table |
+| Need a hostile 200-word attack, OpenReview rebuttal, or defense deck? | <code>cs-rebuttal-and-defense-suite</code> | Kill-Argument adjudication, 3-gate rebuttal matrix, and talk/Q&A deck |
 
 ### 2. Start with an explicit request
 
@@ -197,12 +201,16 @@ These are generic evidence-bound controls, not official Nature or journal policy
 
 | Entry | Use it for | Typical trigger |
 |---|---|---|
-| <code>academic-stitcher-skill</code> | Hybrid-paper stories, claim-driven experiments, manuscript sections, structural polish, review, proposals, and the full pipeline | “Turn these modules into one research argument” |
+| <code>academic-stitcher-skill</code> | Hybrid-paper stories, claim-driven experiments, manuscript sections, structural polish, review, CS lifecycle orchestration, and 3 bundled verification scripts | “Turn these modules into one research argument / run the CS pipeline” |
 | <code>direction-feasibility-foundation-map</code> | Direction, foundation map, resource gates, and a minimum pilot | “Can this direction run?” |
+| <code>cs-novelty-and-reproduction-gate</code> | Atomic novelty checks against recent CS venues and README-first baseline repo reproduction | “Is this idea novel / reproduce this repo faithfully” |
 | <code>purpose-driven-paper-decomposition</code> | Paper triage, four-entry reading, and baseline/module/interface evidence | “Decompose these papers for reproduction” |
 | <code>variable-granularity-abc-research-architecture</code> | Reuse across papers, A/B/C, and inherited versus new work | “What did the second paper actually add?” |
-| <code>three-domain-module-search-dataflow-adaptation</code> | Cross-domain module search, dataflow, B-prime/C-prime, and train/deploy contracts | “Can this module enter the baseline?” |
-| <code>innovation-workload-dual-axis</code> | Innovation gaps, workload gaps, chapters, and experiment delivery | “Should I add a method or more experiments?” |
+| <code>three-domain-module-search-dataflow-adaptation</code> | Cross-domain module search, dataflow, B-prime/C-prime, and two-branch train/deploy contracts | “Can this module enter the baseline?” |
+| <code>innovation-workload-dual-axis</code> | Innovation gaps, workload gaps, thesis deduplication, and formal rule checks | “Should I add a method or more experiments?” |
+| <code>cs-theory-and-experiment-audit</code> | Formula/complexity/proof checks, eval-code leakage audit, and raw-log `result-to-claim` routing | “Check proofs / audit eval code / verify numbers against logs” |
+| <code>cs-latex-citation-and-figure-ops</code> | AI/ML, Systems, and Chinese thesis blueprints, 3-layer citation audit, figure specs, and double-blind checks | “Plan OSDI/NeurIPS pages / audit citations / check anonymity” |
+| <code>cs-rebuttal-and-defense-suite</code> | 200-word Kill-Argument attack, 3-gate OpenReview/ICML rebuttals, and talk/poster/defense prep | “Run Kill-Argument / draft OpenReview rebuttal / prep defense” |
 
 See [INDEX.md](INDEX.md) for the relationship map, [DIGEST.md](DIGEST.md) for the method digest, and [GLOSSARY.md](GLOSSARY.md) for shared terms.
 
@@ -275,13 +283,13 @@ academic-stitcher-skill/
     │   ├── SKILL.md
     │   ├── manifest.yaml
     │   ├── static/                # core, route, paper type, section, language
-    │   ├── references/            # planning, writing, evaluation playbooks
-    │   ├── scripts/               # local validation and maintenance scripts
-    │   └── tests/                 # 62 core route/boundary fixtures
-    └── five specialist entries/   # direction, papers, A/B/C, modules, innovation/workload
+    │   ├── references/            # planning, writing, manuscript-control, cs-pipeline-orchestration, evaluation
+    │   ├── scripts/               # validation scripts + 3 zero-dependency CS audit scripts (LaTeX/numbers/anonymity)
+    │   └── tests/                 # 66 core route/boundary fixtures + 23 deterministic unit tests
+    └── nine specialist entries/   # direction, novelty/repro, papers, A/B/C, modules, dual-axis, proof/exp audit, LaTeX/blind, rebuttal/defense
 ```
 
-The root is not a single callable skill. It is a public collection of one core base and five independent sibling entries.
+The root is not a single callable skill. It is a public collection of one core base and nine independent CS specialist entries (100% standalone, plus an optional interop bridge to external execution skills).
 
 ## Scope & Boundaries
 
@@ -325,7 +333,7 @@ and its bundled manifest, references, static assets, scripts, and validation fil
 into the Codex skills directory.
 ```
 
-### Windows PowerShell: install all six
+### Windows PowerShell: install all ten
 
 ```powershell
 $repo = "C:/path/to/academic-stitcher-skill"
@@ -338,7 +346,7 @@ Get-ChildItem (Join-Path $repo "skills") -Directory | ForEach-Object {
 }
 ```
 
-### macOS / Linux: install all six
+### macOS / Linux: install all ten
 
 ```bash
 mkdir -p "$HOME/.codex/skills"
@@ -380,14 +388,14 @@ Every entry should print:
 Skill is valid!
 ```
 
-The current candidate package contains 30 routing cases for the five sibling skills plus 62 route/boundary fixtures for the core base (v2.7.0):
+The current candidate package contains 54 routing cases across the nine sibling skills (30 original + 24 CS lifecycle cases) plus 66 route/boundary fixtures and 3 deterministic CS verification scripts for the core base (v2.8.0):
 
 | Test layer | Result |
 |---|---:|
-| should_trigger | 15 / 15 |
-| should_not_trigger | 10 / 10 |
-| edge_case | 5 / 5 |
-| Core deterministic maintenance tests | **18 / 18** |
+| should_trigger | 27 / 27 |
+| should_not_trigger | 18 / 18 |
+| edge_case | 9 / 9 |
+| Core deterministic maintenance & CS tool tests | **23 / 23** |
 
 The new <code>story-architecture</code> and <code>claim-driven-experiment</code> prompts are fixture coverage; they are not mixed with independent model blind-test results.
 
@@ -444,6 +452,7 @@ No LICENSE file is currently included at the repository root. Add an explicit li
 
 | Version | Date | Description |
 |---|---|---|
+| v4.0.0 | 2026-12-07 | Complete CS Paper Lifecycle Suite (1+9): added four zero-breakage CS specialist skills (novelty & README-first repo reproduction, theory proof & experiment leakage/Result-to-Claim audit, three-track LaTeX/3-layer citation/figure/double-blind ops, and Kill-Argument/3-gate rebuttal/defense), bundled three zero-dependency Python verification scripts, and added `references/cs-pipeline-orchestration.md` with an optional external skill interop bridge; core raised to v2.8.0 with 66 fixtures, 23/23 deterministic tests, and 54 sibling routing tests |
 | v3.4.0 | 2026-12-07 | Suite-wide quality hardening: restored stripped sections and routing/fallback tables across all five specialist skills; added unified 6-state evidence vocabulary, fixed table output contracts, anti-rationalization red-flag tables, and bidirectional handoffs with core; fixed core `manifest.yaml` route priority conflict, `ctx2skill-evaluation.md` `## Process Status` contract drift, `claim-driven-experiment.md` heading hierarchy, and maintenance script safety; core raised to v2.7.0 with 62 fixtures and 18/18 deterministic tests |
 | v3.3.1 | 2026-08-21 | Distilled the manuscript control layer: Alignment Checkpoint, terminology ledger, result placement, consistency audit, review freeze, and revision readiness; core raised to 2.6.0 with 56 fixtures |
 | v3.3.0 | 2026-08-21 | Added the S0–S8 process contract, Process Status, explicit boundaries, and 52 core fixtures |

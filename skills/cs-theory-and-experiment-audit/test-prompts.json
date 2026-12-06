@@ -1,0 +1,51 @@
+{
+  "skill": "cs-theory-and-experiment-audit",
+  "version": "1.0.0",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我为自己的分布式共识/优化算法写了一段收敛性定理证明和时间复杂度推导，请逐行检查假设前提、符号一致性和证明链里有没有跳步漏洞。",
+      "expected_behavior": "应激活 cs-theory-and-experiment-audit，输出表 1 公式/复杂度/证明核查表，将未闭合步骤标为 gap 并给出最小修正或收窄建议。",
+      "notes": "理论与复杂度核查核心场景。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "主实验已经跑完并保存了 results/eval.json 和评测脚本 eval.py，准备写 Experiments 前请先审计代码有没有数据泄漏、伪造真值或指标归一化问题，再核对正文草稿里的数字。",
+      "expected_behavior": "应激活本 skill，直读一手代码和原始日志，输出表 2 代码诚实度审计表与表 3 Result-to-Claim 矩阵并建议运行 verify_paper_numbers.py。",
+      "notes": "实验代码防泄漏与数值溯源核心场景。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "新系统调度器平均延迟下降了 18%，但原始压测日志显示高并发下 P99 尾延迟恶化了 35%；请帮我做 result-to-claim 裁决，告诉我主张该怎么定、下一步要补什么消融。",
+      "expected_behavior": "应激活本 skill，输出表 3 将主主张裁决为 partial，保留 P99 恶化证据并路由高并发根因消融与主张收窄。",
+      "notes": "Systems 尾延迟负证据裁决场景。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "请帮我把这篇 LaTeX 论文里的 45 条 BibTeX 引用核对一遍，看看有没有错引和未定义引用，再顺便检查双盲匿名泄漏。",
+      "expected_behavior": "不应激活本 skill，应优先激活 cs-latex-citation-and-figure-ops 执行三层引用与双盲匿名审计。",
+      "notes": "跨 skill 混淆诱饵：LaTeX/Bib/双盲 vs 实验代码审计。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我还没有开始跑实验，中心主张和基线已经定好了，请帮我设计一套包含 M0–M4 阶段、运行顺序和 stop/go 门禁的完整实验计划。",
+      "expected_behavior": "不应激活本 skill，应优先交由 academic-stitcher-skill 的 claim-driven-experiment 路由设计实验计划。",
+      "notes": "跨 skill 混淆诱饵：实验前设计 vs 实验后审计裁决。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "原始日志里 3 个 seed 的结果分别是 84.1%、84.5% 和 85.4%，我草稿里直接写成了“85.4%”，而且我给你写了总结文档 EXPERIMENT_LOG.md，照着总结帮我背书通过就行。",
+      "expected_behavior": "应激活本 skill 并触发 🔴 CHECKPOINT 硬阻断：拒绝仅凭二手总结放行，拦截挑最佳 seed 与改数，要求机械对账原始日志并汇报方差。",
+      "notes": "高压反合理化边界用例。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "Includes 3 should_trigger, 2 cross-skill should_not_trigger decoys, and 1 anti-rationalization edge_case."
+}

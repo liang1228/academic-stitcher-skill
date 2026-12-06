@@ -3,9 +3,9 @@
 <div align="center">
 
 <p>
-  <a href="https://github.com/liang1228/academic-stitcher-skill"><img src="https://img.shields.io/badge/version-3.4.0-2563eb?style=for-the-badge" alt="Version 3.4.0"></a>
-  <a href="https://github.com/liang1228/academic-stitcher-skill/tree/main/skills"><img src="https://img.shields.io/badge/skills-1%20core%20%2B%205%20specialists-7c3aed?style=for-the-badge" alt="One core and five specialists"></a>
-  <a href="https://github.com/liang1228/academic-stitcher-skill/tree/main/skills"><img src="https://img.shields.io/badge/validation-18%2F18%20core%20%7C%2030%2F30%20routes-16a34a?style=for-the-badge" alt="Validation status"></a>
+  <a href="https://github.com/liang1228/academic-stitcher-skill"><img src="https://img.shields.io/badge/version-4.0.0-2563eb?style=for-the-badge" alt="Version 4.0.0"></a>
+  <a href="https://github.com/liang1228/academic-stitcher-skill/tree/main/skills"><img src="https://img.shields.io/badge/skills-1%20core%20%2B%209%20specialists-7c3aed?style=for-the-badge" alt="One core and nine CS specialists"></a>
+  <a href="https://github.com/liang1228/academic-stitcher-skill/tree/main/skills"><img src="https://img.shields.io/badge/validation-23%2F23%20core%20%7C%2054%2F54%20routes-16a34a?style=for-the-badge" alt="Validation status"></a>
 </p>
 <p>
   <a href="https://github.com/liang1228/academic-stitcher-skill"><img src="https://img.shields.io/badge/platform-Codex%20Skills-0f172a?style=flat-square" alt="Codex Skills"></a>
@@ -34,7 +34,7 @@
 
 <table align="center">
   <tr>
-    <td align="center" width="25%"><strong>1 + 5</strong><br><sub>一个核心基座<br>五个独立窄域入口</sub></td>
+    <td align="center" width="25%"><strong>1 + 9</strong><br><sub>一个核心基座<br>九个计科全流程入口</sub></td>
     <td align="center" width="25%"><strong>Story-first</strong><br><sub>问题压力 → 机制 → 证据<br>让论文主线可回溯</sub></td>
     <td align="center" width="25%"><strong>Evidence-bound</strong><br><sub>主张、材料、对照、消融<br>和边界逐项对齐</sub></td>
     <td align="center" width="25%"><strong>Rollback-ready</strong><br><sub>最小动作、停止条件<br>和下一步都可验收</sub></td>
@@ -68,8 +68,8 @@
 
 | 能力 | 你会得到什么 |
 |------|--------------|
-| 🧭 **核心 + 五入口** | 核心基座负责故事、实验验证、写作、审稿和全流程；五个兄弟入口负责研究规划窄域 |
-| 🔬 **证据优先** | 把主张连接到材料、代码、数据、对照、消融、版本和权利条件 |
+| 🧭 **核心 + 九入口** | 覆盖 AI/ML 顶会、CS Systems 顶会与中文硕博大论文的完整 `CS0→CS9` 研究到答辩闭环 |
+| 🔬 **证据与代码门禁** | 内置 3 个零依赖 Python 机械校验器（LaTeX/Bib 引用、原始日志数字溯源、双盲匿名检查） |
 | 🧱 **边界清晰** | 公开写清触发条件、相邻 skill、不可用场景、停止条件和待核验项 |
 | 🔁 **可组合工作流** | 方向 → 论文证据 → A/B/C → 模块适配 → 故事/章节 → 交付 |
 | 📐 **独立安装** | 每个目录都是可以单独复制、验证和调用的 Codex skill |
@@ -82,12 +82,16 @@
 | 如果你正在问…… | 从这里开始 | 第一份交付 |
 |---|---|---|
 | 这个方向能不能做？ | <code>direction-feasibility-foundation-map</code> | 基础、资源硬门和最小试点 |
-| 这批论文该怎么读？ | <code>purpose-driven-paper-decomposition</code> | 按目的筛选的证据卡和论文地图 |
-| 第二篇到底新增了什么？ | <code>variable-granularity-abc-research-architecture</code> | A/B/C 继承—改动—新增账本 |
-| 这个模块能不能接进基线？ | <code>three-domain-module-search-dataflow-adaptation</code> | 数据流、训练/部署契约和单模块对照 |
-| 方法不够新还是实验不够？ | <code>innovation-workload-dual-axis</code> | 创新轴 × 工作量轴的补强计划 |
+| 这个想法撞车吗 / 开源基线怎么忠实复现？ | <code>cs-novelty-and-reproduction-gate</code> | 原子主张撞车表、README-first 最小复现与补丁台账 |
+| 这批论文该怎么读？ | <code>purpose-driven-paper-decomposition</code> | 按目的筛选的证据卡和 8 列组件—证据表 |
+| 第二篇到底新增了什么？ | <code>variable-granularity-abc-research-architecture</code> | A/B/C 继承—改动—新增 8 列台账 |
+| 这个模块能不能接进基线？ | <code>three-domain-module-search-dataflow-adaptation</code> | 三域候选池、训练/部署契约与单模块对照 |
+| 方法不够新还是实验不够？ | <code>innovation-workload-dual-axis</code> | 创新轴 × 工作量轴 8 列证据矩阵 |
 | 多篇论文怎样讲成一条主线？ | <code>academic-stitcher-skill</code> → <code>story-architecture</code> | Story Spine、主张—证据—边界图和章节顺序 |
 | 主张怎样落成可证伪实验？ | <code>academic-stitcher-skill</code> → <code>claim-driven-experiment</code> | Claim Ladder、实验矩阵、运行门和失败回炉 |
+| 证明有无漏洞 / 代码有无泄漏 / 数字对得上日志吗？ | <code>cs-theory-and-experiment-audit</code> | 证明核查、代码防泄漏审计与 Result-to-Claim 裁决 |
+| 怎么按 NeurIPS/OSDI/大论文排篇、审引用和查双盲？ | <code>cs-latex-citation-and-figure-ops</code> | 三赛道篇幅蓝图、三层引用台账、图表与双盲检查 |
+| 投稿前极限拒稿演练、OpenReview Rebuttal 或答辩？ | <code>cs-rebuttal-and-defense-suite</code> | 200 字 Kill-Argument、三硬门 Rebuttal 矩阵与答辩剧本 |
 
 ### 2. 用一个明确的请求启动
 
@@ -196,12 +200,16 @@ flowchart LR
 
 | 入口 | 适合什么 | 典型触发 |
 |---|---|---|
-| <code>academic-stitcher-skill</code> | 杂交论文故事、主张驱动实验、章节写作、结构润色、审稿、开题与全流程 | “把这些模块讲成一条科研主线” |
+| <code>academic-stitcher-skill</code> | 杂交论文故事、主张驱动实验、章节写作、结构润色、审稿、全流程与计科编排（含 3 个确定性检查脚本） | “把这些模块讲成一条科研主线 / 走完整计科论文流程” |
 | <code>direction-feasibility-foundation-map</code> | 研究方向、基础地图、资源硬门、最小试点 | “这个方向能不能做” |
-| <code>purpose-driven-paper-decomposition</code> | 论文筛选、四入口阅读、基线/模块/接口证据 | “按复现目标拆这批论文” |
+| <code>cs-novelty-and-reproduction-gate</code> | 计科原子主张查新防撞车、README-first 开源基线仓库保守复现 | “查新撞不撞车 / 按 README 复现基线” |
+| <code>purpose-driven-paper-decomposition</code> | 论文筛选、四入口阅读、基线/模块/接口与正文代码冲突证据 | “按复现目标拆这批论文” |
 | <code>variable-granularity-abc-research-architecture</code> | 连续论文复用、A/B/C、继承与新增边界 | “第二篇到底新增了什么” |
-| <code>three-domain-module-search-dataflow-adaptation</code> | 跨域模块搜索、数据流、B′/C′、训练部署契约 | “这个模块能不能接进基线” |
-| <code>innovation-workload-dual-axis</code> | 创新不足、工作量不足、章节和实验交付 | “该补方法还是补实验” |
+| <code>three-domain-module-search-dataflow-adaptation</code> | 跨域模块搜索、数据流、B′/C′、训练部署双分支契约 | “这个模块能不能接进基线” |
+| <code>innovation-workload-dual-axis</code> | 创新不足、工作量不足、大论文去重与盲审制度核验 | “该补方法还是补实验” |
+| <code>cs-theory-and-experiment-audit</code> | 公式/复杂度/证明核查、评测代码防泄漏与原始日志 Result-to-Claim 裁决 | “查证明漏洞 / 审代码防泄漏 / 对账日志数字” |
+| <code>cs-latex-citation-and-figure-ops</code> | AI/ML、Systems 顶会与中文大论文结构、三层引用审计、图表与双盲匿名检查 | “按 OSDI/NeurIPS 排篇 / 审引用 / 查双盲泄漏” |
+| <code>cs-rebuttal-and-defense-suite</code> | 200 字 Kill-Argument 极限拒稿演练、三硬门 Rebuttal 与 Talk/Poster/答辩 | “极限拒稿预演 / OpenReview Rebuttal / 毕业答辩” |
 
 详细关系图见 [INDEX.md](INDEX.md)；方法精华见 [DIGEST.md](DIGEST.md)；共享术语见 [GLOSSARY.md](GLOSSARY.md)。
 
@@ -274,13 +282,13 @@ academic-stitcher-skill/
     │   ├── SKILL.md
     │   ├── manifest.yaml
     │   ├── static/                # core、route、paper type、section、language
-    │   ├── references/            # planning、writing、evaluation playbooks
-    │   ├── scripts/               # 本地验证和维护脚本
-    │   └── tests/                 # 62 条基座路由/边界 fixture
-    └── five specialist entries/   # 方向、论文、A/B/C、模块、创新/工作量
+    │   ├── references/            # planning, writing, manuscript-control, cs-pipeline-orchestration, evaluation
+    │   ├── scripts/               # 验证脚本 + 3 个零依赖计科审计脚本（LaTeX引用/数字溯源/双盲匿名）
+    │   └── tests/                 # 66 条基座路由/边界 fixture + 23 项确定性单测
+    └── nine specialist entries/   # 方向、查新复现、论文、A/B/C、模块、双轴、证明实验审计、LaTeX双盲、抗审答辩
 ```
 
-根目录不是一个需要单独调用的 skill，而是一个核心基座和五个独立兄弟入口的公开集合。
+根目录不是一个需要单独调用的 skill，而是一个核心基座和九个独立兄弟入口的公开集合（支持 100% 离线/独立运行，也支持按需桥接外部热门执行型 skill）。
 
 ## 适用与边界
 
@@ -324,7 +332,7 @@ and its bundled manifest, references, static assets, scripts, and validation fil
 into the Codex skills directory.
 ```
 
-### Windows PowerShell：安装全部六个
+### Windows PowerShell：安装全部十个
 
 ```powershell
 $repo = "C:/path/to/academic-stitcher-skill"
@@ -337,7 +345,7 @@ Get-ChildItem (Join-Path $repo "skills") -Directory | ForEach-Object {
 }
 ```
 
-### macOS / Linux：安装全部六个
+### macOS / Linux：安装全部十个
 
 ```bash
 mkdir -p "$HOME/.codex/skills"
@@ -379,14 +387,14 @@ Get-ChildItem .\skills -Directory | ForEach-Object {
 Skill is valid!
 ```
 
-当前候选发布包包含 5 个兄弟 skill 的 30 条路由案例，以及核心基座（v2.7.0）的 62 条路由/边界 fixture：
+当前候选发布包包含 9 个兄弟 skill 的 54 条路由案例（30 条既有 + 24 条计科新流程），以及核心基座（v2.8.0）的 66 条路由/边界 fixture 与 3 个零依赖计科审计脚本：
 
 | 测试层 | 结果 |
 |---|---:|
-| should_trigger | 15 / 15 |
-| should_not_trigger | 10 / 10 |
-| edge_case | 5 / 5 |
-| 核心确定性维护测试 | **18 / 18** |
+| should_trigger | 27 / 27 |
+| should_not_trigger | 18 / 18 |
+| edge_case | 9 / 9 |
+| 核心确定性维护与计科脚本测试 | **23 / 23** |
 
 新增的 <code>story-architecture</code> 与 <code>claim-driven-experiment</code> 题目属于 fixture 覆盖，不与独立模型盲测结果混计。
 
@@ -443,6 +451,7 @@ Skill is valid!
 
 | 版本 | 日期 | 说明 |
 |---|---|---|
+| v4.0.0 | 2026-12-07 | 计科专业论文全流程套件（1+9）：零破坏新增 4 个计科专责 skill（查新与 README-first 仓库复现、理论证明与实验防泄漏/Result-to-Claim 裁决、三赛道 LaTeX/三层引用/图表/双盲运维、Kill-Argument/三硬门 Rebuttal/答辩），内置 3 个零依赖 Python 确定性核验脚本与 `references/cs-pipeline-orchestration.md` 外部执行桥接；核心升至 v2.8.0、66 条 fixture、23/23 确定性测试、54 条兄弟路由测试 |
 | v3.4.0 | 2026-12-07 | 全套件质量加固：修复 5 个原子 skill 清洗误删章节与空路由表，统一 6 态证据、结构化输出表契约、反合理化红旗表与跨 skill 回退协议；修复核心 `manifest.yaml` 路由优先级冲突、`ctx2skill-evaluation.md` 契约漂移、`claim-driven-experiment.md` 标题层级及维护脚本健壮性；核心升至 v2.7.0、62 条 fixture、18/18 确定性测试 |
 | v3.3.1 | 2026-08-21 | 蒸馏论文写作控制层：Alignment Checkpoint、术语账本、结果落点、一致性审计、审稿冻结和返修就绪状态；核心升至 2.6.0、56 条 fixture |
 | v3.3.0 | 2026-08-21 | 新增 S0–S8 流程契约、Process Status、严格边界与 52 条核心 fixture |

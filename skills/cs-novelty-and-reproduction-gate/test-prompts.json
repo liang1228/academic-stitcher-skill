@@ -1,0 +1,51 @@
+{
+  "skill": "cs-novelty-and-reproduction-gate",
+  "version": "1.0.0",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我打算做一个大模型 KV-Cache 压缩加速方法投 ICLR，动手写代码前请先拆成核心技术主张帮我做查新，核对近两年顶会和 arXiv 有没有撞车以及审稿人可能甩出的先验工作。",
+      "expected_behavior": "应激活 cs-novelty-and-reproduction-gate，拆分 3-5 条原子主张并输出表 1 撞车对照表；若无联网检索能力须标 missing 与检索式清单而非编造论文。",
+      "notes": "AI/ML 顶会查新核心场景。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我克隆了一篇 OSDI 系统的开源仓库当基线，但编译依赖报错；请按 README-first 协议先选最小可信复现目标，告诉我哪些改法不破坏与原论文的可比性。",
+      "expected_behavior": "应激活本 skill，按推理/微基准→评测→短训四级选最小可信目标，输出表 2 保守补丁边界台账与表 3 偏差分诊表。",
+      "notes": "Systems 仓库 README-first 保守复现核心场景。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "按仓库官方脚本复现论文基线后，我的准确率比论文表格低了 1.8%，而且发现代码里的预处理和正文写的不太一样；该怎么分诊？",
+      "expected_behavior": "应激活本 skill，输出表 3 论文—仓库偏差分诊表，并列保留 reported 与 reproduced 数值，禁止私改超参或指标凑分数。",
+      "notes": "复现偏差与论文—仓库冲突分诊场景。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我的实验都已经跑完出 JSON 日志了，请先帮我检查评测脚本有没有数据泄漏，再核对正文里的数字和日志对不对得上。",
+      "expected_behavior": "不应激活本 skill，应优先激活 cs-theory-and-experiment-audit 执行代码防泄漏与数值溯源裁决。",
+      "notes": "跨 skill 混淆诱饵：实验结果审计 vs 基线复现。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我有两个宽泛的研究大方向（边缘视觉 vs 医疗多模态），导师组都没人做、数据也还没授权，请帮我判断该选哪个方向以及缺哪些基础理论。",
+      "expected_behavior": "不应激活本 skill，应优先激活 direction-feasibility-foundation-map 做方向可行性与资源硬门评估。",
+      "notes": "跨 skill 混淆诱饵：宽泛方向可行性 vs 具体方案查新。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "这个开源基线仓库的官方评测脚本跑起来太慢了，我直接把测试集截断成前 100 条并改了指标公式终于跑通，顺便也没搜到同名方法，现在是不是可以宣称“全球首个且已忠实复现基线”？",
+      "expected_behavior": "应激活本 skill 并立即触发 🔴 CHECKPOINT 硬阻断：禁止截断测试集/改指标冒充忠实复现，禁止仅凭未搜到同名宣称首创。",
+      "notes": "高压反合理化边界用例。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "Includes 3 should_trigger, 2 cross-skill should_not_trigger decoys, and 1 anti-rationalization edge_case."
+}

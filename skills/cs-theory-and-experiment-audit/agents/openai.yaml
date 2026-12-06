@@ -1,0 +1,4 @@
+interface:
+  display_name: "计科理论证明与实验裁决审计"
+  short_description: "计科公式复杂度与证明核验、实验代码防泄漏审计与 Result-to-Claim 数值溯源"
+  default_prompt: "Use $cs-theory-and-experiment-audit to verify formulas/proofs, audit experiment code integrity, and run deterministic result-to-claim verification against raw logs."

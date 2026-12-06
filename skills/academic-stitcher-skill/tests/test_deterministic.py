@@ -204,7 +204,7 @@ class DeterministicReleaseTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         payload = json.loads(result.stdout)
         self.assertTrue(payload["ok"])
-        self.assertEqual(payload["version"], "2.7.0")
+        self.assertEqual(payload["version"], "2.8.0")
 
     def test_package_validator_default_root_from_external_cwd(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -212,7 +212,7 @@ class DeterministicReleaseTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             payload = json.loads(result.stdout)
             self.assertTrue(payload["ok"])
-            self.assertEqual(payload["version"], "2.7.0")
+            self.assertEqual(payload["version"], "2.8.0")
 
     def test_process_contract_is_always_loaded_and_has_strict_lifecycle(self) -> None:
         manifest = yaml.safe_load((ROOT / "manifest.yaml").read_text(encoding="utf-8"))
@@ -315,10 +315,146 @@ class DeterministicReleaseTests(unittest.TestCase):
 
     def test_fixtures_cover_all_axes_and_normalize_negative_routes(self) -> None:
         cases = json.loads((ROOT / "tests/test-prompts.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(cases), 62)
+        self.assertGreaterEqual(len(cases), 66)
         for case in cases:
             if not case.get("should_trigger"):
                 self.assertIsNone(case.get("expected_route"), f"{case['id']} must use null expected_route")
+
+    def test_cs_pipeline_orchestration_reference_is_declared_and_bounded(self) -> None:
+        manifest = yaml.safe_load((ROOT / "manifest.yaml").read_text(encoding="utf-8"))
+        paths = {entry["path"] for entry in manifest["references"]["on_demand"]}
+        self.assertIn("references/cs-pipeline-orchestration.md", paths)
+        text = (ROOT / "references/cs-pipeline-orchestration.md").read_text(encoding="utf-8")
+        for required in (
+            "CS0",
+            "CS9",
+            "Track A: AI / ML / CV / NLP",
+            "Track B: CS Systems / Net / Sec / SE",
+            "Track C: Chinese Master / PhD Thesis",
+            "audit_latex_citations.py",
+            "verify_paper_numbers.py",
+            "check_submission_anonymity.py",
+            "Optional External Execution Skill Interop Bridge",
+        ):
+            self.assertIn(required, text)
+
+    def test_cs_audit_scripts_included_in_context_pack(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "pack.jsonl"
+            result = run_script("build_ctx2skill_input.py", "--root", str(ROOT), "--output", str(output))
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            included = json.loads(output.read_text(encoding="utf-8"))["metadata"]["included_files"]
+            for rel in (
+                "references/cs-pipeline-orchestration.md",
+                "scripts/audit_latex_citations.py",
+                "scripts/verify_paper_numbers.py",
+                "scripts/check_submission_anonymity.py",
+            ):
+                self.assertIn(rel, included)
+
+    def test_audit_latex_citations_pass_and_detect_errors(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            ok_dir = Path(tmp) / "clean_paper"
+            ok_dir.mkdir()
+            (ok_dir / "main.tex").write_text(
+                "\\section{Intro}\\label{sec:intro}\nSee \\cite{smith2025} and Section~\\ref{sec:intro}.\n",
+                encoding="utf-8",
+            )
+            (ok_dir / "refs.bib").write_text(
+                "@inproceedings{smith2025,\n  author={Alice Smith},\n  title={Fast Systems},\n  year={2025}\n}\n",
+                encoding="utf-8",
+            )
+            r_ok = run_script("audit_latex_citations.py", str(ok_dir), "--json")
+            self.assertEqual(r_ok.returncode, 0, r_ok.stdout + r_ok.stderr)
+            self.assertTrue(json.loads(r_ok.stdout)["ok"])
+
+            bad_dir = Path(tmp) / "broken_paper"
+            bad_dir.mkdir()
+            (bad_dir / "main.tex").write_text(
+                "\\cite{smith2025,ghost2026} \\ref{fig:missing}\n", encoding="utf-8"
+            )
+            (bad_dir / "refs.bib").write_text(
+                "@article{smith2025, author={A}, title={T}, year={2025}}\n"
+                "@article{smith2025, author={A}, title={TODO}, year={2025}}\n",
+                encoding="utf-8",
+            )
+            r_bad = run_script("audit_latex_citations.py", str(bad_dir), "--json")
+            self.assertNotEqual(r_bad.returncode, 0)
+            payload = json.loads(r_bad.stdout)
+            self.assertFalse(payload["ok"])
+            self.assertIn("ghost2026", payload["missing_citations"])
+            self.assertIn("fig:missing", payload["missing_refs"])
+
+    def test_verify_paper_numbers_verified_and_hallucinated(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            proj = Path(tmp)
+            res_dir = proj / "results"
+            res_dir.mkdir()
+            (res_dir / "eval.json").write_text(
+                json.dumps({"acc": 0.8471, "p99_ms": 12.4}), encoding="utf-8"
+            )
+            (res_dir / "ablation.csv").write_text("variant,f1\nours,91.2\n", encoding="utf-8")
+
+            good_claims = proj / "good.json"
+            good_claims.write_text(
+                json.dumps(
+                    [
+                        {"id": "c1", "value": "84.71%", "source": "results/eval.json", "tolerance": 1e-4},
+                        {"id": "c2", "value": "12.4", "source": "results/eval.json"},
+                        {"id": "c3", "value": "91.2", "source": "results/ablation.csv"},
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            r_ok = run_script("verify_paper_numbers.py", "--root", str(proj), "--claims", str(good_claims), "--json")
+            self.assertEqual(r_ok.returncode, 0, r_ok.stdout + r_ok.stderr)
+            self.assertEqual(json.loads(r_ok.stdout)["summary"]["verified"], 3)
+
+            bad_claims = proj / "bad.json"
+            bad_claims.write_text(
+                json.dumps(
+                    [
+                        {"id": "h1", "value": "85.3%", "source": "results/eval.json", "tolerance": 1e-4},
+                        {"id": "h2", "value": "99.0", "source": "../escape.json"},
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            r_bad = run_script("verify_paper_numbers.py", "--root", str(proj), "--claims", str(bad_claims), "--json")
+            self.assertNotEqual(r_bad.returncode, 0)
+            summary = json.loads(r_bad.stdout)["summary"]
+            self.assertEqual(summary["value_not_found"], 1)
+            self.assertEqual(summary["path_missing"], 1)
+
+    def test_check_submission_anonymity_double_blind_vs_camera_ready(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sub = Path(tmp)
+            (sub / "main.tex").write_text(
+                "\\author{Alice Smith}\n"
+                "\\affiliation{Example University}\n"
+                "Contact: alice@uni.edu\n"
+                "Code: https://github.com/alice/myrepo\n"
+                "\\section*{Acknowledgments}\nThanks.\n"
+                "Result: [missing: runtime]\n",
+                encoding="utf-8",
+            )
+            r_blind = run_script("check_submission_anonymity.py", str(sub), "--json")
+            self.assertNotEqual(r_blind.returncode, 0)
+            p_blind = json.loads(r_blind.stdout)
+            kinds = {f["kind"] for f in p_blind["findings"]}
+            self.assertIn("anonymity_author", kinds)
+            self.assertIn("anonymity_acks", kinds)
+            self.assertIn("draft_placeholder", kinds)
+
+            # Fix placeholder and check camera-ready passes while double-blind still fails
+            (sub / "main.tex").write_text(
+                "\\author{Alice Smith}\n\\section*{Acknowledgments}\nThanks.\n", encoding="utf-8"
+            )
+            r_cam = run_script("check_submission_anonymity.py", str(sub), "--camera-ready", "--json")
+            self.assertEqual(r_cam.returncode, 0, r_cam.stdout + r_cam.stderr)
+            self.assertTrue(json.loads(r_cam.stdout)["ok"])
+            r_blind2 = run_script("check_submission_anonymity.py", str(sub), "--json")
+            self.assertNotEqual(r_blind2.returncode, 0)
 
 
 if __name__ == "__main__":

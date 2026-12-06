@@ -18,6 +18,7 @@ Before Stage 1, pass the common `S0 scope` through `S4 integrity-gate` stages. E
 
 ## Gate Rules
 
+- For Computer Science conference (AI/ML or Systems) or Chinese graduate thesis pipelines, load `references/cs-pipeline-orchestration.md` to coordinate the 1+9 specialists, bundled deterministic scripts (`audit_latex_citations.py`, `verify_paper_numbers.py`, `check_submission_anonymity.py`), and optional external execution handoffs.
 - A later stage cannot repair a failed evidence or integrity gate by rhetoric.
 - Venue and institutional rules must be current and explicitly sourced.
 - Baseline selection must be comparable, not merely favorable.

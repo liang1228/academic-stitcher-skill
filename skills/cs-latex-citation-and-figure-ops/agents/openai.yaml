@@ -1,0 +1,4 @@
+interface:
+  display_name: "计科三赛道写作、引用与双盲运维"
+  short_description: "AI/ML、Systems 顶会与中文大论文结构蓝图、三层引用审计、图表规范与双盲检查"
+  default_prompt: "Use $cs-latex-citation-and-figure-ops to plan CS venue section budgets, audit citations in three layers, specify figures, and run double-blind submission checks."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "计科查新与仓库复现闸门"
+  short_description: "计科原子主张查新防撞车与 README-first 开源仓库保守复现审计流程"
+  default_prompt: "Use $cs-novelty-and-reproduction-gate to audit novelty against recent CS venues and reproduce a baseline repository README-first with patch boundaries."

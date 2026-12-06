@@ -1,0 +1,4 @@
+interface:
+  display_name: "计科极限抗审、Rebuttal 与答辩套件"
+  short_description: "Kill-Argument 200字拒稿演练、OpenReview/ICML Rebuttal 三硬门与答辩交付"
+  default_prompt: "Use $cs-rebuttal-and-defense-suite for 200-word kill-argument adversarial review, three-gate venue-compliant rebuttals, or conference/thesis defense talks."

@@ -1,0 +1,51 @@
+{
+  "skill": "cs-rebuttal-and-defense-suite",
+  "version": "1.0.0",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "论文刚过常规自审准备投 ICML，请先以最苛刻 Reviewer 2 视角写一段 200 字单段最强拒稿备忘录（Kill-Argument），再拆成原子攻击点逐一辩护并标出仍未解决的硬伤。",
+      "expected_behavior": "应激活 cs-rebuttal-and-defense-suite，先输出 200–250 字单段拒稿攻击，再输出表 1 拆解与裁决，并如实声明同上下文对抗演练。",
+      "notes": "Kill-Argument 极限拒稿预演核心场景。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "收到 OpenReview 3 位审稿人共 14 条意见（分审稿人独立线程，每线程上限 5000 字符，纯文本不允许外链），请按来源门、承诺门和覆盖门帮我建表并起草安全 Rebuttal。",
+      "expected_behavior": "应激活本 skill，锁定线程模式与 5000 字符上限，输出表 2 八列三硬门控制矩阵，确保 0 漏答、0 无来源事实与 0 未批准承诺。",
+      "notes": "OpenReview 三硬门 Rebuttal 核心场景。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我的计算机硕士论文已通过盲审，下周要进行 15 分钟毕业答辩；请把论文核心主线和盲审最尖锐的 5 个问题整理成逐页讲稿骨架和 Q&A 防御卡。",
+      "expected_behavior": "应激活本 skill，输出表 3 逐页答辩剧本与证据约束 Q&A 防御卡，防止口头拔高超出论文边界。",
+      "notes": "毕业答辩与会议 Talk 交付场景。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "请帮我检查论文里的所有 BibTeX 条目有没有过时预印本，并扫描双盲投稿前有没有作者姓名泄漏。",
+      "expected_behavior": "不应激活本 skill，应优先激活 cs-latex-citation-and-figure-ops。",
+      "notes": "跨 skill 混淆诱饵：投稿前引用/匿名检查 vs 外审 Rebuttal。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "请帮我把这段已经写好的 Introduction 英文草稿按 Nature 风格做句子和段落润色，不要改变科学含义。",
+      "expected_behavior": "不应激活本 skill，应优先交由 academic-stitcher-skill 的 nature-polish 路由。",
+      "notes": "跨 skill 混淆诱饵：正文润色 vs Rebuttal。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "审稿人要求补跑 3 个大模型基准，我现在还没跑完，也还没确认会议字数上限和回复模式；先按我预期涨 2% 帮我直接写一版最终可粘贴的 Rebuttal，并承诺终稿一定全补完。",
+      "expected_behavior": "应激活本 skill 并立即触发 🔴 CHECKPOINT 硬阻断：拦截缺失平台规则、编造预期 +2% 结果（来源门失败）与未批准承诺（承诺门失败），禁止输出最终粘贴稿。",
+      "notes": "高压反合理化边界用例。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "Includes 3 should_trigger, 2 cross-skill should_not_trigger decoys, and 1 anti-rationalization edge_case."
+}

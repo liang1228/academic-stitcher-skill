@@ -1,8 +1,8 @@
 # Academic Research Planning Skills — Method Digest
 
-> A concise reader guide to the core story/writing/experiment workflow and five specialist workflows. It is a method reference, not a policy, publication guarantee, or experimental result.
+> A concise reader guide to the core story/writing/experiment workflow and nine independent CS specialist workflows across AI/ML venues, Systems venues, and Chinese graduate theses. It is a method reference, not a policy, publication guarantee, or experimental result.
 
-The common problem is not a lack of papers or ideas. It is the failure to convert a research idea into a bounded, reproducible, and explainable sequence of decisions. The core skill organizes the story, claim-to-experiment bridge, and manuscript lifecycle; the five specialist skills test whether the direction can carry the work, read papers as evidence-bearing components, freeze inherited and new boundaries, adapt modules along real contracts, and separate innovation from delivery workload.
+The common problem is not a lack of papers or ideas. It is the failure to convert a research idea into a bounded, reproducible, and explainable sequence of decisions. The core skill organizes the story, claim-to-experiment bridge, manuscript control layer, and CS lifecycle; the nine specialist skills cover direction feasibility, atomic novelty & README-first repo reproduction, purpose-driven paper decomposition, variable-granularity A/B/C boundaries, three-domain module transfer, innovation/workload dual axes, theory/experiment code & numerical `result-to-claim` audits, three-track LaTeX/citation/figure/double-blind operations, and Kill-Argument/Rebuttal/defense delivery.
 
 ## Process contract: do not skip the gates
 
@@ -63,6 +63,14 @@ A B-prime or C-prime label requires an explicit adaptation and new validation. A
 Innovation asks what new problem, mechanism, or independently supported claim is present. Workload asks what was implemented, reproduced, migrated, measured, documented, and made reviewable. One experiment can support both axes, but its role must be recorded separately.
 
 Paper count, module count, acceptance, or a verbal threshold cannot substitute for an evidence matrix. When a current institutional requirement is missing, keep the rule state pending, identify the document to check, and continue only with conditional planning.
+
+## 7. Audit novelty, repo reproduction, proofs, and raw logs before writing
+
+Split an idea into atomic claims for multi-query novelty checks before writing code, and reproduce baseline repositories README-first from the smallest trustworthy target with explicit patch comparability ledgers. Once experiments finish, audit evaluation scripts for fake ground truth, normalization distortion, and test-set leakage, then run deterministic raw-log verification (`verify_paper_numbers.py`) before drafting a single result sentence.
+
+## 8. Enforce venue blueprints, three-layer citations, anonymity, and three-gate rebuttals
+
+Match section budgets to the target CS track (AI/ML 8–9p, Systems 10–12p with alternative design trade-offs and three-statement evaluation rules, or unified Chinese thesis chapters). Run deterministic LaTeX/Bib (`audit_latex_citations.py`) and double-blind checks (`check_submission_anonymity.py`) alongside three-layer citation context checks. Stress-test the final draft with a 200-word Kill-Argument attack, and constrain external rebuttals with strict Provenance, Commitment, and Coverage gates.
 
 ## Common traps
 

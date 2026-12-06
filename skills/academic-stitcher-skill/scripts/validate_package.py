@@ -12,7 +12,7 @@ from pathlib import Path
 import yaml
 
 
-EXPECTED_VERSION = "2.7.0"
+EXPECTED_VERSION = "2.8.0"
 DEFAULT_ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_TOP_LEVEL = {
     "SKILL.md",

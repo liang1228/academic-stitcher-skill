@@ -26,7 +26,10 @@ The skill may help design or communicate research. It does not turn a component 
 6. Load a reference only when its manifest condition is met. For section drafting,
    structural polishing, Results placement, multi-round consistency, reviewer
    lenses, or revision statuses, load `references/manuscript-control.md` before
-   substantive work.
+   substantive work. For end-to-end CS conference/thesis orchestration (AI/ML,
+   Systems, or Chinese thesis), deterministic LaTeX/number/anonymity checks, or
+   optional external execution skill handoffs, load
+   `references/cs-pipeline-orchestration.md`.
 7. State the detected axes in one compact line before substantive output, then emit the required process card.
 
 Do not load all fragments or references by default.
@@ -56,15 +59,19 @@ Collision rules:
 
 ## Specialist Ecosystem Handoffs
 
-When installed alongside the five specialist sibling skills, delegate narrow upstream tasks only if the exact target slug is reachable in the current runtime and the user confirms; otherwise stay in the matching core route with an explicit local gap ledger:
+When installed alongside the nine specialist sibling skills, delegate narrow CS lifecycle tasks only if the exact target slug is reachable in the current runtime and the user confirms; otherwise stay in the matching core route with an explicit local gap ledger:
 
-| Narrow upstream need | Specialist slug | Local fallback inside core |
+| Narrow CS lifecycle need | Specialist slug | Local fallback inside core |
 | --- | --- | --- |
 | Direction feasibility, foundation gaps, or resource hard gates | `direction-feasibility-foundation-map` | Scope constraints and minimum-pilot gate in `stitch-plan` |
+| Atomic novelty check or README-first baseline repo reproduction | `cs-novelty-and-reproduction-gate` | Apply Baseline Gate and provenance checks in `stitch-plan` |
 | Triage many papers or audit paper-vs-code component provenance | `purpose-driven-paper-decomposition` | Build comparable-paper matrix and provenance gaps in `stitch-plan` |
 | Redraw nested-reuse `A*` envelope and inherited-vs-new boundary | `variable-granularity-abc-research-architecture` | Freeze Inheritance And Change Ledger before contribution language |
 | Cross-domain module search, dataflow, train/deploy contract, `B′/C′` | `three-domain-module-search-dataflow-adaptation` | Apply Module Compatibility And Change Ledger in `stitch-plan` |
 | Separate innovation evidence from auditable thesis/review workload | `innovation-workload-dual-axis` | Separate contribution vs. workload axes in `proposal-thesis` |
+| Formula/proof check, eval-code leakage audit, raw-log `result-to-claim` | `cs-theory-and-experiment-audit` | Run `scripts/verify_paper_numbers.py` and failure reflux in `claim-driven-experiment` |
+| AI/ML, Systems, or thesis blueprint, 3-layer citation audit, figure spec, double-blind check | `cs-latex-citation-and-figure-ops` | Run `audit_latex_citations.py`, `check_submission_anonymity.py`, and `references/manuscript-control.md` |
+| 200-word Kill-Argument attack, 3-gate OpenReview/ICML rebuttal, talk/defense deck | `cs-rebuttal-and-defense-suite` | Run multi-lens audit and revision readiness tracker in `reviewer-audit` |
 
 ## Evidence States
 

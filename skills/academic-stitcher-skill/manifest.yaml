@@ -1,5 +1,5 @@
 name: academic-stitcher-skill
-version: 2.7.0
+version: 2.8.0
 description: >
   Declarative gated router for evidence-bound research planning, manuscript
   work, reviewer audit, thesis/proposal workflows, and skill regression testing.
@@ -84,5 +84,7 @@ references:
       path: references/writing-suite.md
     - condition: creates or rebuilds sections, restructures a multi-round manuscript, allocates Results across main text/SI, audits reviewer lenses, prepares revision statuses, or places observed experiment blocks into a paper
       path: references/manuscript-control.md
+    - condition: orchestrates an end-to-end CS conference or thesis workflow across AI/ML, Systems, or Chinese thesis tracks, runs bundled LaTeX/number/anonymity checks, or bridges to optional external execution skills
+      path: references/cs-pipeline-orchestration.md
     - condition: asks to evaluate, maintain, distill, regression-test, or optimize a skill package with Ctx2Skill-style loops
       path: references/ctx2skill-evaluation.md
