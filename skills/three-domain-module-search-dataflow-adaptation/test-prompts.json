@@ -1,6 +1,6 @@
 {
   "skill": "three-domain-module-search-dataflow-adaptation",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -44,8 +44,22 @@
       "prompt": "我还没有稳定复现基线，但已经找到几个看起来很强的模块，能不能先把它们组合起来试？",
       "expected_behavior": "不应直接激活本 skill 执行迁移；应先要求建立可复现基线或转到基线复现/论文拆解流程，再谈模块接入。",
       "notes": "边界：有模块兴趣，但缺少本 skill 的前置基线。"
+    },
+    {
+      "id": "should-trigger-en-01",
+      "type": "should_trigger",
+      "prompt": "Our video-captioning baseline is already stably reproduced. Help me shortlist candidate modules across general, in-domain, and adjacent domains by mechanism and tensor dataflow, audit whether a candidate requiring auxiliary ground-truth labels during training still obeys our deployment inference contract, and specify the single-module B-prime adaptation ledger and rollback gate.",
+      "expected_behavior": "应激活 three-domain-module-search-dataflow-adaptation，建立三域候选池、区分训练期与部署期契约并设计单模块 B′ 改动台账与回滚条件。",
+      "notes": "纯英文三域模块搜索与训练/部署契约适配核心场景（v4.1.0 新增）。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我刚把目标基线的官方 GitHub 仓库拉到本地，但 PyTorch 版本不兼容导致官方评测脚本跑不起来；请按 README-first 协议帮我决定先跑推理验证还是评测验证，并列出哪些最小依赖补丁不会破坏与原论文的可比性。",
+      "expected_behavior": "不应激活 three-domain-module-search-dataflow-adaptation，应优先激活 cs-novelty-and-reproduction-gate 先完成开源基线仓库的 README-first 最小复现与补丁边界审计。",
+      "notes": "1+9 跨技能混淆诱饵：已有稳定基线后的模块迁移 vs 开源基线仓库复现闸门。"
     }
   ],
   "minimum_pass_rate": 0.8,
-  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case；每个 skill 至少一条 should_not_trigger 是同书兄弟 skill 的跨 skill 混淆测试。"
+  "notes": "v0.2.0 (v4.1.0 CS Paper Suite): 8 cases = 4 should_trigger (incl. 1 pure-English top-venue prompt), 3 should_not_trigger (incl. 1+9 cross-skill collision decoys), and 1 edge_case; Darwin/Cangjie compatible."
 }

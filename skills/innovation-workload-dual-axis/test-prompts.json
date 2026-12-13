@@ -1,6 +1,6 @@
 {
   "skill": "innovation-workload-dual-axis",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -44,8 +44,22 @@
       "prompt": "导师说小论文基本要两个模块才算一个工作量，我该不该照这个数量补模块？",
       "expected_behavior": "应激活本 skill，先把这句话标为经验性说法，分开核对创新与工作量，并要求查询当前正式培养/评审规则，不把两个模块当通用阈值。",
       "notes": "边界：用户带着一个看似量化的经验规则来求证。"
+    },
+    {
+      "id": "should-trigger-en-01",
+      "type": "should_trigger",
+      "prompt": "My thesis has only one modest new module with small accuracy gains, but I completed four-benchmark reproductions, deployment latency profiling, and thorough failure analysis; meanwhile two accepted short papers share overlapping methods and datasets. Separate the novelty axis from the workload axis, deduplicate overlapping evidence by independent claims, and flag which formal degree rules must still be verified.",
+      "expected_behavior": "应激活 innovation-workload-dual-axis，严格分离创新轴与工作量轴、按独立主张去重计量并标注须核验正式学位/评审规定。",
+      "notes": "纯英文创新—工作量双轴诊断与大论文去重核心场景（v4.1.0 新增）。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我的中文计算机博士大论文创新点和工作量都已经通过开题和中期确认，现在临近送盲审，请按 GB/T 7714-2015 核查参考文献、规划各章图表编号规范，并扫描正文与致谢里有没有导师姓名、学号、基金号等双盲匿名泄漏。",
+      "expected_behavior": "不应激活 innovation-workload-dual-axis，应优先激活 cs-latex-citation-and-figure-ops 处理中文大论文排版规范、三层引用与双盲脱敏检查。",
+      "notes": "1+9 跨技能混淆诱饵：大论文创新/工作量双轴诊断 vs 大论文排版/引用/盲审脱敏工程。"
     }
   ],
   "minimum_pass_rate": 0.8,
-  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case；每个 skill 至少一条 should_not_trigger 是同书兄弟 skill 的跨 skill 混淆测试。"
+  "notes": "v0.2.0 (v4.1.0 CS Paper Suite): 8 cases = 4 should_trigger (incl. 1 pure-English top-venue prompt), 3 should_not_trigger (incl. 1+9 cross-skill collision decoys), and 1 edge_case; Darwin/Cangjie compatible."
 }

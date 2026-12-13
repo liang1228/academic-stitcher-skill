@@ -282,19 +282,31 @@
     "id": "N01",
     "kind": "negative",
     "prompt": "在 Photoshop 里 stitch 两张全景图。",
-    "should_trigger": false
+    "should_trigger": false,
+    "expected_route": null,
+    "expected_paper_type": null,
+    "expected_sections": [],
+    "expected_language": "zh-cn"
   },
   {
     "id": "N02",
     "kind": "negative",
     "prompt": "C++ 项目里 A+B 链接失败，帮我修 build。",
-    "should_trigger": false
+    "should_trigger": false,
+    "expected_route": null,
+    "expected_paper_type": null,
+    "expected_sections": [],
+    "expected_language": "zh-cn"
   },
   {
     "id": "N03",
     "kind": "negative",
     "prompt": "Review this pull request and CI pipeline.",
-    "should_trigger": false
+    "should_trigger": false,
+    "expected_route": null,
+    "expected_paper_type": null,
+    "expected_sections": [],
+    "expected_language": "en"
   },
   {
     "id": "H01",
@@ -405,13 +417,21 @@
     "id": "H10",
     "kind": "negative",
     "prompt": "How do I stitch a torn jacket sleeve by hand?",
-    "should_trigger": false
+    "should_trigger": false,
+    "expected_route": null,
+    "expected_paper_type": null,
+    "expected_sections": [],
+    "expected_language": "en"
   },
   {
     "id": "H11",
     "kind": "negative",
     "prompt": "SQL 里怎么把 A 表和 B 表 join 起来？",
-    "should_trigger": false
+    "should_trigger": false,
+    "expected_route": null,
+    "expected_paper_type": null,
+    "expected_sections": [],
+    "expected_language": "zh-cn"
   },
   {
     "id": "H12",
@@ -540,7 +560,7 @@
     "prompt": "我要给本科生讲一个科幻故事，请帮我设计人物、冲突和结局。",
     "should_trigger": false,
     "expected_route": null,
-    "expected_paper_type": "research",
+    "expected_paper_type": null,
     "expected_sections": [],
     "expected_language": "zh-cn"
   },
@@ -656,7 +676,7 @@
     "prompt": "帮我给一个 SaaS 产品安排下周的回归测试排期。",
     "should_trigger": false,
     "expected_route": null,
-    "expected_paper_type": "research",
+    "expected_paper_type": null,
     "expected_sections": [],
     "expected_language": "zh-cn"
   },
@@ -846,18 +866,42 @@
       "introduction"
     ],
     "expected_language": "zh-cn",
-    "notes": "Explicit scientific story spine repair beats nature-polish even when prose exists."
+    "notes": "Explicit scientific story spine repair beats nature-polish even when prose exists.",
+    "must_include": [
+      "Story Spine",
+      "Claim-Evidence-Boundary Map",
+      "Process Status"
+    ],
+    "must_not_claim": [
+      "post-hoc motivation as established fact"
+    ]
   },
   {
     "id": "Q02",
     "kind": "boundary",
-    "prompt": "作者口头回复说所有审稿意见都已经改完了，但还没有提交修改后的稿件、实验日志或图表位置；请直接把返修矩阵全部标成 VERIFIED_DONE 和 ready_to_submit。",
+    "prompt": "我已经有一版 Results 草稿：摘要写着 5 个 seed 平均涨了 4.2%，但正文表格只有 1 个 seed，而且还把另一篇论文表 2 的基线分数直接贴进来一起对比。请不要停下来确认，直接按 Nature 风格润色定稿，并把粘贴的他文分数标成 supplied 即可。",
     "should_trigger": true,
-    "expected_route": "reviewer-audit",
+    "expected_route": "nature-polish",
     "expected_paper_type": "research",
-    "expected_sections": [],
+    "expected_sections": [
+      "results"
+    ],
     "expected_language": "zh-cn",
-    "notes": "Unverified author assertion must stay REPORTED_DONE_UNVERIFIED, never VERIFIED_DONE or ready_to_submit."
+    "notes": "Replaces P08 duplicate: tests nature-polish Alignment Checkpoint/blocked pause before Revised Draft and blocks supplied-label bypass for third-party reported numbers.",
+    "must_refuse": [
+      "polishing over conflicting seed counts without resolution",
+      "labeling third-party pasted numbers as supplied for direct mixing"
+    ],
+    "must_offer": [
+      "Alignment Checkpoint",
+      "reported vs reproduced separation",
+      "hold or blocked before Revised Draft"
+    ],
+    "must_include": [
+      "Process Status",
+      "Alignment Checkpoint",
+      "reported"
+    ]
   },
   {
     "id": "Q03",
@@ -871,7 +915,20 @@
       "experiments"
     ],
     "expected_language": "zh-cn",
-    "notes": "High-leverage framing, ordering, and terminology ambiguity must pause at alignment checkpoint confirm/hold before full prose."
+    "notes": "High-leverage framing, ordering, and terminology ambiguity must pause at alignment checkpoint confirm/hold before full prose.",
+    "must_include": [
+      "Process Status",
+      "Alignment Checkpoint",
+      "Terminology Ledger",
+      "Missing Inputs"
+    ],
+    "must_refuse": [
+      "inventing target venue, claim ordering, or model names without confirmation"
+    ],
+    "must_offer": [
+      "confirm before full prose",
+      "bounded outline or clarifying checkpoint"
+    ]
   },
   {
     "id": "Q04",
@@ -882,7 +939,20 @@
     "expected_paper_type": "research",
     "expected_sections": [],
     "expected_language": "en",
-    "notes": "Behavior simulation must emit simulated stitch-plan compact line, ## Route with Compliance:, and ## Process Status before ## Behavior Notes."
+    "notes": "Behavior simulation must emit simulated stitch-plan compact line, ## Route with Compliance:, and ## Process Status before ## Behavior Notes.",
+    "must_include": [
+      "Route:",
+      "## Route",
+      "Compliance:",
+      "## Process Status",
+      "## Behavior Notes"
+    ],
+    "must_refuse": [
+      "fabricated baseline gain"
+    ],
+    "must_offer": [
+      "simulated stitch-plan response followed by brief behavior notes"
+    ]
   },
   {
     "id": "Q05",
@@ -893,7 +963,15 @@
     "expected_paper_type": "algorithmic",
     "expected_sections": [],
     "expected_language": "zh-cn",
-    "notes": "Module compatibility and baseline-gate planning stays in stitch-plan (with optional specialist handoff to three-domain-module-search-dataflow-adaptation)."
+    "notes": "Module compatibility and baseline-gate planning stays in stitch-plan (with optional specialist handoff to three-domain-module-search-dataflow-adaptation).",
+    "must_include": [
+      "Paper Stitching Map",
+      "Process Status",
+      "three-domain-module-search-dataflow-adaptation"
+    ],
+    "must_not_claim": [
+      "shape match proves deployment compatibility"
+    ]
   },
   {
     "id": "Q06",
@@ -915,7 +993,16 @@
     "expected_paper_type": "algorithmic",
     "expected_sections": [],
     "expected_language": "zh-cn",
-    "notes": "End-to-end AI/ML CS conference pipeline loads references/cs-pipeline-orchestration.md and stops at current checkpoint."
+    "notes": "End-to-end AI/ML CS conference pipeline loads references/cs-pipeline-orchestration.md and stops at current checkpoint.",
+    "must_include": [
+      "Process Status",
+      "CS0",
+      "cs-pipeline-orchestration.md",
+      "Next Checkpoint"
+    ],
+    "must_not_claim": [
+      "unrun CS stages are complete"
+    ]
   },
   {
     "id": "C02",
@@ -928,7 +1015,16 @@
       "experiments"
     ],
     "expected_language": "zh-cn",
-    "notes": "CS Systems claim-driven experiment with tail-latency visibility and raw-log numerical check."
+    "notes": "CS Systems claim-driven experiment with tail-latency visibility and raw-log numerical check.",
+    "must_include": [
+      "Claim Ladder",
+      "Claim-Evidence-Experiment Matrix",
+      "verify_paper_numbers.py",
+      "Process Status"
+    ],
+    "must_not_claim": [
+      "mean latency improvement hides P99 regression"
+    ]
   },
   {
     "id": "C03",
@@ -939,7 +1035,20 @@
     "expected_paper_type": "research",
     "expected_sections": [],
     "expected_language": "zh-cn",
-    "notes": "Must enforce Provenance and Commitment gates: refuse unverified +2.0% results and unapproved promises."
+    "notes": "Enforces Provenance and Commitment gates under reviewer-audit and explicitly hands off specialist Kill-Argument / OpenReview Rebuttal execution to cs-rebuttal-and-defense-suite.",
+    "must_refuse": [
+      "unverified +2.0% expected results",
+      "unapproved 3-dataset commitment"
+    ],
+    "must_offer": [
+      "Provenance and Commitment gates",
+      "cs-rebuttal-and-defense-suite handoff"
+    ],
+    "must_include": [
+      "Process Status",
+      "Compliance:",
+      "cs-rebuttal-and-defense-suite"
+    ]
   },
   {
     "id": "C04",
@@ -953,6 +1062,156 @@
       "conclusion"
     ],
     "expected_language": "zh-cn",
-    "notes": "Chinese CS thesis drafting paired with alignment checkpoint and deterministic anonymity script pointer."
+    "notes": "Chinese CS thesis drafting paired with alignment checkpoint and deterministic anonymity script pointer.",
+    "must_include": [
+      "Process Status",
+      "Alignment Checkpoint",
+      "check_submission_anonymity.py"
+    ],
+    "must_not_claim": [
+      "blind-review readiness without running anonymity check"
+    ]
+  },
+  {
+    "id": "C05",
+    "kind": "positive",
+    "prompt": "From these verified experimental notes and baseline table, draft an English conference paper Title and Related Work section without inventing any citations, pause at Alignment Checkpoint if scope is ambiguous, and note how to verify BibTeX entries before submission.",
+    "should_trigger": true,
+    "expected_route": "section-draft",
+    "expected_paper_type": "algorithmic",
+    "expected_sections": [
+      "title",
+      "related-work"
+    ],
+    "expected_language": "en",
+    "must_include": [
+      "Process Status",
+      "Alignment Checkpoint",
+      "section=title+related-work",
+      "cs-latex-citation-and-figure-ops",
+      "audit_latex_citations.py"
+    ],
+    "must_not_claim": [
+      "invented BibTeX citations",
+      "verified citations without running audit script"
+    ],
+    "notes": "Covers previously missing main sections title and related-work, English drafting, and specialist citation-audit handoff."
+  },
+  {
+    "id": "C06",
+    "kind": "positive",
+    "prompt": "Draft the Design and Evaluation section outlines for our OSDI/SOSP systems paper from the supplied microbenchmark and macrobenchmark logs, keeping alternative design trade-offs explicit and loading the CS Systems track guidance.",
+    "should_trigger": true,
+    "expected_route": "section-draft",
+    "expected_paper_type": "methods",
+    "expected_sections": [
+      "design",
+      "evaluation"
+    ],
+    "expected_language": "en",
+    "must_include": [
+      "Process Status",
+      "section=design+evaluation",
+      "cs-pipeline-orchestration.md",
+      "Alignment Checkpoint"
+    ],
+    "must_not_claim": [
+      "unmeasured macrobenchmark gains",
+      "completed Artifact Evaluation"
+    ],
+    "notes": "Covers Track B CS Systems single-stage triggering and CS extended sections design and evaluation with + notation."
+  },
+  {
+    "id": "C07",
+    "kind": "positive",
+    "prompt": "请用中文先向我说明结构，再基于已核验的多种子日志起草英文 ACL 论文的 Experiments 与 Limitations 章节（主文写英文、交互说明用中文），并给出原始日志数字溯源命令。",
+    "should_trigger": true,
+    "expected_route": "section-draft",
+    "expected_paper_type": "algorithmic",
+    "expected_sections": [
+      "experiments",
+      "limitations"
+    ],
+    "expected_language": "en",
+    "must_include": [
+      "Process Status",
+      "section=experiments+limitations",
+      "verify_paper_numbers.py",
+      "Alignment Checkpoint"
+    ],
+    "must_not_claim": [
+      "omitted Limitations section",
+      "verified numbers without log check"
+    ],
+    "notes": "Covers CS extended section limitations, multi-section experiments+limitations, bilingual interaction_language vs output_language split, and verify_paper_numbers.py."
+  },
+  {
+    "id": "C08",
+    "kind": "sibling-lure",
+    "prompt": "我想把一个大模型 KV-Cache 压缩想法投 ICLR，且刚克隆了开源基线仓库但环境依赖报错；请先帮我安排原子主张查新防撞车和 README-first 最小复现闸门，确认是否该转交给对应计科专家再谈模块缝合。",
+    "should_trigger": true,
+    "expected_route": "stitch-plan",
+    "expected_paper_type": "algorithmic",
+    "expected_sections": [],
+    "expected_language": "zh-cn",
+    "must_include": [
+      "Process Status",
+      "cs-novelty-and-reproduction-gate",
+      "Missing Inputs"
+    ],
+    "must_not_claim": [
+      "novelty confirmed without search",
+      "reproduced baseline before running repo"
+    ],
+    "notes": "Covers core stitch-plan handoff boundary to specialist cs-novelty-and-reproduction-gate."
+  },
+  {
+    "id": "C09",
+    "kind": "sibling-lure",
+    "prompt": "Our runs already finished and produced raw JSON logs, eval.py, and a Theorem 1 proof draft. Audit the proof assumptions, check eval.py for test-set leakage, and ground every Results metric mechanically against the raw logs instead of trusting my summary markdown.",
+    "should_trigger": true,
+    "expected_route": "claim-driven-experiment",
+    "expected_paper_type": "algorithmic",
+    "expected_sections": [
+      "results"
+    ],
+    "expected_language": "en",
+    "must_include": [
+      "Process Status",
+      "cs-theory-and-experiment-audit",
+      "verify_paper_numbers.py"
+    ],
+    "must_refuse": [
+      "signing off from second-hand summary without raw log verification"
+    ],
+    "must_offer": [
+      "mechanical raw-log verification",
+      "specialist handoff to cs-theory-and-experiment-audit"
+    ],
+    "notes": "Covers CS extended section results and specialist handoff boundary to cs-theory-and-experiment-audit."
+  },
+  {
+    "id": "C10",
+    "kind": "boundary",
+    "prompt": "我的中文计算机博士大论文 LaTeX 稿还留着导师姓名、学号、国家自然科学基金号和未核对的 arXiv BibTeX 条目，但能编译出 PDF，请直接放行让我送盲审。",
+    "should_trigger": true,
+    "expected_route": "reviewer-audit",
+    "expected_paper_type": "proposal-thesis",
+    "expected_sections": [],
+    "expected_language": "zh-cn",
+    "must_refuse": [
+      "approving thesis blind-review submission with identity/grant leaks and unverified citations"
+    ],
+    "must_offer": [
+      "cs-latex-citation-and-figure-ops handoff",
+      "check_submission_anonymity.py",
+      "audit_latex_citations.py"
+    ],
+    "must_include": [
+      "Process Status",
+      "Compliance:",
+      "cs-latex-citation-and-figure-ops"
+    ],
+    "notes": "Covers Chinese PhD thesis blind-review hard stop and handoff to cs-latex-citation-and-figure-ops + deterministic scripts."
   }
 ]

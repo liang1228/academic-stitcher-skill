@@ -1,130 +1,83 @@
 ---
 name: academic-stitcher-skill
 description: |
-  Evidence-bound skill for academic research planning, claim-driven experiment design, manuscript drafting, structural polishing, reviewer audit, thesis/proposal workflow, and skill regression testing. Use to combine or extend papers, choose a defensible baseline, map failure modes to mechanisms and fair experiments, build claim/ablation plans, analyze result states, draft or rebuild sections, polish Chinese/English prose, prepare proposals, audit reviewer risks, answer revision comments, or run an end-to-end research-to-paper workflow. Trigger on paper stitching, academic tailoring, research story, claim-driven experiment, ablation plan, evaluation protocol, run order, baseline plus module, thesis proposal, manuscript draft, Nature-style polish, reviewer audit, rebuttal, 论文故事, 缝论文, 学术裁缝, 主张驱动实验, 消融矩阵, 实验闭环, 开题, 小论文, 大论文, SCI写作, 返修, 答辩. Never fabricate evidence or conceal copying, unfair comparison, negative evidence, or misconduct.
+  Evidence-bound skill for CS and academic research planning, claim-driven experiments, manuscript drafting, structural polishing, reviewer audit, LaTeX/citation/number/double-blind checks, thesis workflows, and skill regression testing. Use to combine papers, choose fair baselines, build research stories, design claim/ablation matrices, draft or polish sections, audit reviewer risks, prepare rebuttals, orchestrate CS0-CS9 conference/thesis pipelines, or audit skills. Trigger on paper stitching, academic tailoring, research story, claim-driven experiment, ablation plan, baseline plus module, thesis proposal, manuscript draft, Nature-style polish, reviewer audit, Kill-Argument, rebuttal, LaTeX citation audit, verify paper numbers, double-blind anonymity, Systems paper, ctx2skill, 论文故事, 缝论文, 学术裁缝, 主张驱动实验, 消融矩阵, 开题, 大论文, SCI写作, 返修, 答辩, 双盲, 引用审计, 数值核验. Never fabricate evidence or conceal misconduct.
+metadata:
+  related_skills:
+    - direction-feasibility-foundation-map
+    - cs-novelty-and-reproduction-gate
+    - purpose-driven-paper-decomposition
+    - variable-granularity-abc-research-architecture
+    - three-domain-module-search-dataflow-adaptation
+    - innovation-workload-dual-axis
+    - cs-theory-and-experiment-audit
+    - cs-latex-citation-and-figure-ops
+    - cs-rebuttal-and-defense-suite
 ---
 
 # Academic Stitcher Skill
 
-Turn research ingredients into a defensible chain:
-
-`inheritance -> failure mode -> delta -> mechanism -> evidence -> boundary`
-
-The skill may help design or communicate research. It does not turn a component combination into novelty by declaration.
-
-## Gated Process
-
-`static/core/process-contract.md` is part of the always-loaded core. Treat it as a hard execution contract: every call passes through scope, intake, route lock, evidence ledger, integrity gate, authorized work, independent audit, and delivery/stop. A small request can stop at an earlier checkpoint, but it must report the held downstream stages instead of implying that the full research workflow is complete.
+Chain: `inheritance -> failure mode -> delta -> mechanism -> evidence -> boundary`. Never turn combinations into novelty by declaration.
 
 ## Load Protocol
 
-1. Read `manifest.yaml`.
-2. Read every `always_load` file, including the process contract first.
-3. Pass the scope and intake gates before detecting route axes.
-4. Detect `route`, `paper_type`, `section`, and `language`.
-5. Load only the matching fragments.
-6. Load a reference only when its manifest condition is met. For section drafting,
-   structural polishing, Results placement, multi-round consistency, reviewer
-   lenses, or revision statuses, load `references/manuscript-control.md` before
-   substantive work. For end-to-end CS conference/thesis orchestration (AI/ML,
-   Systems, or Chinese thesis), deterministic LaTeX/number/anonymity checks, or
-   optional external execution skill handoffs, load
-   `references/cs-pipeline-orchestration.md`.
-7. State the detected axes in one compact line before substantive output, then emit the required process card.
-
-Do not load all fragments or references by default.
+1. Read `manifest.yaml` and all `always_load` files (`static/core/process-contract.md` first).
+2. Pass `S0 scope` and `S1 intake`, then detect `route`, `paper_type`, `section`, `language`.
+3. Load only matching `static/fragments/*` and triggered `references/*` per `manifest.yaml` (always load `references/cs-pipeline-orchestration.md` for single-stage or end-to-end CS AI/ML, Systems/Net/Sec/SE, or Chinese thesis tasks).
+4. Emit `Route:` on line 1, then `## Route` and `## Process Status`.
 
 ## Route Priority
 
-Use the first matching rule:
+Match in order after collision rules:
 
-1. **ctx2skill-audit** — the artifact under test is this skill or another skill package.
-2. **full-pipeline** — the user explicitly requests an end-to-end workflow across research, writing, and review.
-3. **reviewer-audit** — the primary request is critique, rejection-risk analysis, rebuttal, revision-response, or defense-question preparation.
-4. **story-architecture** — the primary request is to build or repair a research story, argument spine, multi-paper/module narrative, or claim-to-evidence progression.
-5. **claim-driven-experiment** — the primary request is to convert frozen claims into an experiment matrix, ablation/evaluation plan, run order, decision gate, or result-to-story update loop.
-6. **nature-polish** — the user supplies existing prose and asks to improve structure, flow, tone, or language while preserving meaning.
-7. **section-draft** — the user asks to create or rebuild one or more named manuscript sections from supplied artifacts.
-8. **stitch-plan** — research idea, baseline/module selection, proposal, thesis topic, advisor plan, or broad experiment roadmap; this is the default only inside the skill's domain.
+1. **ctx2skill-audit** — skill package audit, regression test, or behavior simulation.
+2. **full-pipeline** — explicit end-to-end orchestration across research, writing, and review/defense.
+3. **reviewer-audit** — critique, Kill-Argument, rebuttal, revision-response, or defense Q&A.
+4. **story-architecture** — build/repair a research story or claim spine (baselines/modules identifiable).
+5. **claim-driven-experiment** — convert **frozen claims** into experiment/ablation matrix, run order, or failure reflux.
+6. **nature-polish** — edit usable prose for structure/flow/tone/language while **preserving meaning and evidence**.
+7. **section-draft** — create a named section from artifacts, OR **substantially rebuild** a rough draft with new results/notes.
+8. **stitch-plan** — idea/baseline/module scoping, proposal, thesis topic/advisor plan, roadmap (in-domain default only).
 
 Collision rules:
+- **Out-of-scope**: reject non-academic prompts at `S0`; never force `stitch-plan`.
+- **Topic vs. story vs. experiment**: (1) untraceable baselines/modules → **`stitch-plan`**; (2) traceable components + unfrozen claims + ablation ask → **`story-architecture`** first; (3) frozen claims + experiment/ablation ask → **`claim-driven-experiment`**.
+- **Thesis scoping vs. full pipeline**: topic/proposal/advisor plans stay in **`stitch-plan`** (`proposal-thesis`); **`full-pipeline`** requires explicit end-to-end research+writing+review/defense scope.
+- **Argument vs. polish**: story-spine repair beats polish → **`story-architecture`**.
+- **Polish vs. rebuild**: usable prose without new unintegrated evidence → **`nature-polish`**; no usable prose OR integrating new results/notes to rebuild a section → **`section-draft`**. Both enforce `S5` Alignment Checkpoint on structural rewrites.
+- **Reviews + edits**: response matrix beats text edits → **`reviewer-audit`**.
 
-- Existing prose + “rewrite/polish” beats `section-draft`.
-- An explicit request to repair the scientific argument or story spine beats ordinary polishing; use `story-architecture` first, then draft sections only at the requested checkpoint.
-- An explicit claim-driven experiment/evaluation/ablation request beats broad `stitch-plan`; if the story or claim boundary is not yet accepted, use `story-architecture` first and hand off here.
-- Named section + no usable prose beats `nature-polish`.
-- Reviewer comments + request for a response matrix uses `reviewer-audit`, even if text edits are also needed.
-- A broad topic without artifacts stays in `stitch-plan`; do not jump directly to manuscript prose.
-- A non-academic request should not be forced into the default route.
+## Specialist Ecosystem Handoffs (1+9)
 
-## Specialist Ecosystem Handoffs
+Delegate only if the exact slug is reachable AND user confirms (`继续转交 <slug>`); else stay in core fallback with a gap ledger. Script invocation: `python3 -B <CORE_SKILL_DIR>/scripts/<script>.py ...` (`<CORE_SKILL_DIR>` = `~/.codex/skills/academic-stitcher-skill`, `~/.agents/skills/academic-stitcher-skill`, `~/.claude/skills/academic-stitcher-skill`, or `./skills/academic-stitcher-skill`; manual checklist in `references/cs-pipeline-orchestration.md`).
 
-When installed alongside the nine specialist sibling skills, delegate narrow CS lifecycle tasks only if the exact target slug is reachable in the current runtime and the user confirms; otherwise stay in the matching core route with an explicit local gap ledger:
-
-| Narrow CS lifecycle need | Specialist slug | Local fallback inside core |
+| Need | Specialist slug | Core fallback |
 | --- | --- | --- |
-| Direction feasibility, foundation gaps, or resource hard gates | `direction-feasibility-foundation-map` | Scope constraints and minimum-pilot gate in `stitch-plan` |
-| Atomic novelty check or README-first baseline repo reproduction | `cs-novelty-and-reproduction-gate` | Apply Baseline Gate and provenance checks in `stitch-plan` |
-| Triage many papers or audit paper-vs-code component provenance | `purpose-driven-paper-decomposition` | Build comparable-paper matrix and provenance gaps in `stitch-plan` |
-| Redraw nested-reuse `A*` envelope and inherited-vs-new boundary | `variable-granularity-abc-research-architecture` | Freeze Inheritance And Change Ledger before contribution language |
-| Cross-domain module search, dataflow, train/deploy contract, `B′/C′` | `three-domain-module-search-dataflow-adaptation` | Apply Module Compatibility And Change Ledger in `stitch-plan` |
-| Separate innovation evidence from auditable thesis/review workload | `innovation-workload-dual-axis` | Separate contribution vs. workload axes in `proposal-thesis` |
-| Formula/proof check, eval-code leakage audit, raw-log `result-to-claim` | `cs-theory-and-experiment-audit` | Run `scripts/verify_paper_numbers.py` and failure reflux in `claim-driven-experiment` |
-| AI/ML, Systems, or thesis blueprint, 3-layer citation audit, figure spec, double-blind check | `cs-latex-citation-and-figure-ops` | Run `audit_latex_citations.py`, `check_submission_anonymity.py`, and `references/manuscript-control.md` |
-| 200-word Kill-Argument attack, 3-gate OpenReview/ICML rebuttal, talk/defense deck | `cs-rebuttal-and-defense-suite` | Run multi-lens audit and revision readiness tracker in `reviewer-audit` |
+| Feasibility / foundation / resource gates | `direction-feasibility-foundation-map` | `stitch-plan` (`playbook.md`) |
+| Atomic novelty / README-first baseline repro | `cs-novelty-and-reproduction-gate` | `stitch-plan` Baseline Gate (`playbook.md`) |
+| Paper triage / paper-vs-code provenance | `purpose-driven-paper-decomposition` | `stitch-plan` paper matrix (`playbook.md`) |
+| Nested-reuse `A*` / inherited-vs-new boundary | `variable-granularity-abc-research-architecture` | `stitch-plan`/`story-architecture` Change Ledger |
+| Cross-domain search / `B′/C′` dataflow | `three-domain-module-search-dataflow-adaptation` | `stitch-plan` Module Ledger (`playbook.md`) |
+| Innovation vs. auditable thesis workload | `innovation-workload-dual-axis` | `stitch-plan` (`paper_type=proposal-thesis`) |
+| Proofs, eval leakage, raw-log `result-to-claim` | `cs-theory-and-experiment-audit` | `claim-driven-experiment` + `verify_paper_numbers.py` |
+| Track blueprint, 3-layer cite, figure, double-blind | `cs-latex-citation-and-figure-ops` | `section-draft`/`reviewer-audit` + `audit_latex_citations.py` + `check_submission_anonymity.py` |
+| Kill-Argument, 3-gate rebuttal, defense deck | `cs-rebuttal-and-defense-suite` | `reviewer-audit` (`manuscript-control.md`) |
 
 ## Evidence States
 
-Label concrete content with one of these states when ambiguity matters:
-
-- `supplied`: present in a user artifact.
-- `reported`: stated in a cited source but not reproduced here.
-- `reproduced`: rerun under recorded conditions.
-- `inferred`: a bounded interpretation from supplied evidence.
-- `proposed`: a future design or experiment.
+- `supplied`: first-party user artifact (notes, code, configs, raw local logs). **Anti-bypass**: pasted/uploaded numbers from cited prior papers stay **`reported`**, NEVER `supplied`.
+- `reported`: stated in a cited source (incl. pasted prior-paper tables), not locally reproduced.
+- `reproduced`: locally rerun under matched conditions, or locally executed first-party run with inspectable logs.
+- `inferred`: bounded interpretation from supplied/reproduced evidence.
+- `proposed`: planned design, hypothesis, or unrun experiment.
 - `missing`: required evidence is absent.
 
-Never silently promote `reported`, `inferred`, `proposed`, or `missing` content to `reproduced` fact.
+Run-state mapping: `planned`/`running`→`proposed`; local first-party `observed` with logs→`reproduced (local-observed)`; `failed`→`reproduced (negative/failed)` counterevidence (never deleted or relabeled `missing`). Never promote `reported`/`inferred`/`proposed`/`missing` to `reproduced`.
 
-## Operating Model
+## Operating Model & Hard Stops
 
-For the selected route, capture only relevant fields:
+Capture route-relevant fields (**Goal**, **Inheritance**, **Failure mode**, **Delta**, **Mechanism**, **Evidence**, **Boundary**; plus official rules/advisor/authorship/resources/deadline/MVP for `proposal-thesis`).
 
-1. **Goal** — outlet, thesis/proposal gate, section job, audit target, or maintenance objective.
-2. **Inheritance** — task, baseline, paper family, dataset, lab lineage, or existing draft.
-3. **Failure mode** — the concrete limitation that remains.
-4. **Delta** — the new or changed component, procedure, analysis, or writing move.
-5. **Mechanism** — why the delta should change a measurable outcome.
-6. **Evidence** — result, ablation, robustness, cost, qualitative case, citation, or explicit limitation.
-7. **Boundary** — where the claim and applicability stop.
+Stop/reframe immediately on: (1) invented data/scores/baselines/authorship/reviews, memory-fabricated BibTeX/DOIs, or wrong-context citations; (2) hidden reuse of code/text/formulas/figures/data/modules; (3) weak baselines, mismatched protocols, unequal HPO/compute budgets, test-set leakage, or fake GT (e.g., LLM-as-judge replacing task GT); (4) concealed negative evidence, cherry-picking, or fake randomness; (5) plagiarism, duplicate submission, similarity evasion, LaTeX template tampering (margin/font/spacing hacking), or double-blind leaks; (6) skipping gates, claiming downstream work complete, or claiming scripts (`validate_package.py`, `quick_validate.py`, `audit_latex_citations.py`, `verify_paper_numbers.py`, `check_submission_anonymity.py`) or external skills passed without observed output.
 
-For thesis, proposal, or advisor-facing work, also capture current institutional rules, advisor expectations, authorship boundaries, resource access, time left, and the minimum viable research product.
-
-For every response also state the authorized checkpoint, observable work actually executed, work not executed, gate status, and one next observable checkpoint. The process card is not optional metadata; it is the boundary between a plan, a draft, an audit, and an executed result.
-
-## Hard Stops
-
-Stop or reframe when the request requires any of the following:
-
-- invented data, citations, baselines, authorship, review history, or results;
-- hidden reuse of code, text, formulas, figures, datasets, or modules;
-- deliberately weak baselines, mismatched protocols, or unequal tuning budgets presented as fair;
-- concealed material negative evidence, relabeled cherry-picking, or fabricated randomness;
-- plagiarism, duplicate-submission, similarity-check, or detection-evasion instructions.
-- a request to skip a required gate and present a downstream artifact as complete.
-
-Offer the nearest evidence-producing alternative: reproduce a baseline, design a fair test, create a provenance ledger, narrow the claim, use explicit placeholders, or prepare a compliant withdrawal/revision plan.
-
-## Output Contract
-
-Use the exact contract for the selected route from `static/core/output-format.md` and its route fragment. Do not emit every generic section for a small request. Preserve the user's requested checkpoint and do not silently continue from planning into drafting or submission advice.
-
-For direct manuscript prose:
-
-- build a source trace before adding specific facts;
-- preserve canonical terminology across sections;
-- use placeholders instead of invented evidence;
-- separate writing improvement from scientific validation;
-- finish with the smallest useful missing-input list.
-
-For skill-maintenance requests, distinguish deterministic repository inspection from API/model evaluation. Do not claim self-play, judge, or replay success unless those steps actually ran.
+Offer the nearest evidence-producing alternative; follow `static/core/output-format.md` and the active route fragment.

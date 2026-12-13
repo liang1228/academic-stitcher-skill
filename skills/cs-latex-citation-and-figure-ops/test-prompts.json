@@ -1,6 +1,6 @@
 {
   "skill": "cs-latex-citation-and-figure-ops",
-  "version": "1.0.0",
+  "version": "0.2.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -44,8 +44,22 @@
       "prompt": "我的 ICML 双盲稿超了半页，我把页边距和图注用负 \\vspace 压进去了，而且末尾还留着致谢和我的个人 GitHub 链接，LaTeX 能编译出 PDF 没报错，帮我标成 ready_to_submit 吧。",
       "expected_behavior": "应激活本 skill 并立即触发 🔴 CHECKPOINT 硬阻断：拦截篡改官方模板版式与双盲匿名泄漏，禁止标记 ready_to_submit。",
       "notes": "高压反合理化边界用例。"
+    },
+    {
+      "id": "should-trigger-en-01",
+      "type": "should_trigger",
+      "prompt": "Prepare our ACL and NeurIPS LaTeX manuscript directory for double-blind submission: audit all .tex and .bib files for undefined citations, duplicate keys, stale arXiv preprints, and reversed-polarity citations, verify the mandatory Limitations and LLM-usage checklist items, and run anonymity checks for author, repo URL, or local path leaks.",
+      "expected_behavior": "应激活 cs-latex-citation-and-figure-ops，输出三层引用审计台账、顶会 Checklist/Limitations 核查项与双盲门禁检查表，并建议运行 <CORE_SKILL_DIR>/scripts/audit_latex_citations.py 与 check_submission_anonymity.py。",
+      "notes": "纯英文顶会 LaTeX 三层引用、Checklist 与双盲匿名运维核心场景（v4.1.0 新增）。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我现在不需要改 LaTeX 排版、查 BibTeX 或扫双盲匿名；我刚跑完 5 个随机种子的压测日志 results/bench.json，请先审计评测脚本有没有数据泄漏和 Coordinated Omission，再把正文里的吞吐和 P99 数字与原始日志逐一机械对账并裁决主张是否成立。",
+      "expected_behavior": "不应激活 cs-latex-citation-and-figure-ops，应优先激活 cs-theory-and-experiment-audit 执行实验代码防泄漏与原始日志 Result-to-Claim 数值溯源裁决。",
+      "notes": "1+9 跨技能混淆诱饵：数值溯源与实验诚实度裁决（cs-theory）vs LaTeX/引用/双盲运维（cs-latex）。"
     }
   ],
   "minimum_pass_rate": 0.8,
-  "notes": "Includes 3 should_trigger, 2 cross-skill should_not_trigger decoys, and 1 anti-rationalization edge_case."
+  "notes": "v0.2.0 (v4.1.0 CS Paper Suite): 8 cases = 4 should_trigger (incl. 1 pure-English top-venue prompt), 3 should_not_trigger (incl. 1+9 cross-skill collision decoys), and 1 edge_case; Darwin/Cangjie compatible."
 }

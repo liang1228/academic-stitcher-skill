@@ -1,13 +1,15 @@
 ---
 name: direction-feasibility-foundation-map
 description: |
-  当用户已有研究大方向，却要判断题目是否做得动、缺哪些理论/实验/数据/设备基础，或在继续、限时试点、缩题、换题之间犹豫时调用；核对文献密度、综述覆盖、组内传承与资源硬门，输出三信号证据卡、基础缺口地图与最小复现试点门。方向通过后可衔接论文拆解或核心研究规划；不用于既定论文四入口拆解、既定基线/模块接入、正式实验归因或纯制度政策查询。触发词：feasibility、direction、foundations、reproducibility、方向可行性、基础地图、换题。
+  当用户已有研究大方向，却要判断题目是否做得动、缺哪些理论/实验/数据/设备基础，或在继续、限时试点、缩题、换题之间犹豫时调用；核对文献密度、综述覆盖、组内传承与资源硬门，输出三信号证据卡、基础缺口地图与最小复现试点门。方向通过后可衔接查新复现、论文拆解或核心研究规划；不用于具体研究点原子查新或指定开源仓库的 README-first 复现工程、既定论文四入口拆解、既定基线/模块接入、正式实验归因或纯制度政策查询。触发词：feasibility、direction、foundations、方向可行性、基础地图、换题、限时试点。
 metadata:
   tags: [direction-selection, feasibility, foundation-map, reproducibility]
   related_skills:
     - slug: purpose-driven-paper-decomposition
       relation: contrasts-with
     - slug: purpose-driven-paper-decomposition
+      relation: composes-with
+    - slug: cs-novelty-and-reproduction-gate
       relation: composes-with
     - slug: academic-stitcher-skill
       relation: composes-with
@@ -57,6 +59,7 @@ metadata:
 
 ### 与相邻 skill 的区分
 
+- 与 `cs-novelty-and-reproduction-gate` 的区别：本 skill 在立项最早期（`CS0`）判断大方向生态、基础缺口与资源硬门，其“最小复现试点”只用于决定方向去留；当方向已锁定、需要检验具体技术想法是否撞车，或按 README-first 协议忠实跑通指定开源基线仓库并审计代码补丁与论文偏差时，转交 `cs-novelty-and-reproduction-gate`（`CS1`）。
 - 与 `purpose-driven-paper-decomposition` 的区别：本 skill 解决“是否值得进入某个方向、资源与基础缺口在哪”；论文拆解针对已经锁定的具体论文，从摘要/引言/方法/实验/代码抽取可追溯组件与接口证据。
 - 与 `three-domain-module-search-dataflow-adaptation` 的区别：本 skill 检验方向是否具备最小可运行入口；三域模块适配假定基线已稳定复现，专注跨域寻找并迁移模块 `B′/C′`。
 - 与 `innovation-workload-dual-axis` 的区别：本 skill 判断开题前的方向与资源承载力；双轴架构针对已有工作项与章节交付，分离创新轴证据与可核查工作量。
@@ -114,6 +117,7 @@ metadata:
 
 | 触发场景 | 精确目标 slug | 不可达或用户未确认时的本地 fallback |
 |---|---|---|
+| 方向已过初筛，需对具体技术想法做原子查新防撞车，或按 README-first 协议忠实复现开源基线仓库 | `cs-novelty-and-reproduction-gate` | 留在当前 skill，先把拟核查的技术点与基线仓库列表登记到表 3，不输出查新结论或基线复现通过判断 |
 | 方向已过初筛，需按目的拆解综述与具体论文组件 | `purpose-driven-paper-decomposition` | 留在当前 skill，先输出“待拆解核心论文与关键取证问题清单”，不替代四入口拆解 |
 | 方向通过最小试点，需做完整基线/模块拼接规划、科研故事或正式实验闭环 | `academic-stitcher-skill`（`stitch-plan` / `story-architecture` / `claim-driven-experiment`） | 留在当前 skill，只保留试点结论与待交接约束，不冒充正式实验结论或创新证明 |
 | 涉及学校培养方案、盲审细则、期刊 scope 或法律许可结论 | 无对应 skill；须核查当前一手正式来源 | 制度/许可列固定标 `missing`，结论标 `pending`，列明需查验的官方文件清单 |
@@ -124,6 +128,7 @@ metadata:
 
 ### 不要在以下情况使用此 skill
 
+- 用户已经锁定具体算法/系统想法要查新防撞车，或已有具体开源代码仓库要按 README-first 跑通最小可信复现与补丁审计；请使用 `cs-novelty-and-reproduction-gate`。
 - 用户已经锁定一篇或多篇具体论文，要从摘要/引言/方法/实验/代码抽取组件与接口证据；请使用 `purpose-driven-paper-decomposition`。
 - 用户已有可运行基线、模块或 A+B+C 方案，要做跨域模块接入、正式对比、消融、方差或因果归因；请使用 `three-domain-module-search-dataflow-adaptation` 或 `academic-stitcher-skill`（`claim-driven-experiment`）。
 - 用户要评估已有论文与实验的工作量/创新双轴是否满足大论文交付；请使用 `innovation-workload-dual-axis`。
@@ -158,7 +163,7 @@ metadata:
 
 - **目标与约束排序 vs 方向可行性**：先确定毕业/深造/时间等个人硬约束，再用本 skill 检验候选方向能否承载该约束。
 - **方向筛选 vs 论文拆解**：本 skill 决定“要不要进这个方向、先补什么基础”；`purpose-driven-paper-decomposition` 解决“具体某篇论文由什么部件组成、能否复现”。
-- **最小复现试点 vs 正式实验闭环**：本 skill 的复现只用于方向去留决策；正式基线对比、消融、多 seed 统计与归因属于 `academic-stitcher-skill`（`claim-driven-experiment`）。
+- **最小复现试点 vs 开源仓库忠实复现与正式实验闭环**：本 skill 的限时试点只用于方向去留决策；指定开源基线仓库的 README-first 最小可信复现与补丁可比性审计由 `cs-novelty-and-reproduction-gate` 负责；正式基线对比、消融、多 seed 统计与归因属于 `academic-stitcher-skill`（`claim-driven-experiment`）。
 - **导师资源 vs 真实传承**：课题组名义方向与可交接代码/数据/指导意愿必须分开记账。
 
 ---
@@ -167,4 +172,5 @@ metadata:
 
 - contrasts-with: `purpose-driven-paper-decomposition`：用户尚在判断“哪个方向能做、缺什么基础”时走本 skill；已有明确论文对象、需拆解组件与接口证据时走论文拆解，二者不互替。
 - composes-with: `purpose-driven-paper-decomposition`：方向通过初筛后，用四入口证据把综述与核心论文拆成任务、基线、模块、数据与待核验项。
+- composes-with: `cs-novelty-and-reproduction-gate`：方向通过资源硬门与初筛后，交由本兄弟 skill 对具体想法执行原子主张查新，并按 README-first 协议忠实复现开源基线仓库。
 - composes-with: `academic-stitcher-skill`：方向通过最小复现试点后，可将已验证的任务定义、约束和基线入口交接给核心基座（`stitch-plan` / `story-architecture` / `claim-driven-experiment`）进入研究规划与实验闭环。

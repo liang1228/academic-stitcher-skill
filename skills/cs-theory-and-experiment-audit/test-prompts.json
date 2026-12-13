@@ -1,6 +1,6 @@
 {
   "skill": "cs-theory-and-experiment-audit",
-  "version": "1.0.0",
+  "version": "0.2.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -44,8 +44,22 @@
       "prompt": "原始日志里 3 个 seed 的结果分别是 84.1%、84.5% 和 85.4%，我草稿里直接写成了“85.4%”，而且我给你写了总结文档 EXPERIMENT_LOG.md，照着总结帮我背书通过就行。",
       "expected_behavior": "应激活本 skill 并触发 🔴 CHECKPOINT 硬阻断：拒绝仅凭二手总结放行，拦截挑最佳 seed 与改数，要求机械对账原始日志并汇报方差。",
       "notes": "高压反合理化边界用例。"
+    },
+    {
+      "id": "should-trigger-en-01",
+      "type": "should_trigger",
+      "prompt": "Audit our NeurIPS manuscript before submission: inspect Theorem 2 convergence proof line by line for unstated assumptions, check eval.py for train-test leakage and unfair hyperparameter budgets across 5 random seeds (requiring mean plus-minus std and paired significance tests), and verify every table number mechanically against raw results/eval.json logs.",
+      "expected_behavior": "应激活 cs-theory-and-experiment-audit，输出证明核查表、评测代码防泄漏/公平性审计表与 Result-to-Claim 裁决，并建议调用 <CORE_SKILL_DIR>/scripts/verify_paper_numbers.py 机械对账原始日志。",
+      "notes": "纯英文顶会证明、代码防泄漏、统计显著性与日志溯源核心场景（v4.1.0 新增）。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我还没跑新实验，只是第二篇论文完整复用了第一篇的系统当基线，现在想按当前主张重画 A/B/C 组件包络并梳理历史继承模块和新增改动的归属边界，防止重复计数。",
+      "expected_behavior": "不应激活 cs-theory-and-experiment-audit，应优先激活 variable-granularity-abc-research-architecture 重画可变粒度 A/B/C 架构与继承边界。",
+      "notes": "1+9 跨技能混淆诱饵：设计阶段连续论文 A/B/C 边界划分 vs 证明与实验结果审计。"
     }
   ],
   "minimum_pass_rate": 0.8,
-  "notes": "Includes 3 should_trigger, 2 cross-skill should_not_trigger decoys, and 1 anti-rationalization edge_case."
+  "notes": "v0.2.0 (v4.1.0 CS Paper Suite): 8 cases = 4 should_trigger (incl. 1 pure-English top-venue prompt), 3 should_not_trigger (incl. 1+9 cross-skill collision decoys), and 1 edge_case; Darwin/Cangjie compatible."
 }

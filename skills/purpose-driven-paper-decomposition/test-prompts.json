@@ -1,6 +1,6 @@
 {
   "skill": "purpose-driven-paper-decomposition",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -44,8 +44,22 @@
       "prompt": "这是一篇质性研究论文，没有标准模型或消融表，但我仍想提取研究对象、基础方法和变化单元，方便后续比较。",
       "expected_behavior": "应谨慎激活本 skill，允许临时映射为 A/B/C，但必须标明这是抽象结构，不把 B/C 当成已验证贡献。",
       "notes": "边界：论文没有神经网络式组件，但仍有研究对象和方法结构。"
+    },
+    {
+      "id": "should-trigger-en-01",
+      "type": "should_trigger",
+      "prompt": "I have 35 NeurIPS and CVPR papers and 10 days to prepare a baseline reproduction plan. Do not write generic summaries; triage them into must-read, optional, and skip tiers by reproduction goal, extract the four-entry component-evidence table (abstract, intro, method, experiments), and preserve any mismatch between paper text and released code.",
+      "expected_behavior": "应激活 purpose-driven-paper-decomposition，按复现目标分层并建立四入口组件—证据台账，显式保留正文与公开代码冲突而不强行调和。",
+      "notes": "纯英文目的驱动论文拆解核心场景（v4.1.0 新增）。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我已经选定唯一一篇开源基线论文并克隆了它的 GitHub 仓库，现在想按 README-first 协议在推理/评测/短训四级中确定最小可信复现目标，同时记录环境补丁是否破坏与原论文的可比性并分诊复现低了 1.8% 的偏差。",
+      "expected_behavior": "不应激活 purpose-driven-paper-decomposition，应优先激活 cs-novelty-and-reproduction-gate 执行开源基线仓库的 README-first 复现与偏差分诊。",
+      "notes": "1+9 跨技能混淆诱饵：多篇论文阅读取证 vs 单仓库 README-first 最小复现与补丁边界。"
     }
   ],
   "minimum_pass_rate": 0.8,
-  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case；每个 skill 至少一条 should_not_trigger 是同书兄弟 skill 的跨 skill 混淆测试。"
+  "notes": "v0.2.0 (v4.1.0 CS Paper Suite): 8 cases = 4 should_trigger (incl. 1 pure-English top-venue prompt), 3 should_not_trigger (incl. 1+9 cross-skill collision decoys), and 1 edge_case; Darwin/Cangjie compatible."
 }

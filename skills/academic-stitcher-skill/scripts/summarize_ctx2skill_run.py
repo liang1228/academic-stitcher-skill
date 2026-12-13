@@ -5,8 +5,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
-from textwrap import shorten
 
 
 PASS_TOKENS = {"yes", "true", "pass", "passed", "1"}
@@ -18,20 +18,62 @@ def _is_pass_status(value: object) -> bool:
     return str(value).strip().lower() in PASS_TOKENS
 
 
+def _safe_int(value: object, default: int = 0) -> int:
+    if isinstance(value, bool):
+        return int(value)
+    if value is None:
+        return default
+    try:
+        num = float(str(value).strip())
+        if math.isfinite(num):
+            return int(num)
+    except (TypeError, ValueError):
+        pass
+    return default
+
+
+def _is_passing_score(value: object) -> bool:
+    if isinstance(value, bool):
+        return value
+    if value is None:
+        return False
+    try:
+        num = float(str(value).strip())
+        return math.isfinite(num) and num >= 1.0
+    except (TypeError, ValueError):
+        return _is_pass_status(value)
+
+
+def _normalize_status_list(raw: object) -> list[object]:
+    if raw is None:
+        return []
+    if isinstance(raw, list):
+        return raw
+    if isinstance(raw, (str, bool, int, float)):
+        return [raw]
+    return []
+
+
+def _evaluate_task(result: dict) -> tuple[bool, list[int]]:
+    """Return (passed, failed_1based_indices) consistently for both counts and Failed Rubrics."""
+    status = _normalize_status_list(result.get("requirement_status"))
+    if status:
+        failed_indices = [idx + 1 for idx, item in enumerate(status) if not _is_pass_status(item)]
+        return (len(failed_indices) == 0), failed_indices
+    return _is_passing_score(result.get("judge_score")), []
+
+
 def load_records(path: Path) -> tuple[list[dict], list[str]]:
     records: list[dict] = []
     errors: list[str] = []
-    if not path.exists():
+    if not path.is_file():
         return records, [f"missing input: {path}"]
 
-    text = path.read_text(encoding="utf-8", errors="replace")
+    text = path.read_text(encoding="utf-8-sig", errors="replace")
     if not text.strip():
         return records, ["input is empty"]
 
-    lowered = text.lower()
-    if "please set" in lowered and "--api-key" in lowered:
-        errors.append("input appears to contain a credential-configuration error rather than a completed run")
-
+    non_json_lines: list[str] = []
     for line_no, line in enumerate(text.splitlines(), start=1):
         stripped = line.strip()
         if not stripped:
@@ -39,6 +81,7 @@ def load_records(path: Path) -> tuple[list[dict], list[str]]:
         try:
             value = json.loads(stripped)
         except json.JSONDecodeError as exc:
+            non_json_lines.append(stripped)
             errors.append(f"line {line_no}: invalid JSONL record: {exc.msg}")
             continue
         if isinstance(value, dict):
@@ -46,10 +89,16 @@ def load_records(path: Path) -> tuple[list[dict], list[str]]:
         else:
             errors.append(f"line {line_no}: record is not a JSON object")
 
+    # Only flag credential-configuration error on non-JSON error output (never inside valid JSONL rationale text)
+    if non_json_lines:
+        non_json_low = "\n".join(non_json_lines).lower()
+        if "please set" in non_json_low and "--api-key" in non_json_low:
+            errors.append("input appears to contain a credential-configuration error rather than a completed run")
+
     task_count = sum(
         1
         for record in records
-        for result in (record.get("task_results", []) or [])
+        for result in (record.get("task_results") if isinstance(record.get("task_results"), list) else [])
         if isinstance(result, dict)
     )
     if records and task_count == 0:
@@ -59,7 +108,13 @@ def load_records(path: Path) -> tuple[list[dict], list[str]]:
 
 
 def _short(value: object, width: int = 120) -> str:
-    return shorten(str(value).replace("\n", " "), width=width, placeholder="...")
+    """CJK-safe text truncation (does not collapse spaceless text to '...')."""
+    cleaned = " ".join(str(value).split())
+    if len(cleaned) <= width:
+        return cleaned
+    if width <= 3:
+        return "." * width
+    return cleaned[: width - 3].rstrip() + "..."
 
 
 def _md_cell(value: object, width: int = 120) -> str:
@@ -72,9 +127,11 @@ def summarize(records: list[dict], errors: list[str]) -> str:
     proposed: list[tuple[str, dict]] = []
 
     for record in records:
-        for result in record.get("task_results", []) or []:
-            if isinstance(result, dict):
-                task_results.append((record, result))
+        raw_tr = record.get("task_results")
+        if isinstance(raw_tr, list):
+            for result in raw_tr:
+                if isinstance(result, dict):
+                    task_results.append((record, result))
         for key in ("proposed_reasoner_skill", "proposed_challenger_skill"):
             value = record.get(key)
             if isinstance(value, dict) and value:
@@ -83,22 +140,32 @@ def summarize(records: list[dict], errors: list[str]) -> str:
     total_tasks = len(task_results)
     failed_tasks = 0
     failed_checks = 0
-    failed_api = sum(int(r.get("failed_api", 0) or 0) for r in records)
+    failed_api = sum(_safe_int(r.get("failed_api"), 0) for r in records)
     passed_tasks = 0
 
-    for _, result in task_results:
-        status = result.get("requirement_status") or []
-        if status:
-            fail_count = sum(1 for item in status if not _is_pass_status(item))
-            failed_checks += fail_count
-            if fail_count:
-                failed_tasks += 1
-            else:
-                passed_tasks += 1
-        elif int(result.get("judge_score", 0) or 0) == 1:
+    failed_rows: list[str] = []
+    for record, result in task_results:
+        passed, failed_indices = _evaluate_task(result)
+        failed_checks += len(failed_indices)
+        if passed:
             passed_tasks += 1
-        else:
-            failed_tasks += 1
+            continue
+        failed_tasks += 1
+        rubrics = result.get("rubrics") if isinstance(result.get("rubrics"), list) else []
+        failed_text = "; ".join(_md_cell(rubrics[idx - 1], 90) for idx in failed_indices if idx - 1 < len(rubrics))
+        failed_rows.append(
+            "| "
+            + " | ".join(
+                [
+                    _md_cell(record.get("context_id", "unknown"), 60),
+                    _md_cell(record.get("iteration", result.get("iteration", "")), 20),
+                    _md_cell(result.get("task_idx", ""), 20),
+                    ", ".join(map(str, failed_indices)) or "score",
+                    failed_text or _md_cell(result.get("judge_rationale", ""), 90),
+                ]
+            )
+            + " |"
+        )
 
     if errors:
         run_status = "not completed" if not records or total_tasks == 0 else "completed with warnings"
@@ -124,28 +191,6 @@ def summarize(records: list[dict], errors: list[str]) -> str:
         lines.extend(["", "## Warnings"])
         for error in errors:
             lines.append(f"- {error}")
-
-    failed_rows: list[str] = []
-    for record, result in task_results:
-        status = result.get("requirement_status") or []
-        failed_indices = [idx + 1 for idx, item in enumerate(status) if not _is_pass_status(item)]
-        if not failed_indices and int(result.get("judge_score", 0) or 0) == 1:
-            continue
-        rubrics = result.get("rubrics") or []
-        failed_text = "; ".join(_md_cell(rubrics[idx - 1], 90) for idx in failed_indices if idx - 1 < len(rubrics))
-        failed_rows.append(
-            "| "
-            + " | ".join(
-                [
-                    _md_cell(record.get("context_id", "unknown"), 60),
-                    _md_cell(record.get("iteration", result.get("iteration", "")), 20),
-                    _md_cell(result.get("task_idx", ""), 20),
-                    ", ".join(map(str, failed_indices)) or "score",
-                    failed_text or _md_cell(result.get("judge_rationale", ""), 90),
-                ]
-            )
-            + " |"
-        )
 
     if failed_rows:
         lines.extend(

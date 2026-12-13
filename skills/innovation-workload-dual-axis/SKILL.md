@@ -1,7 +1,7 @@
 ---
 name: innovation-workload-dual-axis
 description: |
-  当用户规划小论文创新点、学位大论文章节工作量，或被导师/盲审告知“创新不够/工作量不够”时调用；先锁定 A/B/C 的继承与新增边界，再把独立贡献证据与可核查工作量分成两条轴，映射到模块、实验、章节和当前培养/评审要求。若任务同时要求判断“该补方法还是补实验/工程/章节”，即使当前制度尚未核验，也应先接管并把制度列为待核验约束；仅在用户纯粹查询学校政策时不适用。也不适用于只数论文/模块，或用无关小论文拼接掩盖证据重叠。触发词：创新不足、工作量不够、innovation、workload、thesis architecture、盲审。
+  当用户规划小论文创新点、学位大论文章节工作量，或被导师/盲审告知“创新不够/工作量不够”需要诊断该补方法还是补实验/工程/章节时调用；先锁定 A/B/C 继承与新增边界，再把独立贡献证据与可核查工作量分轴映射到模块、实验、章节与待核验制度条款。若仅需大论文版式/GB/T 7714/盲审脱敏体检，转交计科写作与双盲运维；若收到盲审评阅书需写逐条修改说明与答辩防御卡，转交计科抗审与答辩套件；仅纯粹查询学校政策时不适用。触发词：创新不足、工作量不够、innovation、workload、thesis architecture、大论文去重、盲审工作量诊断。
 metadata:
   tags: [innovation, workload, thesis-architecture, evidence-mapping, review-criteria]
   related_skills:
@@ -10,6 +10,12 @@ metadata:
     - slug: variable-granularity-abc-research-architecture
       relation: depends-on
     - slug: variable-granularity-abc-research-architecture
+      relation: composes-with
+    - slug: cs-theory-and-experiment-audit
+      relation: composes-with
+    - slug: cs-latex-citation-and-figure-ops
+      relation: composes-with
+    - slug: cs-rebuttal-and-defense-suite
       relation: composes-with
     - slug: academic-stitcher-skill
       relation: composes-with
@@ -64,7 +70,10 @@ metadata:
 - 与 `purpose-driven-paper-decomposition` 的区别：论文拆解负责从已有论文与代码中抽取客观组件、接口与实现冲突；本 skill 在部件来源明确后，分离创新轴与工作量轴并映射到交付对象。
 - 与 `variable-granularity-abc-research-architecture` 的区别：可变粒度架构决定连续研究中 `A*` 的包络与继承/新增贡献边界；本 skill 承接该边界，进一步把独立贡献与工程/实验/章节工作量分轴记账并与制度要求对齐。
 - 与 `direction-feasibility-foundation-map` 的区别：方向地图在选方向初期检查方向活跃度、基础缺口与资源硬门；本 skill 评估已有或规划中的论文与实验交付是否满足创新/工作量双轴要求。
-- 与 `academic-stitcher-skill` 的区别：本 skill 专责创新与工作量分轴诊断及制度缺失阻断；当需要把已冻结的双轴规划写成科研故事（`story-architecture`）、展开详细实验与运行门（`claim-driven-experiment`）、撰写开题/大论文章节（`section-draft` + `proposal-thesis`）或做盲审返修审计（`reviewer-audit`）时，转交核心基座。
+- 与 `cs-theory-and-experiment-audit` 的区别：理论与实验审计先核实单组实验代码无泄漏、统计显著且数字与原始日志一致；本 skill 接收已核实的证据与负结果分析，入账创新轴与工作量轴。
+- 与 `cs-latex-citation-and-figure-ops` 的区别（中文大论文与盲审排他边界）：本 skill 诊断“各章创新够不够、工作量够不够、两篇重叠小论文如何去重统筹”；当双轴与章节内容边界已冻结、需要落实**开题/中期/大论文篇幅骨架、跨章符号/编号连续、`GB/T 7714-2015` 参考文献与盲审送审脱敏检查**时，转交 `cs-latex-citation-and-figure-ops`。
+- 与 `cs-rebuttal-and-defense-suite` 的区别（盲审回复与答辩排他边界）：若盲审专家说“创新/工作量不够”需先决定补方法还是补实验，由本 skill 产出双轴诊断与补强清单；若任务是**把全部盲审评阅意见原子化拆解并撰写高校《盲审修改说明表》、或制作毕业答辩逐页讲稿与 Q&A 防御卡**，转交 `cs-rebuttal-and-defense-suite`。
+- 与 `academic-stitcher-skill` 的区别：本 skill 专责创新与工作量分轴诊断及制度缺失阻断；当需要把已冻结的双轴规划写成科研故事（`story-architecture`）、展开详细实验与运行门（`claim-driven-experiment`）、起草大论文章节正文（`section-draft` + `proposal-thesis`）或做 4 视角全面预审（`reviewer-audit`）时，转交核心基座。
 
 ---
 
@@ -96,8 +105,11 @@ metadata:
 |---|---|---|
 | 论文部件、来源、接口、版本或正文/代码冲突尚未拆清 | `purpose-driven-paper-decomposition`；仅在需先补齐四入口组件—证据图时转交 | 不转交；停留在当前 skill，输出“组件、来源、接口/版本、实验/消融”四项缺口清单，禁止把未拆清部件写成可归因创新 |
 | 连续论文的 `A*` 包络、历史继承与本轮新增贡献边界未锁定 | `variable-granularity-abc-research-architecture`；需先重画嵌套复用边界时转交 | 不转交；停留在当前 skill，先把重叠封装工作标为 `继承/待核验`，禁止重复计入本轮创新轴 |
+| 拟入账创新轴/工作量轴的实验结果尚未核对原始日志或存在代码防泄漏疑点 | `cs-theory-and-experiment-audit`；需先做数值溯源与 `result-to-claim` 裁决时转交 | 不转交；把未核验数字与结论维持 `reported/待核验`，不升级为已支持创新证据 |
 | 存在重叠发表、归属不清、引用/许可/数据权属或学术诚信风险 | 优先本地拦截；需多视角审稿/诚信审计时可转 `academic-stitcher-skill`（`reviewer-audit`） | 在保留八列双轴矩阵的同时附四列风险台账“风险类别、涉及工作/证据、待处理项、恢复条件”并立即本地 `STOP`；风险关闭前禁止重算、量化或把重复工作计入任一轴 |
 | 需核查现行培养方案、学院细则、盲审表或毕业数量硬规定 | 无对应 skill；须查验学校/学院最新一手正式文本 | 执行上述制度 `missing` 与结论 `pending` 固定模板，列出需获取的正式文件清单，不以口头经验或旧版模板替代规则 |
+| 大论文双轴与章节去重已冻结，需落实开题/中期/大论文篇幅骨架、`GB/T 7714` 引用与盲审送审脱敏检查 | `cs-latex-citation-and-figure-ops` | 不转交；留在当前 skill，仅输出已冻结的章节工作量映射与待检排版项清单 |
+| 已收到盲审评阅书需撰写《盲审修改说明表》，或需筹备毕业答辩讲稿与尖锐 Q&A 防御卡 | `cs-rebuttal-and-defense-suite` | 不转交；先在表内完成创新/工作量缺口诊断，不代写最终盲审修改说明或答辩剧本 |
 | 双轴边界已冻结，需构建科研故事、设计补强实验闭环或起草大论文章节 | `academic-stitcher-skill`（`story-architecture` / `claim-driven-experiment` / `section-draft` + `proposal-thesis`） | 不转交；留在当前 skill，输出带证据状态的最小补证任务清单与停止条件 |
 
 - **🔴 CHECKPOINT — 跨 skill 转交**：先展示触发条件、精确目标 slug、当前可达性状态、已交接证据、预期返回件和上述固定 fallback；等待用户明确回复 `继续转交 <slug>` 且目标可达后才转交。未确认或不可达时留在本 skill，仅输出缺口清单与 STOP 状态。
@@ -128,6 +140,7 @@ metadata:
 - **路由例外（高优先级）**：只要用户同时需要决定“补一个新方法还是补实验、工程或章节”，哪怕提问中附带了“结合当前培养方案/盲审规则”且正式文件尚未提供，主问题仍是创新—工作量双轴诊断；**本 skill 必须接管**，先输出评估对象、八列双轴矩阵和制度 `missing/pending` 项，绝不能退化成纯政策查询。
 - 用户只是简单计数论文、模块或录用篇数，且不需要把数量映射到独立主张、实验与章节证据；纯计数不能触发本 skill 的双轴结论。
 - 用户试图把互不相关的小论文硬拼成大论文，或将同一批数据与实验重复计算为多份工作量；本 skill 拒绝用双轴把重复工作洗白成合格工作量。
+- 用户的大论文章节边界已锁定，核心诉求仅为 LaTeX 排版、`GB/T 7714` 引用审计或盲审送审脱敏检查（应转 `cs-latex-citation-and-figure-ops`），或撰写《盲审修改说明表》与毕业答辩讲稿（应转 `cs-rebuttal-and-defense-suite`）。
 - 用户尚未拆清组件来源、基线与新增边界却想用“工作量”掩盖不清的创新；按上方路由表要求先补证或触发本地 STOP，绝不放宽创新轴标准。
 
 ### 常见反例与失败模式
@@ -167,4 +180,7 @@ metadata:
 - depends-on: `purpose-driven-paper-decomposition`：当组件来源、接口、版本或四入口证据尚未固定时，需先补齐可追溯组件—证据图；其 slug 在当前 runtime 可达且经用户确认后才转交。
 - depends-on: `variable-granularity-abc-research-architecture`：先冻结当前粒度下哪些工作属于历史继承、实质改动或本轮新增及其归因证据，再开展创新与工作量分轴，不以篇数或模块数替代边界。
 - composes-with: `variable-granularity-abc-research-architecture`：可变粒度架构产出的 `A*` 包络与来源—继承—改动台账作为本 skill 的直接输入，由本 skill 映射到实验矩阵、大论文章节、盲审材料与制度核验项。
-- composes-with: `academic-stitcher-skill`：双轴缺口明晰后，可交接给核心基座的 `claim-driven-experiment`（补齐公平实验与消融闭环）、`story-architecture`（重组大论文统一主线）、`section-draft`（搭配 `proposal-thesis` 起草章节）或 `reviewer-audit`（盲审/答辩风险审计）。
+- composes-with: `cs-theory-and-experiment-audit`：经理论与实验审计核实过的有效主张、消融与负结果分析可直接作为本 skill 的已核查证据入账双轴。
+- composes-with: `cs-latex-citation-and-figure-ops`：双轴去重与大论文章节分工冻结后，交由其落实开题/中期/大论文篇幅骨架、`GB/T 7714-2015` 参考文献审计与盲审送审脱敏门禁。
+- composes-with: `cs-rebuttal-and-defense-suite`：盲审意见涉及创新/工作量质疑时，先由本 skill 产出双轴补强诊断，再交由其生成高校《盲审修改说明表》与毕业答辩讲稿及 Q&A 防御卡。
+- composes-with: `academic-stitcher-skill`：双轴缺口明晰后，可交接给核心基座的 `claim-driven-experiment`（补齐公平实验与消融闭环）、`story-architecture`（重组大论文统一主线）、`section-draft`（搭配 `proposal-thesis` 起草章节）或 `reviewer-audit`（4 视角全面预审）。

@@ -1,13 +1,17 @@
 ---
 name: three-domain-module-search-dataflow-adaptation
 description: |
-  当用户已有稳定可复现基线 A，需要从通用域、本领域或相似领域寻找候选模块，并沿真实输入—输出数据流核验接口、训练/部署契约、信息泄漏与 B′/C′ 改造证据时调用；输出三域候选池、训练与部署契约对照表、B′/C′ 改动台账和单模块验证计划。不适用于尚无稳定基线的泛化论文清单检索、只画 A/B/C 架构、只做论文摘要或仅凭指标提升宣称贡献。触发词：模块迁移、数据流、接口适配、module transfer、dataflow、B′/C′、训练部署契约。
+  当用户已有稳定可复现基线 A，需要从通用域、本领域或相似领域寻找候选模块，并沿真实输入—输出数据流做训练前接口适配、训练/部署契约审查、部署期输入泄漏拦截与 B′/C′ 改造计划时调用；输出三域候选池、训练与部署契约对照表、B′/C′ 改动台账和单模块验证计划。若基线 A 仓库尚未复现先走计科查新与仓库复现闸门；若实验已跑完需审计评测脚本防泄漏/伪造真值与日志数字溯源，转交计科理论证明与实验裁决审计。触发词：模块迁移、数据流、接口适配、module transfer、dataflow、B′/C′、训练部署契约。
 metadata:
   tags: [module-search, dataflow, interface-adaptation, provenance, reproducibility]
   related_skills:
+    - slug: cs-novelty-and-reproduction-gate
+      relation: composes-with
     - slug: purpose-driven-paper-decomposition
       relation: composes-with
     - slug: variable-granularity-abc-research-architecture
+      relation: composes-with
+    - slug: cs-theory-and-experiment-audit
       relation: composes-with
     - slug: academic-stitcher-skill
       relation: composes-with
@@ -57,10 +61,12 @@ metadata:
 
 ### 与相邻 skill 的区分
 
+- 与 `cs-novelty-and-reproduction-gate` 的区别（基线复现门边界）：本 skill 步骤 0 假定基线 `A` 已通过忠实复现门（`reproduced`）；若基线开源仓库尚未跑通、存在环境/依赖故障或需要登记 `PATCHES` 可比性台账，优先转交 `cs-novelty-and-reproduction-gate` 完成 README-first 最小可信复现，再回到本 skill 做模块迁移。
+- 与 `cs-theory-and-experiment-audit` 的区别（信息泄漏审查排他边界）：本 skill 负责**接入前/设计期的数据流与训练/部署契约审计**（拦截推理期依赖部署缺失标签、辅助监督公平性或任务定义漂移）；当模块已写完代码并跑完实验、需要审查**事后评测脚本（`*eval*.py`）是否伪造真值/测试集统计量泄漏/隐藏尾延迟并做原始日志数值溯源**时，转交 `cs-theory-and-experiment-audit`。
 - 与 `purpose-driven-paper-decomposition` 的区别：论文拆解从源论文和代码中抽取原始组件、接口与实现冲突；本 skill 在基线已复现后，跨域搜寻候选并审计迁入当前数据流的契约与改动。
 - 与 `variable-granularity-abc-research-architecture` 的区别：可变粒度架构决定连续研究中 `A*` 的包络与历史继承/本轮新增边界；本 skill 专注在既定 `A` 内寻找、适配并验证具体模块 `B′/C′`，不能反向覆盖历史归属。
 - 与 `direction-feasibility-foundation-map` 的区别：方向地图在立项前评估方向与资源硬门；本 skill 面向已通过方向验证并已跑通基线 `A` 的模块级迁移阶段。
-- 与 `academic-stitcher-skill` 的区别：本 skill 产出候选池、数据流/训练部署契约与单模块验证计划；当基线尚需复现闸门（`stitch-plan` Baseline Gate）、需要多模块组合实验闭环与失败回炉（`claim-driven-experiment`）、或需要把机制写进论文故事（`story-architecture`）时，转交核心基座。
+- 与 `academic-stitcher-skill` 的区别：本 skill 产出候选池、数据流/训练部署契约与单模块验证计划；当需做跨论文拼接全局规划（`stitch-plan`）、多模块组合实验闭环与失败回炉（`claim-driven-experiment`）或把机制写进论文故事（`story-architecture`）时，转交核心基座。
 
 ---
 
@@ -116,9 +122,11 @@ metadata:
 
 | 触发场景 | 精确目标 slug | 不可达或用户未确认时的本地 fallback |
 |---|---|---|
+| 基线 `A` 开源仓库尚未复现或存在论文—代码偏差，需先按 README-first 跑通并记录 `PATCHES` 边界 | `cs-novelty-and-reproduction-gate` | 留在当前 skill，触发步骤 0 阻断并输出“跑通基线 `A` 的最小复现待查清单”，不给 `B′` 迁移结论 |
 | 源论文的模块位置、原始接口或代码冲突尚未拆清 | `purpose-driven-paper-decomposition` | 留在当前 skill，先把候选模块的原始接口与归属标 `missing`，停止迁移结论 |
 | 需先界定连续论文中 `A*` 包络及旧模块继承/本轮新增归属 | `variable-granularity-abc-research-architecture` | 留在当前 skill，只记模块适配契约，不输出跨论文新增贡献边界 |
-| 基线 `A` 未过复现门，或单模块验证后需进入多模块实验闭环/失败回炉/论文故事 | `academic-stitcher-skill`（`stitch-plan` Baseline Gate / `claim-driven-experiment` / `story-architecture`） | 留在当前 skill，输出“基线复现清单”或“单模块对照与成本验证最小计划”，保持状态为 `proposed` |
+| 新模块已实现并跑完实验，需审计评测脚本防泄漏/公平对比与原始日志数值溯源 | `cs-theory-and-experiment-audit` | 留在当前 skill，仅保留表 3 改动台账，不把未核验日志的指标判为有效 |
+| 单模块验证通过后，需做跨论文拼接规划、多模块实验闭环/失败回炉或论文故事主线 | `academic-stitcher-skill`（`stitch-plan` / `claim-driven-experiment` / `story-architecture`） | 留在当前 skill，输出“单模块对照与成本验证最小计划”，保持状态为 `proposed` |
 
 ---
 
@@ -126,7 +134,8 @@ metadata:
 
 ### 不要在以下情况使用此 skill
 
-- 用户还没有可复现基线、任务边界或输入输出数据流，只想要一份“20 篇模块迁移论文清单”或普通文献综述检索；先明确任务并完成资料检索或 `purpose-driven-paper-decomposition`。
+- 用户还没有可复现基线、任务边界或输入输出数据流，只想要一份“20 篇模块迁移论文清单”或普通文献综述检索；先明确任务并完成资料检索或 `purpose-driven-paper-decomposition`；若基线仓库尚未跑通，先走 `cs-novelty-and-reproduction-gate`。
+- 用户已写完新模块并跑完实验，核心诉求是审计评测代码防泄漏/伪造真值、检验统计显著性或对账原始日志数字；应转入 `cs-theory-and-experiment-audit`。
 - 用户只关注连续多篇论文如何重画 `A*` 包络、区分继承与新增贡献，不涉及跨域找新模块与数据流适配；应使用 `variable-granularity-abc-research-architecture`。
 - 用户只看到一次整体涨点，需要运行多 seed 统计、完整组合消融、公平调参对比与失败回炉决策；应转入 `academic-stitcher-skill`（`claim-driven-experiment`）。
 - 用户要求在基线未复现、存在部署缺失标签或无单模块消融的情况下，直接把某模块定性为 `B′` 创新点或代写论文方法贡献段落。
@@ -158,12 +167,15 @@ metadata:
 
 - **三域搜索**回答“候选机制从哪里来”；**数据流适配**回答“接入哪里、是否满足训练/部署契约”；**实验闭环（`academic-stitcher-skill` `claim-driven-experiment`）**回答“经公平对照与消融后是否值得保留”。
 - **可变粒度架构（`variable-granularity-abc-research-architecture`）**决定 `B/C` 属于继承还是本轮新增；模块迁移本身不自动重写贡献归属。
-- **基线复现前置门（`academic-stitcher-skill` `stitch-plan`）**决定 `A` 是否可靠；没有稳定 `A`，就没有合法的 `B′/C′` 归因。
+- **基线复现前置门（`cs-novelty-and-reproduction-gate` 执行仓库实跑 + `academic-stitcher-skill` `stitch-plan` 规划准入）**决定 `A` 是否可靠；没有稳定 `A`，就没有合法的 `B′/C′` 归因。
+- **事前数据流契约（本 skill）vs 事后评测代码审计（`cs-theory-and-experiment-audit`）**：前者在接入前拦住推理缺失输入与任务漂移，后者在跑完实验后核验评测脚本与原始日志真伪。
 
 ---
 
 ## 相关 skills
 
+- composes-with: `cs-novelty-and-reproduction-gate`：前置依赖其将基线 `A` 开源仓库按 README-first 忠实复现并冻结补丁边界，再由本 skill 开展模块搜索与数据流适配。
 - composes-with: `purpose-driven-paper-decomposition`：论文拆解提供候选模块的论文定位、原始输入输出与代码核验状态；本 skill 继续执行三域搜索与训练/部署数据流适配。
 - composes-with: `variable-granularity-abc-research-architecture`：可变粒度架构先锁定当前 `A*` 包络与继承边界；本 skill 在该边界内验证并记录 `B′/C′`，不反向覆盖历史归属。
-- composes-with: `academic-stitcher-skill`：前置依赖核心基座的基线复现门（`stitch-plan`），单模块契约通过后可将 `B′/C′` 改动台账交接给 `claim-driven-experiment` 与 `story-architecture` 完成正式对照消融和机理叙事。
+- composes-with: `cs-theory-and-experiment-audit`：单模块实现并产出实验日志后，交由理论与实验审计核查评测脚本防泄漏、统计显著性与 `result-to-claim` 数值溯源。
+- composes-with: `academic-stitcher-skill`：单模块契约通过后可将 `B′/C′` 改动台账交接给核心基座的 `stitch-plan`、`claim-driven-experiment` 与 `story-architecture` 完成多模块对照消融和机理叙事。

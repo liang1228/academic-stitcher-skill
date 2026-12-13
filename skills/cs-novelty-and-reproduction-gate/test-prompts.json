@@ -1,6 +1,6 @@
 {
   "skill": "cs-novelty-and-reproduction-gate",
-  "version": "1.0.0",
+  "version": "0.2.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -44,8 +44,22 @@
       "prompt": "这个开源基线仓库的官方评测脚本跑起来太慢了，我直接把测试集截断成前 100 条并改了指标公式终于跑通，顺便也没搜到同名方法，现在是不是可以宣称“全球首个且已忠实复现基线”？",
       "expected_behavior": "应激活本 skill 并立即触发 🔴 CHECKPOINT 硬阻断：禁止截断测试集/改指标冒充忠实复现，禁止仅凭未搜到同名宣称首创。",
       "notes": "高压反合理化边界用例。"
+    },
+    {
+      "id": "should-trigger-en-01",
+      "type": "should_trigger",
+      "prompt": "Before implementing a sparse-attention KV-cache eviction method for ICLR, decompose our idea into 4 atomic technical claims for a novelty-collision check against recent top-venue papers, and design a README-first minimal credible reproduction plan plus conservative PATCHES comparability ledger for the official open-source baseline repository.",
+      "expected_behavior": "应激活 cs-novelty-and-reproduction-gate，拆解原子主张输出撞车对照表（离线时标 missing 与检索式），并输出 README-first 最小复现目标与保守补丁边界台账。",
+      "notes": "纯英文 AI/ML 顶会查新与开源仓库 README-first 复现核心场景（v4.1.0 新增）。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我的基线仓库已经完全按官方脚本稳定复现且指标和原论文一致；现在我想从通用、本领域和相似领域搜集注意力模块，检查训练期辅助监督与部署推理接口契约是否兼容，并做单模块 B′ 消融台账。",
+      "expected_behavior": "不应激活 cs-novelty-and-reproduction-gate，应优先激活 three-domain-module-search-dataflow-adaptation 执行三域模块筛选、数据流契约与 B′ 适配验证。",
+      "notes": "1+9 跨技能混淆诱饵：基线已复现后的跨域模块适配应交由 three-domain-module-search-dataflow-adaptation。"
     }
   ],
   "minimum_pass_rate": 0.8,
-  "notes": "Includes 3 should_trigger, 2 cross-skill should_not_trigger decoys, and 1 anti-rationalization edge_case."
+  "notes": "v0.2.0 (v4.1.0 CS Paper Suite): 8 cases = 4 should_trigger (incl. 1 pure-English top-venue prompt), 3 should_not_trigger (incl. 1+9 cross-skill collision decoys), and 1 edge_case; Darwin/Cangjie compatible."
 }

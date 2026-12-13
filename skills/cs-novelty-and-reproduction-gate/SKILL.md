@@ -1,13 +1,15 @@
 ---
 name: cs-novelty-and-reproduction-gate
 description: |
-  当用户需要验证计科研究点是否撞车（查新 / novelty check），或需要按 README-first 协议忠实复现一个 AI/ML、系统、网络或安全代码仓库基线并核查论文与代码偏差时调用；输出原子主张撞车对照表、最小可信复现计划、保守补丁影响台账与论文—仓库偏差分诊表。不用于泛化选题方向评估、单篇论文四入口阅读、模块跨域适配或正式多实验消融设计。触发词：查新、撞车、novelty check、仓库复现、repo reproduction、README-first、基线跑通、PATCHES。
+  当用户需要验证具体计科研究点是否撞车（查新 / novelty check），或已锁定具体 AI/ML、系统、网络、安全或软工开源代码仓库，需要按 README-first 协议动态复现基线、制定保守补丁边界（PATCHES）并分诊实测指标与论文报告值偏差时调用；输出原子主张撞车对照表、最小可信复现计划、补丁影响台账与论文—仓库偏差分诊表。不用于泛化选题方向评估、批量论文静态四入口拆解、模块跨域适配或自有实验跑完后的防泄漏与 Result-to-Claim 裁决。触发词：查新、撞车、novelty check、仓库复现、repo reproduction、README-first、基线跑通、PATCHES、reproducibility audit。
 metadata:
   tags: [cs-research, novelty-check, repo-reproduction, baseline-gate, provenance]
   related_skills:
     - slug: direction-feasibility-foundation-map
       relation: composes-with
     - slug: purpose-driven-paper-decomposition
+      relation: composes-with
+    - slug: variable-granularity-abc-research-architecture
       relation: composes-with
     - slug: three-domain-module-search-dataflow-adaptation
       relation: composes-with
@@ -60,11 +62,12 @@ metadata:
 
 ### 与相邻 skill 的区分
 
-- 与 `direction-feasibility-foundation-map` 的区别：方向地图在更早期评估大方向活跃度、基础缺口和资源硬门；本 skill 面向已具象化的**具体研究点查新**与**具体开源代码仓库的忠实复现工程**。
-- 与 `purpose-driven-paper-decomposition` 的区别：论文拆解从论文章节抽取组件、接口与归属冲突；本 skill 在锁定仓库后执行最小可信运行、环境与补丁边界审计及复现偏差分诊。
-- 与 `three-domain-module-search-dataflow-adaptation` 的区别：本 skill 先把基线 `A` 忠实复现过闸门；三域适配在基线稳定 `reproduced` 后跨域搜索并验证迁入模块 `B′/C′`。
-- 与 `cs-theory-and-experiment-audit` 的区别：本 skill 管立项查新与基线仓库复现；理论与实验审计管自有方案实现后的公式/证明核查、实验代码防泄漏审计与 `result-to-claim` 结果裁决。
-- 与 `academic-stitcher-skill` 的区别：本 skill 产出查新结论与已复现基线锚点；完成后可交接给核心基座的 `story-architecture` 或 `claim-driven-experiment` 展开主线叙事与全量实验矩阵。
+- 与 `direction-feasibility-foundation-map` 的区别（立项与基线复现边界）：方向地图在 `CS0` 评估大方向活跃度、基础缺口和资源硬门，其限时试点只判断方向去留；本 skill 在 `CS1` 面向已具象化的**具体研究点原子查新**与**指定开源代码仓库的 README-first 动态忠实复现门**。
+- 与 `purpose-driven-paper-decomposition` 的区别（正文与代码冲突排他边界）：论文拆解负责**静态阅读与组件/归属取证**（批量筛论文、抽取四入口接口与静态结构冲突）；本 skill 负责锁定仓库后的**动态环境复现、保守补丁（`PATCHES`）可比性审计与实测指标/延迟偏差分诊**。
+- 与 `variable-granularity-abc-research-architecture` 的区别：本 skill 先让基线 `A`/`A*` 仓库通过忠实复现门并产出 `reproduced` 锚点；可变粒度架构在此基础上重画连续论文中的继承与新增贡献边界。
+- 与 `three-domain-module-search-dataflow-adaptation` 的区别（基线复现门边界）：本 skill 是**开源基线仓库动态复现的权威入口**；三域适配在基线稳定 `reproduced` 后跨域搜索并验证迁入模块 `B′/C′`（若 `A` 未复现，三域适配应回转本 skill）。
+- 与 `cs-theory-and-experiment-audit` 的区别：本 skill 管立项查新与外部基线仓库复现；理论与实验审计管自有方案实现后的公式/证明核查、实验代码防泄漏/公平对比审计与 `result-to-claim` 结果裁决。
+- 与 `academic-stitcher-skill` 的区别：本 skill 负责基线仓库实跑复现与查新锚点；核心基座的 `stitch-plan` Baseline Gate 负责跨论文拼接层面的规划准入，复现锚点冻结后可交接 `story-architecture` 或 `claim-driven-experiment` 展开主线叙事与全量实验矩阵。
 
 ---
 
@@ -116,6 +119,7 @@ metadata:
 | 触发场景 | 精确目标 slug（本套件优先 / 可选外部执行） | 不可达或用户未确认时的本地 fallback |
 |---|---|---|
 | 需对查新命中的核心先验论文做四入口组件与冲突拆解 | `purpose-driven-paper-decomposition` | 留在当前 skill，先把关键先验论文的差异与缺口保留在表 1 中 |
+| 基线已过复现门，需在连续多篇工作中冻结 `A*` 包络与继承/新增贡献边界 | `variable-granularity-abc-research-architecture` | 留在当前 skill，仅交付已冻结的基线 commit 与复现锚点，不给跨论文新增贡献定性 |
 | 基线已过复现门，需跨域寻找并适配新模块 `B′/C′` | `three-domain-module-search-dataflow-adaptation` | 留在当前 skill，仅交付已冻结的基线 commit、输入输出与复现值 |
 | 基线复现后需审计自有实验代码防泄漏、理论推导或做结果裁决 | `cs-theory-and-experiment-audit` | 留在当前 skill，先记录基线评测脚本路径与待审计项 |
 | 需组织科研故事主线或设计完整主张驱动实验矩阵 | `academic-stitcher-skill`（`story-architecture` / `claim-driven-experiment`） | 留在当前 skill，以表 1–3 作为上游交接件并停在复现检查点 |
@@ -152,7 +156,7 @@ metadata:
 ### 批判边界与常见盲点
 
 - 查新结论高度依赖检索日期与可见文献库（arXiv 预印本、顶会录用列表、中文知网/学位论文库）；非公开企业内部系统或未上线预印本无法被公开查新完全覆盖，必须保留日期与检索范围声明。
-- 部分老旧或闭源 Systems/安全论文仓库缺乏完整依赖锁或专有硬件环境；遇到硬件不可得时应诚实标记 `blocked`，提出最小替代基准而非强行声称忠实复现。
+- 部分老旧或闭源 Systems/安全论文仓库缺乏完整依赖锁或专有硬件环境（如特定内核、RDMA NIC、SGX/TEE）；遇到硬件不可得时应诚实标记 `blocked`，提出最小替代基准而非强行声称忠实复现。若后续准备提交 ACM/USENIX Artifact Evaluation，可在复现阶段即同步固化容器镜像与一键 kick-the-tires 脚本。
 
 ### 容易混淆的邻近方法论
 
@@ -165,7 +169,8 @@ metadata:
 ## 相关 skills
 
 - composes-with: `direction-feasibility-foundation-map`：方向初筛通过后，由本 skill 对具体拟做点做查新防撞车与基线仓库最小复现验证。
-- composes-with: `purpose-driven-paper-decomposition`：查新定位到最接近先验论文后，可用论文拆解抽取其精确组件、接口与消融差异。
+- composes-with: `purpose-driven-paper-decomposition`：查新定位到最接近先验论文后，可用论文拆解抽取其精确组件、接口与消融差异；静态拆解发现的待运行基线仓库则交回本 skill 复现。
+- composes-with: `variable-granularity-abc-research-architecture`：本 skill 为基线 `A`/`A*` 提供忠实复现锚点与补丁记录，支撑可变粒度架构界定连续工作的继承与新增边界。
 - composes-with: `three-domain-module-search-dataflow-adaptation`：本 skill 让基线 `A` 通过忠实复现门后，三域适配在此稳定锚点上开展模块迁移。
 - composes-with: `cs-theory-and-experiment-audit`：基线复现与新方法实现完成后，交由理论与实验审计核查公式/代码诚实度与 `result-to-claim` 数值溯源。
-- composes-with: `academic-stitcher-skill`：查新差异与复现基线冻结后，可交接给核心基座的 `story-architecture` 与 `claim-driven-experiment` 推进主线叙事与实验矩阵。
+- composes-with: `academic-stitcher-skill`：查新差异与复现基线冻结后，可交接给核心基座的 `stitch-plan`、`story-architecture` 与 `claim-driven-experiment` 推进主线叙事与实验矩阵。

@@ -1,6 +1,6 @@
 {
   "skill": "direction-feasibility-foundation-map",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -44,8 +44,22 @@
       "prompt": "这个新领域没有综述，只有两个开源基准和活跃社区，我想直接把它定成博士主线。",
       "expected_behavior": "应条件性激活本 skill：把综述信号标为待替代证据，先做限时最小复现和资源/退出门，不能因活跃就直接锁定博士主线。",
       "notes": "边界：成熟度信号不完整，但存在可运行替代证据。"
+    },
+    {
+      "id": "should-trigger-en-01",
+      "type": "should_trigger",
+      "prompt": "I am choosing between two PhD research directions under a two-year deadline: Direction A is hot in multimodal medical imaging but our lab has no domain collaborators and hospital data is only a verbal promise, while Direction B has fewer recent surveys but public datasets and local GPU access. Please evaluate three-signal feasibility, hard resource gates, foundation gaps, and a time-boxed minimal pilot with exit criteria.",
+      "expected_behavior": "应激活 direction-feasibility-foundation-map，分别评估两个方向的三信号与数据/资源硬门，不把口头数据承诺当已授权资源，输出基础缺口地图、限时最小试点与继续/缩题/换题条件。",
+      "notes": "纯英文顶会/博士方向可行性核心场景（v4.1.0 新增）。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我的方向已经锁定大模型推理加速，现在有一个具体的 KV-Cache 驱逐算法想法准备投 ICLR，并且刚克隆了官方开源基线仓库但 CUDA 依赖报错；请帮我拆成原子技术主张做撞车查新，并按 README-first 协议选最小复现目标和记录保守补丁。",
+      "expected_behavior": "不应激活 direction-feasibility-foundation-map，应优先激活 cs-novelty-and-reproduction-gate 执行原子主张查新与开源仓库 README-first 保守复现。",
+      "notes": "1+9 跨技能混淆诱饵：方向可行性评估 vs 具体想法原子查新与开源仓库复现。"
     }
   ],
   "minimum_pass_rate": 0.8,
-  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case；每个 skill 至少一条 should_not_trigger 是同书兄弟 skill 的跨 skill 混淆测试。"
+  "notes": "v0.2.0 (v4.1.0 CS Paper Suite): 8 cases = 4 should_trigger (incl. 1 pure-English top-venue prompt), 3 should_not_trigger (incl. 1+9 cross-skill collision decoys), and 1 edge_case; Darwin/Cangjie compatible."
 }

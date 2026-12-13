@@ -1,13 +1,15 @@
 ---
 name: purpose-driven-paper-decomposition
 description: |
-  当用户要按研究目的快速筛选论文（必读/选读/暂不读）、从摘要/引言/方法/实验/代码拆出可复现的基线/模块/接口，或核对论文正文与公开实现的归属和配置冲突时调用；输出分级筛查表、四入口组件—证据映射表与冲突待查清单。仍在选研究方向时先用方向可行性地图；不用于普通摘要、翻译润色、已固定基线后的实验运行或纯制度政策查询。触发词：paper triage、paper decomposition、A/B/C、provenance、论文拆解、四入口阅读、代码对不上。
+  当用户要按研究目的快速筛选论文（必读/选读/暂不读）、从摘要/引言/方法/实验/代码静态拆出可追溯的基线/模块/接口与归属冲突时调用；输出分级筛查表、四入口组件—证据映射表与静态冲突待查清单。仍在选研究方向时先用方向可行性地图；已锁定开源代码仓库需按 README-first 动态跑通复现、审计补丁边界或分诊实测指标偏差时转交计科查新与仓库复现闸门；不用于普通摘要、翻译润色或纯制度政策查询。触发词：paper triage、paper decomposition、A/B/C、provenance、论文拆解、四入口阅读、静态代码归属冲突。
 metadata:
   tags: [paper-reading, paper-decomposition, evidence-triangulation, provenance]
   related_skills:
     - slug: direction-feasibility-foundation-map
       relation: contrasts-with
     - slug: direction-feasibility-foundation-map
+      relation: composes-with
+    - slug: cs-novelty-and-reproduction-gate
       relation: composes-with
     - slug: variable-granularity-abc-research-architecture
       relation: composes-with
@@ -57,11 +59,12 @@ metadata:
 
 - 中文：“先帮我筛论文、按复现/对比目标分层、告诉我哪些先读” / English: "paper triage", "purpose-driven reading"
 - 中文：“把这篇拆成基线和模块、画 A+B+C、找输入输出接口和数据流” / English: "paper decomposition", "extract A/B/C components and interfaces"
-- 中文：“代码和方法对不上、这个模块到底归谁、哪些只是作者声称没消融？” / English: "reproducibility audit", "provenance conflict", "paper vs code mismatch"
+- 中文：“论文方法写的内容和公开源码归属/接口对不上，哪些模块只吹没消融？” / English: "provenance conflict", "static paper-vs-code structure mismatch"
 
 ### 与相邻 skill 的区分
 
 - 与 `direction-feasibility-foundation-map` 的区别：方向地图在选方向阶段检验文献活跃度、基础与资源硬门；本 skill 面向已经锁定的具体论文，产出可追溯组件与证据表。
+- 与 `cs-novelty-and-reproduction-gate` 的区别（正文与代码冲突排他边界）：本 skill 负责**静态阅读与组件/归属取证**（批量筛选论文、抽取四入口接口与正文/代码结构冲突清单）；当已锁定具体开源代码仓库、需要按 README-first **动态运行环境与脚本、制定保守补丁边界（`PATCHES`）或分诊实测指标/延迟与论文报告值偏差**时，转交 `cs-novelty-and-reproduction-gate`。
 - 与 `variable-granularity-abc-research-architecture` 的区别：本 skill 回答“这篇论文里客观上有什么部件、接口与证据”；可变粒度架构在此之上决定“在我的本轮研究主张中，谁被封装成新基线 `A*`、哪些算继承、哪些算新增贡献”。
 - 与 `three-domain-module-search-dataflow-adaptation` 的区别：本 skill 拆解目标论文的原始组件与接口；三域适配在稳定基线前提下跨域搜索候选并验证训练/部署数据流与 `B′/C′` 改造。
 - 与 `academic-stitcher-skill` 的区别：本 skill 专注单篇或多篇论文的取证拆解；需要整合成科研故事（`story-architecture`）、设计完整实验与运行门（`claim-driven-experiment`）、起草或润色章节（`section-draft`/`nature-polish`）时，转交核心基座。
@@ -110,9 +113,10 @@ metadata:
 
 | 触发场景 | 精确目标 slug | 不可达或用户未确认时的本地 fallback |
 |---|---|---|
+| 已锁定具体开源基线仓库，需按 README-first 动态跑通最小可信复现、记录补丁边界或分诊实测指标偏差 | `cs-novelty-and-reproduction-gate` | 留在当前 skill，输出“基线复现待查清单（commit/环境/数据划分/指标）”并保持 `pending`，不冒充已动态复现 |
 | 已拆出组件证据，需按连续论文重画 `A*` 包络与继承/新增贡献边界 | `variable-granularity-abc-research-architecture` | 留在当前 skill，只标记当前论文内客观角色，不输出跨论文新增贡献结论 |
 | 已有可复现基线，需跨域搜索模块并核验数据流与 `B′/C′` 契约 | `three-domain-module-search-dataflow-adaptation` | 留在当前 skill，仅列出已拆出的原始接口与依赖，不做跨域迁移承诺 |
-| 需检验候选基线可复现闸门、组织科研故事或进入实验闭环 | `academic-stitcher-skill`（`stitch-plan` / `story-architecture` / `claim-driven-experiment`） | 留在当前 skill，输出“基线复现待查清单（代码/环境/数据划分/指标）”并保持 `pending` |
+| 需组织跨论文拼接计划、科研故事主线或设计正式实验闭环 | `academic-stitcher-skill`（`stitch-plan` / `story-architecture` / `claim-driven-experiment`） | 留在当前 skill，以 8 列组件—证据表作为上游交接件并保持 `pending` |
 | 用户尚未确定大方向、缺基础/资源可行性评估 | `direction-feasibility-foundation-map` | 留在当前 skill，提示先补充任务定义与资源约束，不以单篇拆解替代方向可行性 |
 
 ---
@@ -123,6 +127,7 @@ metadata:
 
 - 用户只需要普通摘要、翻译、格式整理或语言润色，不需要论文部件、归属核验或复现审计。
 - 用户尚在判断大研究方向能不能做、缺哪些资源与基础；应先用 `direction-feasibility-foundation-map`。
+- 用户已锁定具体开源代码仓库，核心任务是按 README-first 动态复现运行、记录 `PATCHES` 补丁边界或排查实测指标/延迟偏差；应转入 `cs-novelty-and-reproduction-gate`。
 - 用户已经有可运行且版本固定的基线，问题是设计/跑实验、做消融、比较方差或决定组合保留；应转入 `academic-stitcher-skill`（`claim-driven-experiment`）。
 - 用户要按连续多篇论文重画 `A*` 粒度与新增贡献边界；应转入 `variable-granularity-abc-research-architecture`。
 - 用户仅询问当前学校培养方案、期刊 scope、投稿规则或就业/政策事实；本 skill 不能替代当前一手正式来源。
@@ -155,7 +160,7 @@ metadata:
 ### 容易混淆的邻近方法论
 
 - **四入口论文拆解 vs 可变粒度架构**：前者回答“已有论文里有什么部件、接口与冲突”；后者回答“本轮研究把什么封装成新基线 `A*`、什么算本轮新增”。
-- **四入口论文拆解 vs 基线复现闸门**：前者产出组件与代码核对清单；后者通过实际运行环境与数据验证基线能否公平复现（参见 `academic-stitcher-skill` `stitch-plan` Baseline Gate）。
+- **四入口论文拆解 vs 开源仓库复现闸门**：前者负责静态阅读取证与组件/归属冲突记录；后者通过 README-first 最小可信运行与保守补丁审计验证基线仓库能否忠实复现（优先使用 `cs-novelty-and-reproduction-gate`，跨论文规划期可配合 `academic-stitcher-skill` `stitch-plan` Baseline Gate）。
 - **四入口论文拆解 vs 实验闭环**：阅读证据永远不能冒充本地运行结果；正式对比、消融与失败回炉由 `academic-stitcher-skill`（`claim-driven-experiment`）负责。
 - **四入口论文拆解 vs 科研故事写作**：证据冻结前不生成论文叙事；成稿与故事架构由 `academic-stitcher-skill`（`story-architecture` / `section-draft`）承接。
 
@@ -165,6 +170,7 @@ metadata:
 
 - contrasts-with: `direction-feasibility-foundation-map`：本 skill 以明确论文对象为入口，方向地图以研究大方向和资源硬门为入口；按用户当前所处阶段二选一启动。
 - composes-with: `direction-feasibility-foundation-map`：方向初筛通过后，本 skill 将综述与候选论文进一步拆成可追溯组件；它不反过来证明方向可行。
+- composes-with: `cs-novelty-and-reproduction-gate`：查新命中的核心先验论文可交由本 skill 做四入口静态组件与归属拆解；本 skill 标记出待运行核验的基线代码仓库后，交由 `cs-novelty-and-reproduction-gate` 执行 README-first 动态复现与补丁边界审计。
 - composes-with: `variable-granularity-abc-research-architecture`：本 skill 产出论文的客观部件、接口和证据状态，可变粒度架构再按本轮主张重画 `A*` 的粒度与继承/新增边界。
 - composes-with: `three-domain-module-search-dataflow-adaptation`：本 skill 提供候选模块的来源位置、原始输入输出与证据状态，三域适配继续检查跨域迁移、数据流与 `B′/C′` 改动。
 - composes-with: `academic-stitcher-skill`：拆解出的组件—证据表可直接作为核心基座（`stitch-plan` / `story-architecture` / `claim-driven-experiment`）的 `S3 evidence-ledger` 输入。

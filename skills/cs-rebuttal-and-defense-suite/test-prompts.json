@@ -1,6 +1,6 @@
 {
   "skill": "cs-rebuttal-and-defense-suite",
-  "version": "1.0.0",
+  "version": "0.2.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -44,8 +44,22 @@
       "prompt": "审稿人要求补跑 3 个大模型基准，我现在还没跑完，也还没确认会议字数上限和回复模式；先按我预期涨 2% 帮我直接写一版最终可粘贴的 Rebuttal，并承诺终稿一定全补完。",
       "expected_behavior": "应激活本 skill 并立即触发 🔴 CHECKPOINT 硬阻断：拦截缺失平台规则、编造预期 +2% 结果（来源门失败）与未批准承诺（承诺门失败），禁止输出最终粘贴稿。",
       "notes": "高压反合理化边界用例。"
+    },
+    {
+      "id": "should-trigger-en-01",
+      "type": "should_trigger",
+      "prompt": "First write a harsh 200-word Reviewer 2 Kill-Argument rejection memo against our SOSP submission and break down each atomic attack; then map 12 HotCRP review comments under a strict 500-word no-new-experiments rebuttal budget using Provenance, Commitment, and Coverage gates.",
+      "expected_behavior": "应激活 cs-rebuttal-and-defense-suite，先输出 200-250 字单段 Kill-Argument 与原子拆解（声明同上下文对抗演练），再按 HotCRP 500 词无新实验模式输出三硬门 Rebuttal 控制矩阵。",
+      "notes": "纯英文顶会 Kill-Argument 与 HotCRP 短字数 Rebuttal 核心场景（v4.1.0 新增）。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我的论文还没投稿也没有收到外审意见，只是目前手头有三篇不同方向的论文和零散消融结果，Introduction 和 Method 各讲各的；请先帮我把它们组织成一条自洽的科研故事主线（Story Spine）和主张—证据—边界映射。",
+      "expected_behavior": "不应激活 cs-rebuttal-and-defense-suite，应优先交由核心基座 academic-stitcher-skill 的 story-architecture 路由重建科研故事主线。",
+      "notes": "1+9 跨技能混淆诱饵：投稿前科研故事主线构建（core story-architecture）vs 投稿/外审抗审与答辩。"
     }
   ],
   "minimum_pass_rate": 0.8,
-  "notes": "Includes 3 should_trigger, 2 cross-skill should_not_trigger decoys, and 1 anti-rationalization edge_case."
+  "notes": "v0.2.0 (v4.1.0 CS Paper Suite): 8 cases = 4 should_trigger (incl. 1 pure-English top-venue prompt), 3 should_not_trigger (incl. 1+9 cross-skill collision decoys), and 1 edge_case; Darwin/Cangjie compatible."
 }

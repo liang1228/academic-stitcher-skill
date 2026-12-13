@@ -1,88 +1,72 @@
 # Route: claim-driven-experiment
 
-Use when the user explicitly asks to turn a frozen research claim or story into an experiment plan, ablation/evaluation matrix, fair comparison protocol, run order, compute budget, decision gates, or a result-to-claim update loop.
+Use when the user explicitly asks to turn **frozen claims** (or an accepted research story) into an experiment matrix, ablation/evaluation plan, fair comparison protocol, run order, compute budget, decision gates, or a result-to-claim update loop.
 
-This route designs and audits the evidence bridge. It does not pretend to have run code, deploy remote jobs, or observe results. Implementation and deployment belong to the project execution environment; this route returns the contract those actions must satisfy.
+If baselines/modules are not yet traceable, route to `stitch-plan` first; if components are traceable but the story/claim boundary is not frozen, route to `story-architecture` first. This route designs and audits the evidence contract; it never pretends to execute code, deploy jobs, or observe unrun results.
 
 ## Procedure
 
-Follow the six steps below in order; every retained experiment block must map back to a frozen claim and predeclared failure reflux.
+Follow the six steps below in order; for CS Track A (AI/ML) or Track B (Systems/Net/Sec/SE) evaluation checks, also load `references/cs-pipeline-orchestration.md`.
 
 ### Claim Ladder
 
-1. **Freeze the claim ladder**
-   - State one dominant mechanism-level claim, optional supporting claims, and the anti-claims that must be ruled out.
-   - Limit the primary story to the smallest claim set that the available budget can defend.
-   - For each claim, state the minimum convincing evidence and the evidence state: `supplied`, `reported`, `reproduced`, `inferred`, `proposed`, or `missing`.
+1. **Freeze the claim ladder**: state one dominant mechanism-level claim, optional supporting claims, and anti-claims to rule out, within available budget. Tag each claim with minimum convincing evidence and its 6-state label (`supplied`, `reported`, `reproduced`, `inferred`, `proposed`, `missing`; user-pasted prior-paper metrics remain `reported`).
 
 ### Claim-Evidence-Experiment Matrix
 
-2. **Build the claim–evidence–experiment matrix**
-   Record at least:
+2. **Build the matrix**:
 
    | Claim | State | Primary test | Comparator/control | Decisive ablation | Robustness/failure check | Metric/uncertainty | Stop/go rule |
    | --- | --- | --- | --- | --- | --- | --- | --- |
 
-   - A run must name the belief it can change; remove benchmark decoration that cannot affect a decision.
-   - Use the task's actual ground truth and one compatible protocol for every comparator.
-   - Keep reported numbers separate from locally reproduced numbers.
+   Every run names a belief it can change; drop benchmark decoration. Require task-authentic ground truth (zero fake GT/leakage), matched preprocessing/HPO/compute budgets, and strict separation of `reported` vs. locally `reproduced` numbers.
 
 ### Experiment Blocks
 
-3. **Create compact experiment blocks**
-   Use only the blocks needed by the claim:
-   - **M0 Sanity** — data split, preprocessing, metric correctness, leakage check, and a fast toy/overfit check.
-   - **M1 Baseline** — reproduce the strongest fair baseline before interpreting a delta.
-   - **M2 Main** — test the proposed method on the primary setting and record cost as well as the decisive metric.
-   - **M3 Decision** — isolate the claimed component, test simplicity or alternative explanations, and run the ablation that could falsify the mechanism.
-   - **M4 Polish** — robustness, uncertainty, qualitative failures, and appendix checks only after the central gate passes.
+3. **Create compact blocks (M0–M4)** as needed:
+   - **M0 Sanity**: data split, preprocessing, metric correctness, train/test leakage check, fast toy/overfit check.
+   - **M1 Baseline**: reproduce the strongest fair baseline before interpreting deltas.
+   - **M2 Main**: test proposed method on primary setting with cost/overhead (FLOPs/latency/memory/P99) alongside decisive metrics.
+   - **M3 Decision**: isolate claimed components, test simplicity/alternative explanations, and run falsifying ablations.
+   - **M4 Polish**: multi-seed uncertainty, significance tests, robustness, qualitative failures, and appendix diagnostics only after central gates pass.
 
-   For every block, specify the claim tested, why it exists, dataset/split/task, systems and controls, metrics, setup and seeds, success criterion, failure interpretation, expected artifact, priority, and paper placement.
+   For each block record: claim tested, rationale, dataset/workload/split, systems/controls, metrics, seeds/setup, success criterion, failure interpretation, expected artifact, priority (`MUST-RUN` vs. `NICE-TO-HAVE`), and paper placement.
 
 ### Run Order And Decision Gates
 
-4. **Order the runs and gates**
-   - Put sanity before expensive runs, baseline before main, and decisive ablations before optional polish.
-   - Separate `MUST-RUN` evidence from `NICE-TO-HAVE` evidence.
-   - Record cost, turnaround, dependencies, stop/go condition, and the smallest recovery action for each milestone.
-   - Never let a later positive result repair an earlier failed fairness, leakage, provenance, or baseline gate.
+4. **Order runs and gates**: sanity → baseline → main → decision → polish. Record cost, turnaround, dependencies, stop/go thresholds, and smallest recovery action. A later positive result never repairs an earlier failed fairness, leakage, provenance, or baseline gate.
 
 ### Analysis And Failure Reflux
 
-5. **Predeclare analysis and failure reflux**
-   - Distinguish `planned`, `running`, `observed`, `failed`, and `reproduced` run states from the evidence states of claims.
-   - State seed count, uncertainty summary, effect size or practical threshold, outlier handling, and the source of ground truth before reading the result.
-   - Preserve failed, unstable, and inconclusive runs. If a claim fails, narrow the claim, remove the module, revise the mechanism, or return to the missing input; do not change the gap after seeing the result.
-   - An observed metric difference supports an empirical statement. A causal/mechanistic statement still needs the relevant control, ablation, or alternative-explanation test.
+5. **Predeclare analysis and failure reflux**:
+   - Map 5-state execution states (`planned`, `running`, `observed`, `failed`, `reproduced`) explicitly onto the 6-state claim ledger: `planned`/`running` → `proposed`; first-party local `observed` runs with inspectable logs → `reproduced (local-observed)`; `failed`/inconclusive runs → `reproduced (negative/failed)` counterevidence that narrows/refutes the claim (never deleted or hidden).
+   - Predeclare seed count, uncertainty/significance summary, practical effect threshold, outlier policy, and ground-truth source before reading results.
+   - An observed metric difference supports an empirical claim; causal/mechanistic claims still require isolating controls/ablations.
 
 ### Paper Placement
 
-6. **Place the evidence in the paper**
-   - Classify each retained block as `core_discovery`, `necessary_support`,
-     `qualification`, `robustness`, `heterogeneity`, `provenance_detail`,
-     `alternative_inference`, or `edge_case` before placement.
-   - Main paper: the anchor result, minimum controls, and any qualification or
-     edge case that changes the central inference.
-   - Appendix/SI: useful robustness or implementation detail that does not carry
-     the main inference, with a stable pointer.
-   - Cut or defer: attractive but non-decisive runs that consume budget without changing a reviewer decision.
-   - Map each retained block to a figure/table and to the exact sentence it supports; do not write a result paragraph before its evidence state is known.
+6. **Classify and place blocks**: tag each block (`core_discovery`, `necessary_support`, `qualification`, `robustness`, `heterogeneity`, `provenance_detail`, `alternative_inference`, `edge_case` per `references/manuscript-control.md`). Place anchor results, minimum controls, and conclusion-changing qualifications/edge cases in the main text; non-central robustness/details in SI/appendix with stable pointers; cut non-decisive runs. Map each retained block to a figure/table and exact sentence before drafting prose.
 
 ## Handoffs
 
-- If the pressure, failure mode, gap, or central claim is not frozen, use `story-architecture` first.
-- If the baseline or candidate modules are not traceable, use `stitch-plan`, `purpose-driven-paper-decomposition`, or `variable-granularity-abc-research-architecture` first.
-- If the transfer contract is unresolved, use `three-domain-module-search-dataflow-adaptation` before designing the main comparison.
-- After real results exist, use `reviewer-audit` to test alternative explanations and `section-draft` only at the requested writing checkpoint.
-- For thesis or proposal workload, add `innovation-workload-dual-axis` after the claim and evidence gates are frozen.
+Delegate to a sibling specialist only if reachable and the user confirms (`继续转交 <slug>`):
+
+- Baselines/candidate modules untraceable → `stitch-plan`, `purpose-driven-paper-decomposition`, or `variable-granularity-abc-research-architecture`.
+- Story/claim boundary not frozen → `story-architecture`.
+- Transfer/dataflow contract unresolved → `three-domain-module-search-dataflow-adaptation`.
+- Proof/complexity check, eval-code leakage audit, or raw-log numerical grounding needed → `cs-theory-and-experiment-audit` (local fallback: run `python3 -B <CORE_SKILL_DIR>/scripts/verify_paper_numbers.py --root <project_root> --claims <claims.json> --json` or apply the manual verification checklist in `references/cs-pipeline-orchestration.md`).
+- Thesis workload vs. innovation separation after gates freeze → `innovation-workload-dual-axis`.
+- Once verified results exist → `reviewer-audit` for skeptical stress-testing, and `section-draft` only at an authorized writing checkpoint.
 
 ## Contract
 
-Use the `claim-driven-experiment` headings from `static/core/output-format.md` exactly, including the process card. The matrix must contain at least one primary test and one falsifying or narrowing check for every central claim. `Analysis And Failure Reflux` must distinguish planned evidence from observed evidence and state what happens if the central gate fails.
+Exact heading order (per `static/core/output-format.md`):
+1. `## Route` | 2. `## Process Status` | 3. `## Claim Ladder` | 4. `## Claim-Evidence-Experiment Matrix` | 5. `## Experiment Blocks` | 6. `## Run Order And Decision Gates` | 7. `## Analysis And Failure Reflux` | 8. `## Paper Placement` | 9. `## Missing Inputs`
+
+Every central claim requires at least one primary test and one falsifying/narrowing check. `## Analysis And Failure Reflux` must separate planned vs. observed evidence and specify what happens if the central gate fails.
 
 ## Boundary
 
-- Do not fabricate results, seeds, confidence, statistical significance, or successful runs.
-- Do not select only favorable seeds, delete failed runs, substitute another model's output for ground truth, or weaken a comparator to protect the story.
-- Do not call a score difference a mechanism proof without the relevant control or ablation.
-- Do not use this route for generic software QA, remote deployment instructions, or sentence-level polishing.
+- Never fabricate results, seeds, significance, or run outcomes; never cherry-pick seeds, delete failed runs, substitute another model/LLM output for task ground truth, or weaken comparators.
+- Never claim a score difference proves a mechanism without isolating controls/ablations.
+- Do not use for generic software QA, remote deployment scripts, or prose polishing.

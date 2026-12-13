@@ -1,6 +1,6 @@
 {
   "skill": "variable-granularity-abc-research-architecture",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -44,8 +44,22 @@
       "prompt": "论文图里画了 A+B+C，但没有公开代码，也没有单独消融；我能不能直接把 B 和 C 写成我的创新模块？",
       "expected_behavior": "应激活本 skill，但只能输出条件性边界：可画结构假设，不能把没有来源/改动/归因证据的 B/C 宣称为创新。",
       "notes": "边界：存在 A/B/C 表面结构，但贡献证据没有闭合。"
+    },
+    {
+      "id": "should-trigger-en-01",
+      "type": "should_trigger",
+      "prompt": "My second conference paper reuses the entire deployed system from my first paper as the new baseline A, attaches one cross-domain adapter B, and changes the data-filtering stage C. Freeze the current claim envelope, redraw the variable-granularity A/B/C ledger with inheritance, code delta, license, and ablation attribution, and explicitly list inherited pieces that cannot be double-counted as new novelty.",
+      "expected_behavior": "应激活 variable-granularity-abc-research-architecture，冻结当前主张包络并重画 A/B/C 继承—改动—归因台账，严禁将第一篇继承模块重复计为新增创新。",
+      "notes": "纯英文连续论文可变粒度 A/B/C 架构核心场景（v4.1.0 新增）。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我的架构边界早已确定、实验也全部跑完保存了 results/eval.json 和 eval.py；现在请逐行检查论文中 Theorem 1 收敛性证明有没有跳步漏洞、审计 eval.py 是否存在测试集泄漏，并用原始 JSON 日志机械核对正文表格数字。",
+      "expected_behavior": "不应激活 variable-granularity-abc-research-architecture，应优先激活 cs-theory-and-experiment-audit 执行理论证明核查、评测代码防泄漏与原始日志数值溯源。",
+      "notes": "1+9 跨技能混淆诱饵：A/B/C 继承边界划分 vs 证明审计、代码防泄漏与原始日志对账。"
     }
   ],
   "minimum_pass_rate": 0.8,
-  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case；每个 skill 至少一条 should_not_trigger 是同书兄弟 skill 的跨 skill 混淆测试。"
+  "notes": "v0.2.0 (v4.1.0 CS Paper Suite): 8 cases = 4 should_trigger (incl. 1 pure-English top-venue prompt), 3 should_not_trigger (incl. 1+9 cross-skill collision decoys), and 1 edge_case; Darwin/Cangjie compatible."
 }

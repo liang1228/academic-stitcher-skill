@@ -7,6 +7,8 @@ metadata:
   related_skills:
     - slug: purpose-driven-paper-decomposition
       relation: depends-on
+    - slug: cs-novelty-and-reproduction-gate
+      relation: composes-with
     - slug: three-domain-module-search-dataflow-adaptation
       relation: composes-with
     - slug: innovation-workload-dual-axis
@@ -62,6 +64,7 @@ metadata:
 ### 与相邻 skill 的区分
 
 - 与 `purpose-driven-paper-decomposition` 的区别：论文拆解回答“单篇或多篇论文里客观上有什么部件、接口和冲突”；本 skill 在此基础上决定“本轮研究把什么封装为 `A*`、哪些算历史继承、哪些才算本轮新增贡献”。
+- 与 `cs-novelty-and-reproduction-gate` 的区别：本 skill 冻结当前基准 `A*` 的包含包络与继承/新增边界；当 `A*` 对应的开源代码仓库尚未忠实跑通、或需要校验 `A*` 相对最新顶会是否撞车时，先交由 `cs-novelty-and-reproduction-gate` 过 README-first 复现门与原子查新门。
 - 与 `three-domain-module-search-dataflow-adaptation` 的区别：三域适配假设基线 `A` 已锁定，专注跨域寻找候选并验证真实数据流与 `B′/C′` 改造；本 skill 负责重定义 `A` 的包络与防止旧贡献重复计数。
 - 与 `innovation-workload-dual-axis` 的区别：双轴架构分开衡量创新轴证据与学位论文工作量交付；本 skill 先厘清组件在当前主张中的继承/改动/新增边界，作为双轴架构的上游输入。
 - 与 `academic-stitcher-skill` 的区别：本 skill 冻结可变粒度贡献边界；当需要校验基线复现闸门（`stitch-plan` Baseline Gate）、构建论文科研故事主线（`story-architecture`）或执行同条件实验与消融闭环（`claim-driven-experiment`）时，转交核心基座。
@@ -111,7 +114,8 @@ metadata:
 | 触发场景 | 精确目标 slug | 不可达或用户未确认时的本地 fallback |
 |---|---|---|
 | 各源论文部件来源、接口、版本或正文/代码冲突尚未拆清 | `purpose-driven-paper-decomposition` | 留在当前 skill，先把未拆清部件标为 `missing/待核验`，输出“组件—来源—接口—消融”四项缺口清单并阻断创新表述 |
-| 当前基线 `A`/`A*` 缺代码/复现校验，或需同条件对比、独立消融与失败回炉 | `academic-stitcher-skill`（`stitch-plan` Baseline Gate / `claim-driven-experiment`） | 留在当前 skill，输出“基线复现与单模块消融最小验证清单”，保持所有未验证贡献为 `proposed/待验证` |
+| 当前基线 `A`/`A*` 开源仓库尚未忠实复现，或需记录 `PATCHES` 可比性台账与原子查新 | `cs-novelty-and-reproduction-gate` | 留在当前 skill，输出“基线复现与补丁边界待查清单”，保持 `A*` 状态为 `reported/missing` 并阻断创新宣称 |
+| `A*` 复现锚点已锁定，需做跨论文拼接规划、同条件对照消融与失败回炉 | `academic-stitcher-skill`（`stitch-plan` / `story-architecture` / `claim-driven-experiment`） | 留在当前 skill，输出“单模块消融最小验证清单”，保持所有未验证贡献为 `proposed/待验证` |
 | `A*` 已冻结，需从三域搜索新模块并验证数据流与 `B′/C′` 契约 | `three-domain-module-search-dataflow-adaptation` | 留在当前 skill，只固定当前 `A*` 包络与接口需求，不给出跨域迁移结论 |
 | 继承/新增边界已冻结，需映射到创新轴、工作量轴与大论文章节交付 | `innovation-workload-dual-axis` | 留在当前 skill，仅输出已隔离的新增候选列表，不输出大论文工作量或盲审判断 |
 
@@ -152,7 +156,7 @@ metadata:
 ### 容易混淆的邻近方法论
 
 - **论文拆解（`purpose-driven-paper-decomposition`）**回答“论文里客观有什么”；**可变粒度架构（本 skill）**回答“本轮把什么封装成 `A*`、什么算本轮新增”。
-- **基线复现闸门（`academic-stitcher-skill` `stitch-plan`）**回答“这个 `A*` 能不能作为可靠可运行参照”；它不能替代贡献边界重画。
+- **开源仓库复现门（`cs-novelty-and-reproduction-gate`）与规划基线门（`academic-stitcher-skill` `stitch-plan`）**：前者负责把 `A*` 对应代码库按 README-first 忠实跑通并审计补丁影响，后者负责跨论文拼接层面的规划准入；二者均不替代贡献边界重画。
 - **三域模块适配（`three-domain-module-search-dataflow-adaptation`）**回答“从哪里找 `B/C`、沿数据流如何接入并形成 `B′/C′`”；它不能自动决定旧系统是否应封装为 `A*`。
 - **实验闭环（`academic-stitcher-skill` `claim-driven-experiment`）**回答“组合是否被真实对照与消融支持”；A/B/C 图本身不能证明性能、因果或原创性。
 
@@ -161,6 +165,7 @@ metadata:
 ## 相关 skills
 
 - depends-on: `purpose-driven-paper-decomposition`：需要先从论文的摘要、引言、方法、实验和代码中固定部件角色、接口、版本与证据状态，再按当前主张重画 `A*` 与 B/C 边界。
+- composes-with: `cs-novelty-and-reproduction-gate`：当 `A*` 缺少本地忠实复现锚点或需核查新增单元是否撞车时，交由其完成 README-first 复现门与原子查新。
 - composes-with: `three-domain-module-search-dataflow-adaptation`：本 skill 冻结当前基准粒度与继承边界后，三域模块适配在此边界内搜索、迁移并验证 `B′/C′` 数据流契约。
 - composes-with: `innovation-workload-dual-axis`：本 skill 提供已隔离的继承/改动/新增台账，双轴架构再将其映射到创新轴、工作量轴、大论文章节与盲审交付。
 - composes-with: `academic-stitcher-skill`：边界冻结后，可直接交接给核心基座的 `story-architecture`（构建科研故事）或 `claim-driven-experiment`（设计同条件对照、独立消融与失败回炉）。

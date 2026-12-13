@@ -1,8 +1,8 @@
 name: academic-stitcher-skill
-version: 2.8.0
+version: 2.9.0
 description: >
-  Declarative gated router for evidence-bound research planning, manuscript
-  work, reviewer audit, thesis/proposal workflows, and skill regression testing.
+  Declarative gated router for CS/academic research planning, story architecture,
+  claim-driven experiments, manuscript work, reviewer audit, CS0-CS9 orchestration, and skill testing.
 
 always_load:
   - static/core/process-contract.md
@@ -14,16 +14,9 @@ always_load:
 axes:
   route:
     detect: |
-      Apply SKILL.md Route Priority strictly in order:
-      1. ctx2skill-audit for skill maintenance or behavior simulation;
-      2. full-pipeline only for explicit end-to-end requests;
-      3. reviewer-audit for critique, rebuttal, revision-response, or defense-risk work;
-      4. story-architecture for an explicit research story, argument spine, or multi-paper narrative;
-      5. claim-driven-experiment for an explicit claim-to-experiment, evaluation, ablation, run-order, or result-analysis loop;
-      6. nature-polish for existing supplied prose (structure, flow, tone, or language);
-      7. section-draft for creating or rebuilding named sections from supplied artifacts;
-      8. stitch-plan otherwise for in-domain research planning.
-      Do not route unrelated non-academic requests to the default.
+      Apply SKILL.md Route Priority & collision rules strictly in order:
+      1. ctx2skill-audit; 2. full-pipeline; 3. reviewer-audit; 4. story-architecture;
+      5. claim-driven-experiment; 6. nature-polish; 7. section-draft; 8. stitch-plan (in-domain default; reject non-academic at S0).
     values:
       stitch-plan: static/fragments/route/stitch-plan.md
       section-draft: static/fragments/route/section-draft.md
@@ -38,10 +31,9 @@ axes:
 
   paper_type:
     detect: |
-      Use proposal-thesis for opening reports, graduate theses, advisor plans,
-      or defense preparation; algorithmic for model/module/ML system studies;
-      methods for protocols, datasets, benchmarks, or tools; review for evidence
-      synthesis; otherwise research.
+      proposal-thesis (Track C theses/proposals/defense); algorithmic (Track A AI/ML);
+      methods (protocols/datasets/benchmarks/tools); review (surveys); otherwise research
+      (incl. Track B CS Systems/Net/Sec/SE — always co-load references/cs-pipeline-orchestration.md).
     values:
       research: static/fragments/paper_type/research.md
       methods: static/fragments/paper_type/methods.md
@@ -53,8 +45,8 @@ axes:
 
   section:
     detect: |
-      Select every manuscript section explicitly requested or supplied for work.
-      Skip the axis only for a pure research plan or whole-artifact audit.
+      Select requested/supplied sections joined with `+` (e.g. `experiments+limitations`; emit `section=none` when skipped).
+      CS mappings: design->method.md, results/evaluation->experiments.md, limitations->conclusion.md, intro->introduction.
     values:
       title: static/fragments/section/title.md
       abstract: static/fragments/section/abstract.md
@@ -64,12 +56,19 @@ axes:
       experiments: static/fragments/section/experiments.md
       discussion: static/fragments/section/discussion.md
       conclusion: static/fragments/section/conclusion.md
+      design: static/fragments/section/method.md
+      results: static/fragments/section/experiments.md
+      evaluation: static/fragments/section/experiments.md
+      limitations: static/fragments/section/conclusion.md
+    aliases:
+      intro: introduction
+    delimiter: "+"
     multi: true
 
   language:
     detect: |
-      Use zh-cn for Chinese or mixed Chinese-English output. Use en when the
-      requested deliverable is English manuscript prose or English documentation.
+      en for English manuscript prose/docs (record interaction_language=zh-cn; output_language=en under ## Route when user writes Chinese);
+      zh-cn for Chinese deliverables. Keep exact English ## headings and Process Status labels in all languages.
     values:
       zh-cn: static/fragments/language/zh-cn.md
       en: static/fragments/language/en.md
@@ -78,13 +77,13 @@ axes:
 
 references:
   on_demand:
-    - condition: needs paper-matrix fields, research-story patterns, baseline/module planning, claim-driven experiment/evaluation plans, proposal/thesis scaffolds, or research-integrity checklists
+    - condition: needs paper-matrix, Baseline Gate, Module Ledger, claim run ledger, thesis scaffolds, or stop rules
       path: references/playbook.md
-    - condition: needs detailed section moves, structural polishing passes, reviewer-response matrices, or multi-section writing workflows
+    - condition: needs section moves, structural polish passes, unified revision-response matrix, or consistency checklist
       path: references/writing-suite.md
-    - condition: creates or rebuilds sections, restructures a multi-round manuscript, allocates Results across main text/SI, audits reviewer lenses, prepares revision statuses, or places observed experiment blocks into a paper
+    - condition: full-section drafts, structural rewrites, Results allocation, multi-round sweeps, reviewer lenses, or revision statuses
       path: references/manuscript-control.md
-    - condition: orchestrates an end-to-end CS conference or thesis workflow across AI/ML, Systems, or Chinese thesis tracks, runs bundled LaTeX/number/anonymity checks, or bridges to optional external execution skills
+    - condition: any single-stage or end-to-end CS conference/thesis task (Track A AI/ML, Track B Systems/Net/Sec/SE, Track C thesis), bundled scripts, or external bridges
       path: references/cs-pipeline-orchestration.md
-    - condition: asks to evaluate, maintain, distill, regression-test, or optimize a skill package with Ctx2Skill-style loops
+    - condition: evaluates, maintains, regression-tests, or optimizes a skill package with Ctx2Skill loops
       path: references/ctx2skill-evaluation.md

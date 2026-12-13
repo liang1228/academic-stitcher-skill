@@ -1,8 +1,8 @@
 # Academic Research Planning Skills — Method Digest
 
-> A concise reader guide to the core story/writing/experiment workflow and nine independent CS specialist workflows across AI/ML venues, Systems venues, and Chinese graduate theses. It is a method reference, not a policy, publication guarantee, or experimental result.
+> Release `v4.1.0`: a concise reader guide to the core story/writing/experiment workflow (`v2.9.0`) and nine independent CS specialist workflows across AI/ML venues, Systems/Networking/Security/SE venues, and Chinese Master/PhD theses. It is a method reference, not a policy, publication guarantee, or experimental result.
 
-The common problem is not a lack of papers or ideas. It is the failure to convert a research idea into a bounded, reproducible, and explainable sequence of decisions. The core skill organizes the story, claim-to-experiment bridge, manuscript control layer, and CS lifecycle; the nine specialist skills cover direction feasibility, atomic novelty & README-first repo reproduction, purpose-driven paper decomposition, variable-granularity A/B/C boundaries, three-domain module transfer, innovation/workload dual axes, theory/experiment code & numerical `result-to-claim` audits, three-track LaTeX/citation/figure/double-blind operations, and Kill-Argument/Rebuttal/defense delivery.
+The common problem is not a lack of papers or ideas. It is the failure to convert a research idea into a bounded, reproducible, and explainable sequence of decisions. The core skill organizes the story, claim-to-experiment bridge, manuscript control layer, and `CS0` → `CS9` lifecycle; the nine specialist skills cover direction feasibility, atomic novelty & README-first repo reproduction, purpose-driven paper decomposition, variable-granularity A/B/C boundaries, three-domain module transfer, innovation/workload dual axes, theory/experiment code & comparative fairness & `result-to-claim` audits, three-track LaTeX/citation/figure/compliance/anonymity operations, and Kill-Argument/Rebuttal/HotCRP/Shepherding/defense delivery.
 
 ## Process contract: do not skip the gates
 
@@ -14,11 +14,7 @@ The process card must state what was executed and what was not. Missing evidence
 
 The boundary rules are equally strict: a plan is not an experiment; a reported result is not a reproduction; a metric difference is not mechanism proof; a research story is not post-hoc motivation; and deterministic package validation is not model or API evaluation.
 
-For manuscript work, run the alignment checkpoint before a long draft, lock a
-terminology ledger, classify result blocks before deciding their placement, and
-run a consistency sweep after content changes. Review lenses freeze before
-synthesis, while revision action, work status, verification evidence, and
-package readiness remain separate.
+For manuscript work, run the alignment checkpoint before a long draft, lock a terminology ledger, classify result blocks before deciding their placement, and run a consistency sweep after content changes. Review lenses freeze before synthesis, while revision action, work status, verification evidence, and package readiness remain separate.
 
 ## 0. Build the story from evidence, not after the result
 
@@ -30,7 +26,7 @@ Each transition needs a source, artifact, experiment, or explicit `missing`/`pro
 
 ## 1. Close the claim–experiment loop
 
-Once the central story is accepted, do not jump from a mechanism sentence to a benchmark wishlist. Use `claim-driven-experiment` to freeze one dominant claim, supporting/anti-claims, minimum convincing evidence, and a matrix linking each claim to a primary test, fair comparator, decisive ablation, robustness or failure check, uncertainty, stop/go rule, and paper placement.
+Once the central story is accepted, do not jump from a mechanism sentence to a benchmark wishlist. Use `claim-driven-experiment` (`CS5`) to freeze one dominant claim, supporting/anti-claims, minimum convincing evidence, and a matrix linking each claim to a primary test, fair comparator, decisive ablation, robustness or failure check, uncertainty, stop/go rule, and paper placement.
 
 Use the compact order `sanity -> baseline -> main -> decision -> polish`. Keep `planned`, `running`, `observed`, `failed`, and `reproduced` as run states, separate from `supplied`, `reported`, `reproduced`, `inferred`, `proposed`, and `missing` evidence states. If a central gate fails, preserve the result and reflux it into a narrower claim, a removed module, a revised mechanism, or a missing-input checkpoint. Never change the gap after seeing the result just to keep the original story.
 
@@ -42,9 +38,9 @@ Use a minimum pilot when the evidence is incomplete. The pilot must have a deadl
 
 ## 3. Read papers according to the decision they must support
 
-A paper pass should begin with a purpose: reproduce, compare, extract components, check attribution, or prepare a design. Abstract and introduction help locate the task and claims; methods and figures expose components, interfaces, dependencies, and dataflow; experiments and ablations test whether a claimed component was actually enabled, removed, or isolated; code, appendices, preprocessing, splits, and versions resolve implementation conflicts.
+A paper pass should begin with a purpose: reproduce, compare, extract components, check attribution, or prepare a design. Abstract and introduction help locate the task and claims; methods and figures expose components, interfaces, dependencies, and dataflow; experiments and ablations test whether a claimed component was actually enabled, removed, or isolated; code, appendices, preprocessing, splits, and versions resolve static implementation conflicts.
 
-The output is not a shorter abstract. It is a component-and-evidence table with inputs, outputs, states, conflicts, and pending checks.
+The output is not a shorter abstract. It is a component-and-evidence table with inputs, outputs, states, conflicts, and pending checks. Once a concrete open-source baseline repository is selected for dynamic execution, hand off to `cs-novelty-and-reproduction-gate`.
 
 ## 4. Let A/B/C move with the claim boundary
 
@@ -64,13 +60,13 @@ Innovation asks what new problem, mechanism, or independently supported claim is
 
 Paper count, module count, acceptance, or a verbal threshold cannot substitute for an evidence matrix. When a current institutional requirement is missing, keep the rule state pending, identify the document to check, and continue only with conditional planning.
 
-## 7. Audit novelty, repo reproduction, proofs, and raw logs before writing
+## 7. Audit novelty, repo reproduction, proofs, fairness, and raw logs before writing
 
-Split an idea into atomic claims for multi-query novelty checks before writing code, and reproduce baseline repositories README-first from the smallest trustworthy target with explicit patch comparability ledgers. Once experiments finish, audit evaluation scripts for fake ground truth, normalization distortion, and test-set leakage, then run deterministic raw-log verification (`verify_paper_numbers.py`) before drafting a single result sentence.
+Split an idea into atomic claims for multi-query novelty checks before writing code, and reproduce baseline repositories README-first from the smallest trustworthy target with explicit `PATCHES` comparability ledgers. Once experiments finish (`CS6`), audit evaluation scripts across five hard gates—fake ground truth (including uncalibrated LLM-as-a-Judge), normalization distortion, phantom results, data/time/cross-project leakage & benchmark contamination, and comparative fairness (asymmetric HPO, parameter/FLOPs/test-time token budgets, extra data)—alongside statistical significance tests, Micro/Macro benchmark breakdowns, Coordinated Omission checks, and adaptive-attacker security tests. Verify every metric against raw logs using `python3 -B <CORE_SKILL_DIR>/scripts/verify_paper_numbers.py` (co-installed with `academic-stitcher-skill`, or follow the manual fallback checklist marked `not_run`) before drafting a single result sentence.
 
-## 8. Enforce venue blueprints, three-layer citations, anonymity, and three-gate rebuttals
+## 8. Enforce three-track compliance, citations, anonymity, and gated rebuttals
 
-Match section budgets to the target CS track (AI/ML 8–9p, Systems 10–12p with alternative design trade-offs and three-statement evaluation rules, or unified Chinese thesis chapters). Run deterministic LaTeX/Bib (`audit_latex_citations.py`) and double-blind checks (`check_submission_anonymity.py`) alongside three-layer citation context checks. Stress-test the final draft with a 200-word Kill-Argument attack, and constrain external rebuttals with strict Provenance, Commitment, and Coverage gates.
+Match section budgets and mandatory gates to the target CS track: AI/ML 8–9p (NeurIPS/ACL Checklists, LLM usage disclosure, Limitations, Ethics/IRB/PII), Systems/Net/Sec/SE 10–12p (alternative design trade-offs, three-statement evaluation rule, Threat Model & Responsible Disclosure for Security, Threats to Validity for SE, ACM/USENIX Artifact Evaluation readiness), or Chinese graduate thesis (distinct Proposal, Mid-term, and Blind-Review Thesis blueprints, `GB/T 7714-2015`, strict blind-review anonymization vs post-defense archival `--camera-ready`). Run `python3 -B <CORE_SKILL_DIR>/scripts/audit_latex_citations.py`, `verify_paper_numbers.py`, and `check_submission_anonymity.py` alongside three-layer citation context checks. Stress-test the draft with a 200-word Kill-Argument attack, and constrain OpenReview/ICML/HotCRP/Shepherding rebuttals and Chinese thesis blind-review modification tables with strict Provenance, Commitment, and Coverage gates.
 
 ## Common traps
 
@@ -81,10 +77,15 @@ Match section budgets to the target CS track (AI/ML 8–9p, Systems 10–12p wit
 5. **Counts replacing judgment**: split innovation, workload, overlap, and delivery evidence into separate ledgers.
 6. **Experiment wishlist replacing inference**: remove runs that cannot change a claim decision; add the control or failure test that can.
 7. **Failed runs disappearing from the story**: preserve them and state whether they narrow, redesign, or stop the claim.
+8. **Novelty claimed from memory or silent baseline patching**: require dated multi-query prior-work checks and explicit `PATCHES` comparability logs.
+9. **Unfair compute/HPO budgets, missing significance tests, or closed-loop tail-latency masking**: enforce matched HPO/compute parity, paired significance tests, Micro/Macro breakdowns, Coordinated Omission checks, and adaptive-attacker evaluations.
+10. **Wrong-context citations, missing venue checklists/LLM disclosures, or blind-review leaks**: verify citation context, mandatory CFP compliance gates, and strict anonymization (never passing `--camera-ready` on a Chinese blind-review thesis).
+11. **Unapproved rebuttal promises or unverified new numbers**: lock venue rules (OpenReview/ICML/HotCRP/Shepherding/thesis response table) and block paste-ready text until every fact and commitment passes all three gates.
 
-## Four rules to keep
+## Five rules to keep
 
 1. Prove that the work can run under the available constraints before arguing that it is novel.
 2. Treat A/B/C as a claim-relative evidence boundary, not a relabeling shortcut.
-3. Turn every central claim into a testable evidence contract before drafting result prose.
-4. Keep innovation, workload, evidence state, and current formal requirements in separate ledgers.
+3. Turn every central claim into a testable evidence contract, then verify raw logs, statistical rigor, and fairness before drafting prose.
+4. Keep innovation, workload, evidence state, run state, and current formal requirements in separate ledgers.
+5. Never report a deterministic check, blind-routing test, citation lookup, or rebuttal edit as verified unless its actual artifact was observed.
